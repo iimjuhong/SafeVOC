@@ -1,0 +1,241 @@
+{
+  "stage2_revision": "stage2-r1",
+  "decision_owner": "나",
+  "state": "specification_only_not_executed",
+  "stage1_analysis_plan_unchanged": "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json",
+  "execution_order": [
+    "complete_stage1_validation_selection_before_first_test",
+    "complete_stage1_15methods_test73_and_validation_of_artifacts",
+    "then_execute_stage2"
+  ],
+  "representatives": {
+    "LLM_families": [
+      "Kimi",
+      "DeepSeek",
+      "Qwen",
+      "Gemma"
+    ],
+    "one_condition_per_family": true,
+    "selection_metric": "validation31_macro_F1",
+    "baseline_pool": [
+      "M01",
+      "M02",
+      "M03"
+    ],
+    "baseline_representatives": 1,
+    "tie_tolerance": 1e-12,
+    "tie_break": "lower_method_id",
+    "freeze_before_stage1_test": true,
+    "selected_method_ids": null,
+    "status": "await_stage1_validation",
+    "stage1_global_LLM_representative_comparison_retained": true
+  },
+  "collection": {
+    "API": "https://api.nhtsa.gov/complaints/complaintsByVehicle",
+    "additional_vehicle_years": [
+      {
+        "make": "KIA",
+        "model": "EV6",
+        "year": 2022,
+        "decision_owner": "나",
+        "official_document_existence_verified": true,
+        "source_event": "PE23-012",
+        "API_response_verified": false
+      },
+      {
+        "make": "HYUNDAI",
+        "model": "IONIQ 6",
+        "year": 2023,
+        "decision_owner": "나",
+        "official_document_existence_verified": true,
+        "source_event": "24V-204",
+        "API_response_verified": false
+      },
+      {
+        "make": "GENESIS",
+        "model": "GV60",
+        "year": 2023,
+        "decision_owner": "나",
+        "official_document_existence_verified": true,
+        "source_event": "24V-204",
+        "API_response_verified": false
+      }
+    ],
+    "preserve_original_response": true,
+    "preserve_fields": [
+      "odi_number",
+      "date_received",
+      "summary",
+      "components",
+      "make",
+      "model",
+      "model_year",
+      "source_url",
+      "collected_on"
+    ],
+    "new_risk_gold_labeling": false,
+    "new_data_collection_completed": false,
+    "existing_csv": "research/20261203/data/SafeVOC_Public_VOC_1061.csv",
+    "existing_snapshot": "research/20261203/data/SafeVOC_Collected_Snapshot.json",
+    "existing_csv_sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+    "existing_snapshot_sha256": "530219f4765f13e575e95740d92ad07339580eb3d07194fc73bdb2c155cac456"
+  },
+  "grouping": {
+    "method": "shared_frozen_non_LLM_keyword_taxonomy",
+    "taxonomy_path": "research/20261203/stage2/SafeVOC_Symptom_Taxonomy.json",
+    "taxonomy_state": "not_yet_created_or_frozen",
+    "seed_terms_from_existing_page": [
+      "ICCU",
+      "loss of power",
+      "power limited",
+      "turtle",
+      "12V"
+    ],
+    "group_precedence": "all_matched_tags_else_all_components",
+    "within_group_unit": "unique_ODI",
+    "multi_membership": "each_group_once; group totals may exceed unique complaints",
+    "platform_comparison": "same_tag_across_vehicle_years",
+    "tag_coverage": "unique_complaints_with_any_tag / unique_target_complaints; preserve counts",
+    "manual_tag_audit_sample_size": 30,
+    "audit_seed_and_ids": "record_and_lock_before_manual_audit",
+    "freeze_before_stage2_predictions": true,
+    "LLM_tagging": false
+  },
+  "recommendation": {
+    "unit": [
+      "vehicle_year",
+      "symptom_group",
+      "received_month",
+      "representative_model"
+    ],
+    "primary_N": 5,
+    "sensitivity_N": [
+      3,
+      10
+    ],
+    "high_risk_grades": [
+      3,
+      4
+    ],
+    "recent_months": 3,
+    "previous_months": 3,
+    "A": "R >= N",
+    "B": "R >= 2 * max(P,1)",
+    "raw_P_is_not_overwritten": true,
+    "immediate": {
+      "window": "recent3months",
+      "predicted_grade": 4,
+      "shared_tags_any": [
+        "actual_fire",
+        "death_or_severe_injury"
+      ],
+      "minimum_reports": 1,
+      "uses_LLM_rule_code": false
+    },
+    "review_recommended": "I or (A and B)",
+    "caution": "not I and exactly_one(A,B)",
+    "observe": "not I and R>=1 and not A and not B",
+    "no_signal": "R==0 and not I; recommendation_level=null; state=no_high_risk_signal",
+    "insufficient_months_after_vehicle_first_report": 6,
+    "insufficient_rule": "month_index(t)-month_index(first_received_month)<6",
+    "immediate_overrides_insufficiency_but_keeps_flag": true,
+    "cutoff": "calendar_month_end",
+    "insufficient_without_immediate": "recommendation_level=null; state=insufficient_data; do_not_emit_A_or_B_based_level"
+  },
+  "retrospective": {
+    "description": "replay of historical received-complaint flow using current frozen models",
+    "record_date": "date_received",
+    "monthly_cutoff_only": true,
+    "retrieval_pool": "stage1_confirmed_rag73_only",
+    "retrieval_date_rule": "candidate.date_received < query.date_received",
+    "exclude_fixed8_from_retrieval": true,
+    "retrieval_top_k": 3,
+    "if_less_than_k": "use_available_only_no_future_padding",
+    "fixed8_date_filter": false,
+    "rubric_is_frozen": true,
+    "models_are_current_frozen": true,
+    "monthly_retraining": false,
+    "remaining_leakage": [
+      "2026_rubric",
+      "LLM_pretraining_knowledge",
+      "fixed8_receipt_dates",
+      "ICCU_aggregate_preinspection",
+      "current_supervised_training_and_TFIDF_statistics"
+    ],
+    "claim_complete_future_information_blocking": false,
+    "missing_received_date": "quarantine_log_do_not_impute"
+  },
+  "budget": {
+    "scope": "stage1_and_stage2",
+    "total_KRW_including_taxes_and_fees": 30000,
+    "preflight_fraction": 0.8,
+    "projected_total": "already_billed + remaining_stage1_and_stage2_estimate_including_pilots_failures_retries_oneoffs",
+    "verify_actual_cache_billing_before_branch": true,
+    "assume_unverified_cache_discount": false,
+    "if_estimate_le_fraction": "all_four_LLM_representatives_full_stage2_cohort_plus_baseline",
+    "else": "Kimi_only_IONIQ5_and_additional_EGMP_in_stage2; others_unchanged",
+    "stage1_Kimi_restricted": false,
+    "if_still_over_total_cap": "stop_and_request_concrete_scope_choice_before_execution",
+    "log_branch_before_stage2": true
+  },
+  "metrics": {
+    "lead_time": "event_month_index-first_recommendation_month_index; retain exact cutoff/event date and actually_precedes flag; no positive claim for same_month0_after_event",
+    "platform_scope": "same_tag_first_signal_and_review_times_vs_verified_24V204_scope; EV6_separate_campaign",
+    "alert_groups": "all_review_recommended_groups_and_unmatched_official_event_candidates_by_N",
+    "agreement": {
+      "kind": "pairwise_quadratic_weighted_kappa",
+      "labels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cohort": "each_pair_common_ODIs_with_valid1to4_for_both",
+      "report_n": true,
+      "report_common_attempts_failures_abstain_and_scope": true,
+      "Fleiss_kappa": false,
+      "degenerate_result": "null_with_reason"
+    },
+    "cost_per1000": "actual_stage2_billed_KRW_including_failures_and_allowed_retries / unique_attempted_complaints * 1000; report_scope_and_oneoffs_separately",
+    "inference": "case_based_validation_not_statistical_recall_prediction"
+  },
+  "official_events": "research/20261203/stage2_sources/SafeVOC_Official_Event_Catalog_r1.json",
+  "outputs": {
+    "results.json": "stage1_metrics_and_selection",
+    "predictions.json": "stage_cohort_separated_record_predictions_gold_nullable_failures_tag_evidence",
+    "page_data.json": "technical_values_constants_and_provenance",
+    "signals.json": "stage2_group_month_model_N_alerts_timelines_event_comparison_kappa_n_cost_scope_provenance"
+  },
+  "page_section6": "model_based_trends_review_times_official_events_EGMP_comparison; distinguish_human_gold_and_model_estimates",
+  "deadlines": {
+    "first": "2026-12-09",
+    "first_goal": "after_stage1_complete_freeze_taxonomy_rules_and_collect_EGMP",
+    "final": "2026-12-20",
+    "final_goal": "retrospective_case_validation_and_results"
+  },
+  "out_of_scope": [
+    "recall_probability_prediction",
+    "recall_date_prediction",
+    "automatic_recall_decision"
+  ],
+  "final_decision": "human_reviewer",
+  "case_validation": {
+    "selected_additional_cases": [
+      {
+        "event_id": "PE23-012",
+        "make": "KIA",
+        "model": "EV6",
+        "year": 2022,
+        "investigation_opened": "2023-07-03",
+        "decision_owner": "나",
+        "selection_reason": "같은 E-GMP 플랫폼의 확장 사례이며, 사용자가 EV6 신고를 아직 열람하지 않아 ICCU보다 사전 검증에 가까움",
+        "user_had_reviewed_reports_at_selection": false
+      }
+    ],
+    "EV6_pre_inference_viewing_policy": "EV6 데이터는 2단계 판정 전까지 열람하지 않는다.",
+    "do_not_use_EV6_reports_for_pre_inference_manual_tag_audit": true,
+    "report_pre_inference_tag_audit_sampling_scope": true,
+    "ICCU_preinspection_disclosure_retained": true,
+    "existing_retrospective_leakage_limits_retained": true
+  }
+}

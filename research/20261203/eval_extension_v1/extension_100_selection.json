@@ -1,0 +1,527 @@
+{
+ "seed": "SafeVOC-eval-extension-v1-20261204",
+ "quota_base": {
+  "incident_flag": 15,
+  "braking_steering": 25,
+  "electrical_propulsion": 30,
+  "other": 30
+ },
+ "quota_applied": {
+  "incident_flag": 9,
+  "braking_steering": 31,
+  "electrical_propulsion": 30,
+  "other": 30
+ },
+ "available_after_exclusion": {
+  "braking_steering": 146,
+  "electrical_propulsion": 505,
+  "other": 143,
+  "incident_flag": 9
+ },
+ "excluded_used_odi": 250,
+ "excluded_groups": 250,
+ "candidates": 810,
+ "uses_labels_or_predictions": false,
+ "selected": [
+  {
+   "ext_order": 1,
+   "odi_number": "11663782",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 2,
+   "odi_number": "11583035",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 3,
+   "odi_number": "11670529",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 4,
+   "odi_number": "11648605",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 5,
+   "odi_number": "11349407",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 6,
+   "odi_number": "11365678",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 7,
+   "odi_number": "11494474",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 8,
+   "odi_number": "11567148",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 9,
+   "odi_number": "11500052",
+   "stratum": "incident_flag"
+  },
+  {
+   "ext_order": 10,
+   "odi_number": "11578012",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 11,
+   "odi_number": "11429239",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 12,
+   "odi_number": "11389003",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 13,
+   "odi_number": "11648554",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 14,
+   "odi_number": "11675390",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 15,
+   "odi_number": "11528266",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 16,
+   "odi_number": "11484025",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 17,
+   "odi_number": "11550729",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 18,
+   "odi_number": "11687755",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 19,
+   "odi_number": "11374376",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 20,
+   "odi_number": "11350996",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 21,
+   "odi_number": "11765511",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 22,
+   "odi_number": "11714884",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 23,
+   "odi_number": "11523851",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 24,
+   "odi_number": "11396235",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 25,
+   "odi_number": "11391159",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 26,
+   "odi_number": "11554265",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 27,
+   "odi_number": "11446599",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 28,
+   "odi_number": "11753856",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 29,
+   "odi_number": "11766208",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 30,
+   "odi_number": "11746950",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 31,
+   "odi_number": "11583920",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 32,
+   "odi_number": "11669773",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 33,
+   "odi_number": "11511680",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 34,
+   "odi_number": "11762370",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 35,
+   "odi_number": "11467333",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 36,
+   "odi_number": "11653041",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 37,
+   "odi_number": "11611917",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 38,
+   "odi_number": "11558893",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 39,
+   "odi_number": "11523937",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 40,
+   "odi_number": "11474639",
+   "stratum": "braking_steering"
+  },
+  {
+   "ext_order": 41,
+   "odi_number": "11660128",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 42,
+   "odi_number": "11531145",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 43,
+   "odi_number": "11733579",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 44,
+   "odi_number": "11734611",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 45,
+   "odi_number": "11533766",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 46,
+   "odi_number": "11777518",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 47,
+   "odi_number": "11716391",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 48,
+   "odi_number": "11562494",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 49,
+   "odi_number": "11535816",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 50,
+   "odi_number": "11497825",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 51,
+   "odi_number": "11520367",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 52,
+   "odi_number": "11710705",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 53,
+   "odi_number": "11551785",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 54,
+   "odi_number": "11629054",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 55,
+   "odi_number": "11643374",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 56,
+   "odi_number": "11523131",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 57,
+   "odi_number": "11564525",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 58,
+   "odi_number": "11528493",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 59,
+   "odi_number": "11695521",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 60,
+   "odi_number": "11589593",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 61,
+   "odi_number": "11740692",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 62,
+   "odi_number": "11694920",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 63,
+   "odi_number": "11300609",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 64,
+   "odi_number": "11509814",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 65,
+   "odi_number": "11600120",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 66,
+   "odi_number": "11718502",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 67,
+   "odi_number": "11630261",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 68,
+   "odi_number": "11695492",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 69,
+   "odi_number": "11660795",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 70,
+   "odi_number": "11635602",
+   "stratum": "electrical_propulsion"
+  },
+  {
+   "ext_order": 71,
+   "odi_number": "11469404",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 72,
+   "odi_number": "11539780",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 73,
+   "odi_number": "11421273",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 74,
+   "odi_number": "11618855",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 75,
+   "odi_number": "11747287",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 76,
+   "odi_number": "11618990",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 77,
+   "odi_number": "11682100",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 78,
+   "odi_number": "11727438",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 79,
+   "odi_number": "11721389",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 80,
+   "odi_number": "11746974",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 81,
+   "odi_number": "11587525",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 82,
+   "odi_number": "11633296",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 83,
+   "odi_number": "11623617",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 84,
+   "odi_number": "11634012",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 85,
+   "odi_number": "11653582",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 86,
+   "odi_number": "11557851",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 87,
+   "odi_number": "11327067",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 88,
+   "odi_number": "11686692",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 89,
+   "odi_number": "11495429",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 90,
+   "odi_number": "11360340",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 91,
+   "odi_number": "11523991",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 92,
+   "odi_number": "11752925",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 93,
+   "odi_number": "11704648",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 94,
+   "odi_number": "11689228",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 95,
+   "odi_number": "11758563",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 96,
+   "odi_number": "11530988",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 97,
+   "odi_number": "11575566",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 98,
+   "odi_number": "11664146",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 99,
+   "odi_number": "11650110",
+   "stratum": "other"
+  },
+  {
+   "ext_order": 100,
+   "odi_number": "11625865",
+   "stratum": "other"
+  }
+ ]
+}

@@ -1,0 +1,683 @@
+{
+  "schema_version": 1,
+  "stage": 1,
+  "execution_id": "stage1-technical-preview",
+  "rule_revision": "20261203-r2",
+  "source_hashes": {
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8_rag_3.txt": "8c7dde9254fc7590768ef8f980b88549e5f0ff3686a700d7d7485d431ebed490",
+    "deliverables/safevoc_poc_v1_1/01a_LLM_Frozen_Rules.txt": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+    "research/20261203/experiment_v1/SafeVOC_Split_Manifest_v1.json": "00ff6504eef773917750c8d6a3bd8f8832f6478bc6fb4e697997a5c31ac47d42",
+    "research/20261203/SafeVOC_Experiment_v1_Plan_and_Blind_Reviews.zip": "fbb98aa241de2a147b920667da37cb0e27d11f650b65c1225ed1470b614eab76",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json": "80ff571e700d678f134406b4df8c6fa8a2fde956e5068067dcdbe220f4d4eb14",
+    "code/DECISIONS.md": "29ab4920e17c4b1f23db8438777290067cd0b2e55819f80bf6fa4d9d8a16bf5f",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Rubric_Exposure_Ledger_100.csv": "01b1973a259a3afae914d8d47ce6f3c213cde34e8e57672e77861f7801f71b81",
+    "research/20261203/data/SafeVOC_Public_VOC_1061.csv": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+    "code/stage1_protocol.json": "5522deba2c6587a9fff3ba8301762fa87ad8c3396e326b555ceadf92a9fefd42",
+    "research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef",
+    "research/20261203/v1_1_frozen/SafeVOC_Rubric_v1_1_Frozen_r2.md": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+    "research/20261203/v1_1_audit/SafeVOC_250_Row_Trace.csv": "05b7e6718f7cc72052566ca1a19581cd8ce326349a8789dad1e42e7c354f8ee4",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8.txt": "7d70b0ec61c55b9953640c9333a2145e70474fa720a3184e6eda056807b55f7c",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Sensitivity_67_IDs_No_Gold.csv": "eedccfb0aca51cfac208642872924828a0b351597ac49e8d0fbe46d6e1a3659a",
+    "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Labels_v1_0.csv": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+    "research/20261203/v1_1_review/SafeVOC_Development_50_v1_1_Compatibility.csv": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638",
+    "research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+    "research/20261203/history_v0_to_v1_0/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+    "research/20261203/v1_1_audit/SafeVOC_Rollback_and_Reassessment_Log.csv": "b0bf8bda8b3447b5433feeeafc995cb87386e4451a25321507b0bacbb4ef2c8e",
+    "deliverables/safevoc_poc_v1_1/SafeVOC_Execution_Settings_v1_1.json": "b9ec8a6de25bafb9b856582a773723783739e560e07168a3972c65a684198f5f",
+    "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Manifest.json": "89ae725a916c9262c35a702402d5e5554f1364a9d80135366bf9c0032c8ecf88",
+    "research/20261203/v1_1_review/SafeVOC_Audit_Manifest.json": "1ad90b1cbbd78bb9ab7632d2911ef8915cc05fb29022133b2c49396eb4f55d79",
+    "deliverables/safevoc_poc_v1_1/prompts/zero_shot.txt": "5c92ddf90987833d5d8ef5f7c4ec1542a42e4692eee524b2f12cfc802b5aec51",
+    "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+    "research/20261203/v1_1_audit/SafeVOC_Final_Audit_Manifest.json": "967457d27f37f75ab5711bb744caac6636402cf321498093cfdb3ab83e5e1c90"
+  },
+  "generation_script_sha256": "341da05a9734cc93d8c8e6e55ccf0edd2aa26dc60ade8d63c8f4f3c79e987c0e",
+  "display_contract": {
+    "ids": "string ODI",
+    "counts": "integer VOC",
+    "dates": "ISO 8601 or null"
+  },
+  "vehicles": {
+    "total": 1061,
+    "groups": [
+      {
+        "make": "HONDA",
+        "model": "ACCORD",
+        "year": 2020,
+        "count": 373
+      },
+      {
+        "make": "HYUNDAI",
+        "model": "IONIQ 5",
+        "year": 2022,
+        "count": 409
+      },
+      {
+        "make": "TOYOTA",
+        "model": "CAMRY",
+        "year": 2020,
+        "count": 279
+      }
+    ],
+    "source": {
+      "file": "research/20261203/data/SafeVOC_Public_VOC_1061.csv",
+      "field_or_location": "make,model,model_year,odi_number",
+      "sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+      "script": "code/build_page_data.py",
+      "function": "build_page_data"
+    }
+  },
+  "splits": {
+    "sizes": {
+      "train": 81,
+      "validation": 31,
+      "test_main": 73,
+      "rag": 73,
+      "fixed": 8,
+      "test_ext": 78
+    },
+    "evaluation_grade_counts": {
+      "1": 7,
+      "2": 21,
+      "3": 36,
+      "4": 9
+    },
+    "extension_grade_counts": {
+      "1": 13,
+      "2": 23,
+      "3": 26,
+      "4": 16
+    },
+    "extension_label_source": {
+      "file": "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Labels_v1_0.csv",
+      "field_or_location": "eligible_for_eval,gold_grade",
+      "sha256": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+      "script": "code/build_page_data.py",
+      "function": "build_page_data"
+    },
+    "sources": [
+      {
+        "file": "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json",
+        "field_or_location": "*_odi",
+        "sha256": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      },
+      {
+        "file": "research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv",
+        "field_or_location": "human_risk_level",
+        "sha256": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      }
+    ]
+  },
+  "rubric": {
+    "version": "v1.1",
+    "high_speed_kmh_at_or_above": 80,
+    "kmh_per_mph": 1.609344,
+    "grades": [
+      {
+        "grade": 1,
+        "name": "낮음",
+        "definition": "구체적인 안전 관련 이상이 없는 일반 불편·행정·비용 민원. 고장 경험이 없다고 명시한 리콜 지연 및 실제 증상 미보고 리콜 조치 지연 민원을 포함. 부품 고장명만 있고 기능 영향이 없는 신고는 보류 분기 적용"
+      },
+      {
+        "grade": 2,
+        "name": "주의",
+        "definition": "안전 관련 경고·이상한 느낌·소음·진동·조기 마모·관찰 가능한 파손·이탈. 상위 기능 영향의 근거가 부족하거나 아래 2등급 예외에 해당"
+      },
+      {
+        "grade": 3,
+        "name": "높음",
+        "definition": "실제 주행·보호 기능 저하·상실·의도치 않은 작동, 비정상 개폐의 위해성 접촉·갇힘. 아래 예외를 적용하고 4등급 근거가 있으면 우선 적용"
+      },
+      {
+        "grade": 4,
+        "name": "긴급",
+        "definition": "아래 긴급 조건 중 하나 이상이 실제 경험 진술로 뒷받침됨"
+      }
+    ],
+    "source": {
+      "file": "deliverables/safevoc_poc_v1_1/01a_LLM_Frozen_Rules.txt",
+      "field_or_location": "등급·코드, 고속과 가정",
+      "sha256": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+      "script": "code/build_page_data.py",
+      "function": "build_page_data"
+    }
+  },
+  "examples": {
+    "records": [
+      {
+        "review_order": 1,
+        "odi": "11441332",
+        "summary": "My husband had an collision on the November 11 2020 at 9 pm with deer hit. All the airbag deploy accept the Driver airbag didn't deploy even the car was total loss. My husband hit the chin on the steering and he is complaining that his jaw is hurting.",
+        "output": {
+          "grade": 4,
+          "rule_code": "R4-PROTECTION",
+          "evidence_quote": "All the airbag deploy accept the Driver airbag didn't deploy even the car was total loss.",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 7,
+        "odi": "11541676",
+        "summary": "Vehicle suspension in the rear feels unsettled when coming to a stop using regenerative brakes. If you hit a small pothole or recessed manhole cover the rear of the vehicle feels like the rear suspension is jumping. I've taken it to the dealer and they noticed it and also it occurred on a new ioniq 5 they had on the lot also.",
+        "output": {
+          "grade": 2,
+          "rule_code": "R2-SIGN",
+          "evidence_quote": "Vehicle suspension in the rear feels unsettled when coming to a stop using regenerative brakes.",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 10,
+        "odi": "11700148",
+        "summary": "The contact owns a 2020 Honda Accord. The contact stated that while driving at various speeds, the brakes were independently activated without the driver depressing the brake pedal. The “Service Brakes” warning light was illuminated. The local dealer was contacted; however, the vehicle was not diagnosed or repaired. In addition, the contact related the failure to Honda Recall: TN2; however, the VIN was not included. The manufacturer was made aware of the failure. The failure mileage was approximately 67,000.",
+        "output": {
+          "grade": 3,
+          "rule_code": "R3-FUNCTION",
+          "evidence_quote": "the brakes were independently activated without the driver depressing the brake pedal.",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 12,
+        "odi": "11460268",
+        "summary": "Several times my car has slammed the brakes on its own when I have not touched the brakes and also when there is no car in front of me for it to detect the need to brake. The most recent time on 4/8 on the freeway.",
+        "output": {
+          "grade": 4,
+          "rule_code": "R4-CONTROL",
+          "evidence_quote": "Several times my car has slammed the brakes on its own when I have not touched the brakes",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 18,
+        "odi": "11378638",
+        "summary": "I'VE NOTICED A VERY ANNOYING HUMMING SOUND WHILE DRIVING MY 2020 HONDA ACCORD SPORT 1.5T. IT WILL STOP WHEN APPROACHING A STOP OR WHEN OPENING THE FRONT WINDOWS. I DID SOME RESEARCH AND LOTS OF 2018-2020 HONDA OWNER'S ARE EXPERIENCING THE SAME PROBLEM AND MENTIONED IT COULD BE THE ANC SYSTEM.",
+        "output": {
+          "grade": 1,
+          "rule_code": "R1-COMFORT",
+          "evidence_quote": "I'VE NOTICED A VERY ANNOYING HUMMING SOUND WHILE DRIVING",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 26,
+        "odi": "11684516",
+        "summary": "The contact owns a 2020 Toyota Camry. The contact received notification of NHTSA Campaign Number: 23V865000 (Air Bags); however, the part to do the recall repair was not yet available. The vehicle was taken to the dealer, but was not diagnosed or repaired. The dealer confirmed that parts were not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was not made aware of the issue. The contact had not experienced a failure.",
+        "output": {
+          "grade": 1,
+          "rule_code": "R1-NO-FAILURE",
+          "evidence_quote": "the part to do the recall repair was not yet available",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 28,
+        "odi": "11710212",
+        "summary": "Passenger airbag intermittently works correctly. Sometimes the airbag comes on with an 85lb and 110lb children, but not always. According to the manual, the children are well above the 65lb minimum weight. At another time, sensor did not come on with a 160lb adult. Weight sensor does not appear to be working properly. Honda service performed diagnostic and code B00D5-14 appeared, so they replaced the faulty switch hazard SRS on/off switch. Problem is still occurring - airbag turns on intermittently when children (85lb and 110lb) sits in passenger seat.",
+        "output": {
+          "grade": 3,
+          "rule_code": "R3-FUNCTION",
+          "evidence_quote": "At another time, sensor did not come on with a 160lb adult.",
+          "uncertain": false
+        }
+      },
+      {
+        "review_order": 29,
+        "odi": "11665064",
+        "summary": "Received the following message \"Supplemental Restraint System Problem. See Your Dealer\" on my car dashboard. Brought to dealer and was told the issue was with the front passenger airbag cut on/off indicator. Was told this needed to be fixed or the airbag would not work. It was not covered by Honda as it was over 3 years and 36000 miles. Spoke to Honda and was informed I am not the only one with this problem but they would not cover it. Had to go out of pocket almost $500 on a malfunction that should be covered by a recall.",
+        "output": {
+          "grade": 2,
+          "rule_code": "R2-SIGN",
+          "evidence_quote": "Received the following message \"Supplemental Restraint System Problem. See Your Dealer\" on my car dashboard.",
+          "uncertain": false
+        }
+      }
+    ],
+    "sources": [
+      {
+        "file": "research/20261203/v1_1_review/SafeVOC_Development_50_v1_1_Compatibility.csv",
+        "field_or_location": "review_order,proposed_v1_1_risk_level,proposed_v1_1_codes",
+        "sha256": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      },
+      {
+        "file": "research/20261203/history_v0_to_v1_0/SafeVOC_Development_50_Annotation.csv",
+        "field_or_location": "user_submitted_evidence_quote",
+        "sha256": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      },
+      {
+        "file": "research/20261203/data/SafeVOC_Public_VOC_1061.csv",
+        "field_or_location": "odi_number,summary",
+        "sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      }
+    ]
+  },
+  "monthly_v0": {
+    "status": "2단계 공통 분류표로 대체 예정인 v0",
+    "settings": {
+      "pattern": "ICCU|loss of (motive )?power|lost (all )?power|power (was )?limited|turtle|12 ?v",
+      "model_prefix": "IONIQ",
+      "date_field": "date_received",
+      "start_month": "2022-01",
+      "end_month": "2026-11",
+      "expected_totals": [
+        409,
+        259
+      ],
+      "example_orders": [
+        1,
+        7,
+        10,
+        12,
+        18,
+        26,
+        28,
+        29
+      ],
+      "official_events": [
+        "PE23-011",
+        "24V-204"
+      ]
+    },
+    "filter": "model.startswith('IONIQ')",
+    "regex_flags": [
+      "IGNORECASE"
+    ],
+    "regex_operation": "search",
+    "month_key": "date_received[:7]",
+    "empty_month": 0,
+    "duplicate_policy": "원천 ODI 중복은 오류로 중단, 신고당 월별 1회",
+    "columns": [
+      "month",
+      "total",
+      "regex_match"
+    ],
+    "months": [
+      [
+        "2022-01",
+        0,
+        0
+      ],
+      [
+        "2022-02",
+        0,
+        0
+      ],
+      [
+        "2022-03",
+        0,
+        0
+      ],
+      [
+        "2022-04",
+        3,
+        0
+      ],
+      [
+        "2022-05",
+        1,
+        0
+      ],
+      [
+        "2022-06",
+        2,
+        0
+      ],
+      [
+        "2022-07",
+        3,
+        0
+      ],
+      [
+        "2022-08",
+        2,
+        0
+      ],
+      [
+        "2022-09",
+        1,
+        0
+      ],
+      [
+        "2022-10",
+        1,
+        0
+      ],
+      [
+        "2022-11",
+        0,
+        0
+      ],
+      [
+        "2022-12",
+        1,
+        0
+      ],
+      [
+        "2023-01",
+        4,
+        1
+      ],
+      [
+        "2023-02",
+        4,
+        2
+      ],
+      [
+        "2023-03",
+        14,
+        6
+      ],
+      [
+        "2023-04",
+        9,
+        5
+      ],
+      [
+        "2023-05",
+        23,
+        10
+      ],
+      [
+        "2023-06",
+        35,
+        21
+      ],
+      [
+        "2023-07",
+        30,
+        15
+      ],
+      [
+        "2023-08",
+        15,
+        8
+      ],
+      [
+        "2023-09",
+        3,
+        0
+      ],
+      [
+        "2023-10",
+        6,
+        3
+      ],
+      [
+        "2023-11",
+        5,
+        3
+      ],
+      [
+        "2023-12",
+        6,
+        3
+      ],
+      [
+        "2024-01",
+        9,
+        6
+      ],
+      [
+        "2024-02",
+        9,
+        6
+      ],
+      [
+        "2024-03",
+        5,
+        4
+      ],
+      [
+        "2024-04",
+        8,
+        5
+      ],
+      [
+        "2024-05",
+        8,
+        3
+      ],
+      [
+        "2024-06",
+        2,
+        1
+      ],
+      [
+        "2024-07",
+        1,
+        0
+      ],
+      [
+        "2024-08",
+        2,
+        1
+      ],
+      [
+        "2024-09",
+        3,
+        1
+      ],
+      [
+        "2024-10",
+        4,
+        3
+      ],
+      [
+        "2024-11",
+        3,
+        2
+      ],
+      [
+        "2024-12",
+        9,
+        5
+      ],
+      [
+        "2025-01",
+        7,
+        7
+      ],
+      [
+        "2025-02",
+        10,
+        8
+      ],
+      [
+        "2025-03",
+        15,
+        13
+      ],
+      [
+        "2025-04",
+        12,
+        11
+      ],
+      [
+        "2025-05",
+        5,
+        4
+      ],
+      [
+        "2025-06",
+        3,
+        2
+      ],
+      [
+        "2025-07",
+        5,
+        4
+      ],
+      [
+        "2025-08",
+        2,
+        1
+      ],
+      [
+        "2025-09",
+        4,
+        1
+      ],
+      [
+        "2025-10",
+        6,
+        5
+      ],
+      [
+        "2025-11",
+        9,
+        6
+      ],
+      [
+        "2025-12",
+        8,
+        5
+      ],
+      [
+        "2026-01",
+        29,
+        24
+      ],
+      [
+        "2026-02",
+        23,
+        23
+      ],
+      [
+        "2026-03",
+        13,
+        13
+      ],
+      [
+        "2026-04",
+        10,
+        8
+      ],
+      [
+        "2026-05",
+        3,
+        1
+      ],
+      [
+        "2026-06",
+        2,
+        1
+      ],
+      [
+        "2026-07",
+        3,
+        3
+      ],
+      [
+        "2026-08",
+        2,
+        1
+      ],
+      [
+        "2026-09",
+        4,
+        2
+      ],
+      [
+        "2026-10",
+        1,
+        1
+      ],
+      [
+        "2026-11",
+        2,
+        1
+      ]
+    ],
+    "totals": [
+      409,
+      259
+    ],
+    "omitted": {},
+    "draft_months_match": true,
+    "source": {
+      "file": "research/20261203/data/SafeVOC_Public_VOC_1061.csv",
+      "field_or_location": "odi_number,model,date_received,summary",
+      "sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+      "script": "code/build_page_data.py",
+      "function": "aggregate_months"
+    },
+    "draft_source": {
+      "file": "safevoc-page-draft/index.html",
+      "field_or_location": "DATA.months",
+      "sha256": "c1ced367a0ec0220386cedc471d8701fad1014e611e2ec714c94f1b6ca0c69c0",
+      "script": "code/build_page_data.py",
+      "function": "build_page_data"
+    }
+  },
+  "official_events": [
+    {
+      "id": "PE23-011",
+      "date": "2023-06-08",
+      "date_kind": "investigation_opened",
+      "document": "https://static.nhtsa.gov/odi/inv/2023/INCLA-PE23011-18973.pdf",
+      "document_field": "pages1-2, Date Opened and action summary",
+      "other_version": null,
+      "status": "verified",
+      "reason": null,
+      "source": {
+        "file": "research/20261203/stage2_sources/SafeVOC_Official_Event_Catalog_r1.json",
+        "field_or_location": "events[PE23-011]",
+        "sha256": "3dbb9b66240b630d4c506601b5f109c9da132eb360235fd108efeea2fcffee6f",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      }
+    },
+    {
+      "id": "24V-204",
+      "date": "2024-03-15",
+      "date_kind": "initial_Part573_submission",
+      "document": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V204-1453.PDF",
+      "document_field": "pages1-2, Submission Date and complete Vehicle Information list",
+      "other_version": {
+        "date": "2024-05-02",
+        "role": "amended_document_submission_not_first_event_date",
+        "source_url": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V204-3334.PDF"
+      },
+      "status": "verified",
+      "reason": null,
+      "source": {
+        "file": "research/20261203/stage2_sources/SafeVOC_Official_Event_Catalog_r1.json",
+        "field_or_location": "events[24V-204]",
+        "sha256": "3dbb9b66240b630d4c506601b5f109c9da132eb360235fd108efeea2fcffee6f",
+        "script": "code/build_page_data.py",
+        "function": "build_page_data"
+      }
+    }
+  ],
+  "models": {
+    "Kimi": "Kimi K2.6",
+    "DeepSeek": "DeepSeek V4.1 Flash",
+    "Qwen": "Qwen3.8-27B",
+    "Gemma": "Gemma 4 31B"
+  },
+  "stage2_representatives": {
+    "roles": [
+      "llm",
+      "baseline"
+    ],
+    "llm_count": 1,
+    "baseline_count": 1,
+    "vehicle_order": [
+      "IONIQ 5",
+      "EV6",
+      "IONIQ 6",
+      "GV60",
+      "ACCORD",
+      "CAMRY"
+    ]
+  }
+}

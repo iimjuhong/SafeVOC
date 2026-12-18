@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-03",
+  "input_ai_draft_name": "SafeVOC_Train_100_Draft_v1_0.csv",
+  "input_bytes": 92092,
+  "input_sha256": "be57245cd2a041a7a671fde9b4956fd649e524adecf5e13b73d38caa6cb1afea",
+  "matching_library_item_seen": "libfile_65513d8664808191aad91f2939c0b616",
+  "input_read_from": "user Downloads local CSV; exact 100 narratives matched original blind train pool",
+  "draft_reviewer_column_present": false,
+  "draft_reviewer_attribution": "Claude per user; original CSV lacks reviewer column",
+  "original_quote_count": 123,
+  "all_original_quotes_exact_substring": true,
+  "all_100_source_summaries_match": true,
+  "source_hashes_before": {
+    "/Users/jueho/Downloads/SafeVOC_Train_100_Draft_v1_0.csv": "be57245cd2a041a7a671fde9b4956fd649e524adecf5e13b73d38caa6cb1afea",
+    "research/20261203/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+    "research/20261203/experiment_v1/SafeVOC_Rubric_v1_0_Frozen.md": "f9d04eaa459d4b1daa00ee8214439992382606c96a5a7312f5ea4fc33072dec8",
+    "research/20261203/experiment_v1/SafeVOC_Train_100_Blind_Review.csv": "eb4a49c6cc25fb4a3b9093c7256d2b1a434a08c0faea68f00b08d440097b839d",
+    "research/20261203/experiment_v1/SafeVOC_Test_100_Blind_Review.csv": "36c7e2f024962930c3a3816508bade61cde3584e191a6572ebb3ec2b2c2d4ee6"
+  },
+  "test_human_label_cells_populated": 0,
+  "paid_calls": 0,
+  "training_executed": false,
+  "new_human_gold_written": false,
+  "rubric_changes_before_test_labels_and_predictions": true,
+  "hardware": {
+    "model": "MacBook Air",
+    "chip": "Apple M4",
+    "unified_memory_gb": 16,
+    "gpu_cores": 10,
+    "torch": "2.8.0",
+    "mps_built": true,
+    "mps_available_in_current_process": false,
+    "training_benchmark_run": false
+  },
+  "statistics": {
+    "all_100_proposal_status": {
+      "확정": 84,
+      "판정보류": 7,
+      "잠정": 9
+    },
+    "all_100_proposal_grade_status": {
+      "('3', '확정')": 44,
+      "('2', '확정')": 23,
+      "('보류', '판정보류')": 7,
+      "('4', '확정')": 9,
+      "('3', '잠정')": 4,
+      "('1', '확정')": 8,
+      "('2', '잠정')": 5
+    },
+    "train_representative_candidates": 96,
+    "eligible_confirmed_proposals": 80,
+    "eligible_confirmed_proposal_grade_counts": {
+      "3": 43,
+      "2": 20,
+      "4": 9,
+      "1": 8
+    },
+    "new_human_approved_training_labels": 0,
+    "validation_candidates_after_quarantine": 31,
+    "support_existing_human_labels": 8,
+    "test_candidates": 100
+  },
+  "protected_files_unchanged": true,
+  "output_hashes": {
+    "SafeVOC_Development_50_v1_1_Compatibility.csv": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638",
+    "SafeVOC_Experiment_Config_v1_1.json": "f2998eecfe0b2b7afeaafa39739a44a382ae4b259bd8f5d817f87b60d604c894",
+    "SafeVOC_Train_100_Original_AI_Draft_v1_0.csv": "be57245cd2a041a7a671fde9b4956fd649e524adecf5e13b73d38caa6cb1afea",
+    "SafeVOC_Train_100_v1_1_Review_Proposals.csv": "441e0e8a1e54d6aadd99339c155d83c735de51cf0126e881bada6222db79b833",
+    "SafeVOC_Four_LLM_Budget_Scenarios.csv": "b927411495b40afb68968d4041bcffc6d53233e77889b2c6f4bc9d99bf4e9439",
+    "SafeVOC_Group_Overrides_Evidence.csv": "93cf2970635abd4791cf11a6c0d182ebddcd391374b5cd5e621cc689d269a93a",
+    "SafeVOC_Review_Statistics.json": "ff6e4151b4ad6a69e39dc17d28347cbf30f4b2d94d3420826f4825773fb10b51",
+    "README.md": "f5ac410e79e53ec412f7042d983e881ee46d8d0a217e60e982f11ede8af7ccbe",
+    "SafeVOC_Split_Manifest_v1_1.json": "e8b56629bf0b54e4bcca9517eef33c0a09df75b9d98058195005d8484b59ce09",
+    "SafeVOC_123_Quote_Audit.csv": "5141f1890cdece1db8004e7bbb0e4901c84ca09e10407007874f7f159dc6db8b",
+    "SafeVOC_Experiment_Decisions_v1_1.md": "56af24b79203d3478f4f56bb106d44996acceadd88ba9a57214b90c8d99c7d87",
+    "SafeVOC_Train_v1_1_Change_Queue.csv": "310e6447290be6b07afdea6e0748ed854416d35735eee065b8c1d069ae8f7fc4",
+    "SafeVOC_Rubric_v1_1.md": "7404ee1b825ddac80dd47fdca42225e741e96a589693bc9dfac56a13ebadc4ca"
+  },
+  "artifact_validation": {
+    "train_rows": 100,
+    "development_rows": 50,
+    "quote_rows": 123,
+    "group_evidence_rows": 8,
+    "change_queue_rows": 28,
+    "proposal_grade_or_status_format_valid": true,
+    "original_v1_0_and_test_bytes_unchanged": true
+  }
+}

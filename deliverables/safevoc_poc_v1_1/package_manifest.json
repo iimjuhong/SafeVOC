@@ -1,0 +1,144 @@
+{
+  "document_version": "1.1",
+  "revision": "stage2-r1_kimi-k26_full_scope_20261204",
+  "created_on": "2026-12-04",
+  "state": "execution_policy_revised_no_collection_or_paid_session_in_this_revision",
+  "poc_pages": 2,
+  "total_pages": 23,
+  "context_pack_pages": 7,
+  "stage1_protected_prompt_files_unchanged": true,
+  "stage1_core_execution_settings_unchanged": false,
+  "new_decisions": 24,
+  "new_decision_owner": "나",
+  "new_collection_completed": false,
+  "backtest_completed": false,
+  "files": [
+    {
+      "path": "00_SafeVOC_PoC.txt",
+      "sha256": "3dc480b878ae7a3d4c23f0d547e05f6fda7bc2bb7b02be3a2489e84f464b21b7",
+      "bytes": 7876
+    },
+    {
+      "path": "01_LLM_Classification_Instruction.txt",
+      "sha256": "9f95dd952cc0ff9ec7fb82ff8c7c5bc80fae12281ed6f7e058ff2285e8af8f75",
+      "bytes": 8074
+    },
+    {
+      "path": "01a_LLM_Frozen_Rules.txt",
+      "sha256": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+      "bytes": 11021
+    },
+    {
+      "path": "02_Experiment_Evaluation_Instruction.txt",
+      "sha256": "9f30e34423a4f94eaae49caca0d244e1b453f2fc4a512687494d871b80869270",
+      "bytes": 20020
+    },
+    {
+      "path": "03_Project_Page_Instruction.txt",
+      "sha256": "869fe2103035a4830c33e784d060683a05753678202dd9215019f28b729b7634",
+      "bytes": 10123
+    },
+    {
+      "path": "04_Execution_Settings.txt",
+      "sha256": "fbeea30e9d28bb26c77e94cc78a9bf59683dd35540cee9f0f62eb323bc634242",
+      "bytes": 14374
+    },
+    {
+      "path": "05_Stage2_Specification.txt",
+      "sha256": "c0ec17039c01e85ca276e5dd7e20db5a24c31b623c9c1d4d1506d9aeb7f454bf",
+      "bytes": 13536
+    },
+    {
+      "path": "README.txt",
+      "sha256": "78ec447e98c4bf8c8408f0c6681f8748d0fd6d2220554cddad61633483a9d395",
+      "bytes": 4659
+    },
+    {
+      "path": "SafeVOC_Context_Pack_v1_1.md",
+      "sha256": "6f89f50490d5fd2bb9f2a644cca6245b8f50948d9d6757a25a17bf81381c167f",
+      "bytes": 20752
+    },
+    {
+      "path": "SafeVOC_Context_Pack_v1_1.pdf",
+      "sha256": "c5cafd249585e08ccf710958674e243866a5c9139d1e9f8a5714f8b35ce5840d",
+      "bytes": 120728
+    },
+    {
+      "path": "SafeVOC_Execution_Settings_v1_1.json",
+      "sha256": "4c87f1c0b8f967726e9b3f4e3739083fc15e7b88eaf64057eb4fb0d57dbca54c",
+      "bytes": 13580
+    },
+    {
+      "path": "SafeVOC_PoC_and_AI_Instructions_v1_1.pdf",
+      "sha256": "fa019a449d4478125b90a5e48c444c2249cb039102f61be494d6031c2f4a07b9",
+      "bytes": 216409
+    },
+    {
+      "path": "prompts/few_shot_8.txt",
+      "sha256": "7d70b0ec61c55b9953640c9333a2145e70474fa720a3184e6eda056807b55f7c",
+      "bytes": 13308
+    },
+    {
+      "path": "prompts/few_shot_8_rag_3.txt",
+      "sha256": "8c7dde9254fc7590768ef8f980b88549e5f0ff3686a700d7d7485d431ebed490",
+      "bytes": 13351
+    },
+    {
+      "path": "prompts/zero_shot.txt",
+      "sha256": "5c92ddf90987833d5d8ef5f7c4ec1542a42e4692eee524b2f12cfc802b5aec51",
+      "bytes": 13130
+    },
+    {
+      "path": "stage2/SafeVOC_Official_Event_Catalog_r1.json",
+      "sha256": "3dbb9b66240b630d4c506601b5f109c9da132eb360235fd108efeea2fcffee6f",
+      "bytes": 5657
+    },
+    {
+      "path": "stage2/SafeVOC_Stage2_Decisions_r1.csv",
+      "sha256": "3e7f54a08aa76b5db7f8279d703890fac5d70e0f9bfe082dc6cede653911493a",
+      "bytes": 4266
+    },
+    {
+      "path": "stage2/SafeVOC_Stage2_Decisions_r1.json",
+      "sha256": "b12ecacef3036330c615a38f2baff2a831f5a2273ce8ed5b199ebcb3f2e5dfba",
+      "bytes": 6407
+    },
+    {
+      "path": "stage2/SafeVOC_Stage2_Settings_r1.json",
+      "sha256": "4472ec41b9e149b44634ebc074d4195c00ca9017a9d21f63d55ccce47690c9a0",
+      "bytes": 10710
+    },
+    {
+      "path": "stage2/source_verification_manifest.json",
+      "sha256": "0db405b5559837ca63506904b5a283bd0aa476d24e993467b35d48b2dc007acf",
+      "bytes": 1024
+    }
+  ],
+  "updated_on": "2026-12-04",
+  "PE23_012_selected_for_stage2": true,
+  "EV6_pre_inference_viewing_prohibited": true,
+  "EV6_reports_opened_in_this_revision": false,
+  "execution_policy_revision": "2026-12-04-kimi-k26-full-scope",
+  "previous_release_rendered_copies_retained": [
+    "SafeVOC_Context_Pack_v1_1.pdf",
+    "deliverables/SafeVOC_PoC_and_AI_Instructions_v1_1.zip"
+  ],
+  "execution_settings_authority": "SafeVOC_Execution_Settings_v1_1.json and the referenced delivery stage2 settings",
+  "submission_pdf": {
+    "state": "first_submission_before_paid_execution",
+    "source_files": [
+      "00_SafeVOC_PoC.txt",
+      "01_LLM_Classification_Instruction.txt",
+      "01a_LLM_Frozen_Rules.txt",
+      "02_Experiment_Evaluation_Instruction.txt",
+      "03_Project_Page_Instruction.txt",
+      "04_Execution_Settings.txt",
+      "05_Stage2_Specification.txt"
+    ],
+    "stage2_collection_manifest": "research/20261203/stage2_data/collection_manifest.json",
+    "kimi_model_id": "moonshotai/Kimi-K2.6",
+    "kimi_model_decision_owner": "나",
+    "revised_project_cost": "pending_coding_review",
+    "paid_execution_timing": "after_first_submission_feedback_is_reflected"
+  }
+}

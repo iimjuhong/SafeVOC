@@ -1,0 +1,13 @@
+{
+  "method": "grep -a -r -l -i -E 및 PDF 텍스트·ZIP 멤버 추출",
+  "matched_files": {
+    "sk_token": 0,
+    "deepinfra_assignment_or_token": 0,
+    "bearer_token": 0,
+    "student_id": 0
+  },
+  "scanned_files_before_record": 163,
+  "published_notebook_saved_outputs": 0,
+  "published_checkpoint_or_raw_call_log": 0,
+  "largest_file_bytes": 19374984
+}

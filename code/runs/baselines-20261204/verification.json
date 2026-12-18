@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "baselines_only",
+  "classification_metrics": "passed",
+  "confusion_and_ci": "passed",
+  "selection_lock": "passed",
+  "baseline_representative": "M02",
+  "decisions_sha256": "730aa49c701d4e1d8b1d0246769e4413335af52d40a5f32edf322c8c11bd3fc7",
+  "evaluation_cases": {
+    "test_main": 73,
+    "test_ext": 78
+  },
+  "all_15_completed": false,
+  "llm_status": "not_executed",
+  "api_attempts": 0
+}

@@ -1,0 +1,20 @@
+{
+  "state": "not_executed",
+  "cutoff": null,
+  "monthly": [],
+  "comparisons": [],
+  "alert_groups": [],
+  "agreement": [],
+  "coverage": [],
+  "costs": [],
+  "briefs": [],
+  "representatives": [],
+  "agreement_pair": [
+    "llm",
+    "baseline"
+  ],
+  "representative_roles": [
+    "llm",
+    "baseline"
+  ]
+}

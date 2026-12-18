@@ -1,0 +1,26 @@
+{
+  "provider_invoice": {
+    "provider": "DeepInfra",
+    "actual_usd": 4.39,
+    "state": "provider_total_confirmed",
+    "source": "DeepInfra 실제 사용료 합계, 프로젝트 사용자 확인",
+    "scope": "DeepInfra aggregate inclusive of the quoted project provider spend",
+    "estimated_krw_at_runtime_fx_tax_fee": 6533.946538900001,
+    "settled_card_krw": null,
+    "attempt_level_invoice_available": false,
+    "stage_allocation_available": false
+  },
+  "usage_estimate_usd": {
+    "stage1_current_run": 2.0718491240000017,
+    "stage2_current_run": 2.2855207500000008,
+    "current_run_total": 4.357369874000002
+  },
+  "invoice_minus_current_run_usage_estimate_usd": 0.03263012599999726,
+  "attempts": {
+    "stage1": 2803,
+    "stage2": 1461
+  },
+  "difference_note": "사용량 가격표 추정은 이번 실행 기준이다. 청구 합계는 요청별·단계별로 배분할 수 없다.",
+  "billing_evidence_sha256": "466883fe670eea33d69b9321816f0a61c240659c72cc56a7a7e127ca88e6dd52",
+  "new_api_calls": 0
+}

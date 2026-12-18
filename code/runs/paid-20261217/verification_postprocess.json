@@ -1,0 +1,45 @@
+{
+  "status": "completed_with_billing_allocation_pending",
+  "stage1_validator": {
+    "file": "verification.json",
+    "classification_metrics": "passed",
+    "selection_lock": "passed",
+    "process_exit_code": 2
+  },
+  "historical_verification": "동결 파일 해시에 맞는 결정 이력 1~25항 접두부와 기준선 보관 체크포인트를 임시 위치에서 복원한 뒤 validate_artifacts.py 실행. 원본 잠금 유지.",
+  "stage2": {
+    "status": "passed",
+    "scope": 1459,
+    "monthly_rows": 18924,
+    "briefs": 141,
+    "manual_audit": "미실시"
+  },
+  "gemma": {
+    "status": "complete",
+    "method_ids": [
+      "M13",
+      "M14",
+      "M15"
+    ],
+    "validation_fence_recovered": 93
+  },
+  "billing": {
+    "provider_usd_confirmed": 4.39,
+    "attempt_billing_and_card_krw": "pending"
+  },
+  "new_paid_api_calls": 0,
+  "unit_tests": {
+    "passed": 52
+  },
+  "files_sha256": {
+    "results.json": "ff5bc8a8b4c94233c1a8ef566c05f150cb660a8b8bbbaf71d63b78a044c2b48e",
+    "predictions.json": "31598b97cf69b0fe5fe4a735095d24f39d15b4a830cef91f05e15d667a696b21",
+    "signals.json": "697933be4312e381f82a47282a64bf91e99d980664c1d78ae711a5b7df7bf06d",
+    "stage2_taxonomy_lock.json": "ab9c339cd337c5957b5fe115eb6a5e7977b8e4e6b14c2831be8e7dc36745248f",
+    "posthoc_gemma_fence_strip.json": "c21ff766945b1c230a1f10ba4dfa701f4be115772e29070826790573750eddc0",
+    "stage2_briefs.md": "26610766b04f15cd104a9fd1c379ef7c8e0fae7a2c7f45aa2f5f97fa336e5564",
+    "billing_reconciliation.json": "080d2f01c50a4b7356b111d60531539da59a60b0d4651be94331356ff53a3901",
+    "verification.json": "99e60459180f216fb459ab1e452562249b79eb751ba4d09961170e65209d8486",
+    "operating_points.json": "e8fcafdb65b0b3e3001df11a8d871328e6ebc1bc4afb3e0b8c40535edd57afda"
+  }
+}

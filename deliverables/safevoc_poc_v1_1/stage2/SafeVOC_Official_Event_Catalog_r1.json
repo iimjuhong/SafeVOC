@@ -1,0 +1,184 @@
+{
+  "catalog_revision": "stage2-r1",
+  "verified_on": "2026-12-04",
+  "purpose": "official reference facts, not gold labels or model outputs",
+  "api_direct_query_status": "failed_network_name_resolution; no empty-data or successful collection claim",
+  "events": [
+    {
+      "event_id": "PE23-011",
+      "status": "verified_official_document",
+      "date": "2023-06-08",
+      "date_kind": "investigation_opened",
+      "scope": [
+        {
+          "make": "HYUNDAI",
+          "model": "IONIQ 5",
+          "years": [
+            2022
+          ]
+        }
+      ],
+      "source_url": "https://static.nhtsa.gov/odi/inv/2023/INCLA-PE23011-18973.pdf",
+      "source_location": "pages1-2, Date Opened and action summary",
+      "user_exposure": "ICCU monthly series already reviewed",
+      "event_matching_status": "to_freeze_and_log_before_case_scoring"
+    },
+    {
+      "event_id": "24V-204",
+      "status": "verified_official_document",
+      "date": "2024-03-15",
+      "date_kind": "initial_Part573_submission",
+      "scope": [
+        {
+          "make": "HYUNDAI",
+          "model": "IONIQ 5",
+          "years": [
+            2022,
+            2023,
+            2024
+          ]
+        },
+        {
+          "make": "HYUNDAI",
+          "model": "IONIQ 6",
+          "years": [
+            2023,
+            2024
+          ]
+        },
+        {
+          "make": "GENESIS",
+          "model": "GV60",
+          "years": [
+            2023,
+            2024
+          ]
+        },
+        {
+          "make": "GENESIS",
+          "model": "GV70 Electrified",
+          "years": [
+            2023,
+            2024
+          ]
+        },
+        {
+          "make": "GENESIS",
+          "model": "G80 Electrified",
+          "years": [
+            2023,
+            2024
+          ]
+        }
+      ],
+      "EV6_in_scope": false,
+      "source_url": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V204-1453.PDF",
+      "source_location": "pages1-2, Submission Date and complete Vehicle Information list",
+      "other_document_version": {
+        "date": "2024-05-02",
+        "role": "amended_document_submission_not_first_event_date",
+        "source_url": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V204-3334.PDF"
+      },
+      "do_not_expand_collection_to_all_scope_models": true
+    },
+    {
+      "event_id": "24V-200",
+      "status": "scope_verified_event_date_pending",
+      "date": null,
+      "date_kind": null,
+      "scope": [
+        {
+          "make": "KIA",
+          "model": "EV6",
+          "years": [
+            2022,
+            2023,
+            2024
+          ]
+        }
+      ],
+      "source_url": "https://static.nhtsa.gov/odi/rcl/2024/RCONL-24V200-4259.pdf",
+      "source_location": "page1, Recall Number and affected model years",
+      "owner_notice_date": "2024-04-29",
+      "owner_notice_date_is_not_used_as_initial_recall_date": true,
+      "relationship": "separate_campaign_from_24V-204",
+      "display_if_unverified": "[확인 필요]"
+    },
+    {
+      "event_id": "PE23-012",
+      "status": "verified_official_document",
+      "date": "2023-07-03",
+      "date_kind": "investigation_opened",
+      "scope": [
+        {
+          "make": "KIA",
+          "model": "EV6",
+          "years": [
+            2022
+          ]
+        }
+      ],
+      "source_url": "https://static.nhtsa.gov/odi/inv/2023/INOA-PE23012-8615.PDF",
+      "source_location": "page1, Date Opened and Products",
+      "selected_for_stage2": true,
+      "decision_owner": "나",
+      "selection_reason": "같은 E-GMP 플랫폼의 확장 사례이며, 사용자가 EV6 신고를 아직 열람하지 않아 ICCU보다 사전 검증에 가까움",
+      "user_had_reviewed_EV6_reports_at_selection": false,
+      "pre_inference_viewing_policy": "EV6 데이터는 2단계 판정 전까지 열람하지 않는다.",
+      "exposure_interpretation": "closer_to_prospective_validation_than_preinspected_ICCU; existing_retrospective_leakage_limits_remain",
+      "event_matching_status": "to_freeze_and_log_before_case_scoring"
+    },
+    {
+      "event_id": "23V865",
+      "status": "user_example_pending_official_source_and_case_selection",
+      "date": null,
+      "scope": null,
+      "source_url": null,
+      "candidate_vehicle": "CAMRY 2020",
+      "user_had_reviewed_case": false,
+      "assistant_exposure": "search snippets encountered during source verification, before taxonomy freeze",
+      "not_a_verified_independent_holdout": true,
+      "display_if_unverified": "[확인 필요]"
+    },
+    {
+      "event_id": null,
+      "status": "official_event_list_confirmation_needed",
+      "candidate_vehicle": "ACCORD 2020",
+      "date": null,
+      "scope": null,
+      "source_url": null,
+      "user_had_reviewed_case": false,
+      "display_if_unverified": "[확인 필요]"
+    }
+  ],
+  "selected_additional_vehicle_years": [
+    {
+      "make": "KIA",
+      "model": "EV6",
+      "year": 2022,
+      "decision_owner": "나",
+      "official_document_existence_verified": true,
+      "source_event": "PE23-012",
+      "API_response_verified": false
+    },
+    {
+      "make": "HYUNDAI",
+      "model": "IONIQ 6",
+      "year": 2023,
+      "decision_owner": "나",
+      "official_document_existence_verified": true,
+      "source_event": "24V-204",
+      "API_response_verified": false
+    },
+    {
+      "make": "GENESIS",
+      "model": "GV60",
+      "year": 2023,
+      "decision_owner": "나",
+      "official_document_existence_verified": true,
+      "source_event": "24V-204",
+      "API_response_verified": false
+    }
+  ],
+  "case_selection_update": "PE23-012_included_by_user_2026-12-04"
+}

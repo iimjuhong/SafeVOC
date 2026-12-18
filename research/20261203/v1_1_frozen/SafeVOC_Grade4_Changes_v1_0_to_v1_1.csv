@@ -1,0 +1,6 @@
+﻿review_order,dataset,odi_number,v1_0_risk_level,v1_0_status,v1_0_codes,v1_1_risk_level,v1_1_status,v1_1_codes,grade4_change,change_reason,label_provenance,same_incident_group
+57,training_100_ai_draft,11471649,3,잠정,R3-FUNCTION,4,확정,R4-CONTROL,추가,고속 비의도 실제 제동,AI 초안에 승인 규칙 적용; 개별 사람 승인과 구분,
+67,training_100_ai_draft,11355235,3,잠정,R3-FUNCTION,4,확정,R4-CONTROL,추가,고속 비의도 실제 제동,AI 초안에 승인 규칙 적용; 개별 사람 승인과 구분,
+133,training_100_ai_draft,11471225,3,잠정,R3-FUNCTION,4,확정,R4-CONTROL,추가,80mph 제동 불능; 숫자 속도 기준 적용,AI 초안에 승인 규칙 적용; 개별 사람 승인과 구분,
+145,training_100_ai_draft,11462766,4,확정,R4-CONTROL,3,확정,R3-FUNCTION,제외,40mph 수치 우선; 개별 변경 승인,사용자 개별 변경 승인,
+150,training_100_ai_draft,11555392,,판정보류,,4,확정,R4-FIRE,추가,무탑승 주차 실제 차량 화재,AI 초안에 승인 규칙 적용; 개별 사람 승인과 구분,

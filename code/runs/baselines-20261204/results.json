@@ -1,0 +1,4887 @@
+{
+  "schema_version": 1,
+  "stage": 1,
+  "execution_id": "baselines-20261204",
+  "rule_revision": "20261203-r2",
+  "source_hashes": {
+    "research/20261203/SafeVOC_Experiment_v1_Plan_and_Blind_Reviews.zip": "fbb98aa241de2a147b920667da37cb0e27d11f650b65c1225ed1470b614eab76",
+    "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Manifest.json": "89ae725a916c9262c35a702402d5e5554f1364a9d80135366bf9c0032c8ecf88",
+    "deliverables/safevoc_poc_v1_1/01a_LLM_Frozen_Rules.txt": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+    "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Labels_v1_0.csv": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+    "research/20261203/v1_1_review/SafeVOC_Development_50_v1_1_Compatibility.csv": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638",
+    "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+    "research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8.txt": "7d70b0ec61c55b9953640c9333a2145e70474fa720a3184e6eda056807b55f7c",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json": "80ff571e700d678f134406b4df8c6fa8a2fde956e5068067dcdbe220f4d4eb14",
+    "research/20261203/v1_1_audit/SafeVOC_250_Row_Trace.csv": "05b7e6718f7cc72052566ca1a19581cd8ce326349a8789dad1e42e7c354f8ee4",
+    "research/20261203/v1_1_audit/SafeVOC_Final_Audit_Manifest.json": "967457d27f37f75ab5711bb744caac6636402cf321498093cfdb3ab83e5e1c90",
+    "research/20261203/history_v0_to_v1_0/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+    "research/20261203/data/SafeVOC_Public_VOC_1061.csv": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+    "code/stage1_protocol.json": "5522deba2c6587a9fff3ba8301762fa87ad8c3396e326b555ceadf92a9fefd42",
+    "deliverables/safevoc_poc_v1_1/SafeVOC_Execution_Settings_v1_1.json": "4c87f1c0b8f967726e9b3f4e3739083fc15e7b88eaf64057eb4fb0d57dbca54c",
+    "deliverables/safevoc_poc_v1_1/stage2/SafeVOC_Stage2_Settings_r1.json": "4472ec41b9e149b44634ebc074d4195c00ca9017a9d21f63d55ccce47690c9a0",
+    "research/20261203/v1_1_review/SafeVOC_Audit_Manifest.json": "1ad90b1cbbd78bb9ab7632d2911ef8915cc05fb29022133b2c49396eb4f55d79",
+    "research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Sensitivity_67_IDs_No_Gold.csv": "eedccfb0aca51cfac208642872924828a0b351597ac49e8d0fbe46d6e1a3659a",
+    "research/20261203/v1_1_frozen/SafeVOC_Rubric_v1_1_Frozen_r2.md": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+    "research/20261203/experiment_v1/SafeVOC_Split_Manifest_v1.json": "00ff6504eef773917750c8d6a3bd8f8832f6478bc6fb4e697997a5c31ac47d42",
+    "deliverables/safevoc_poc_v1_1/prompts/zero_shot.txt": "5c92ddf90987833d5d8ef5f7c4ec1542a42e4692eee524b2f12cfc802b5aec51",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8_rag_3.txt": "8c7dde9254fc7590768ef8f980b88549e5f0ff3686a700d7d7485d431ebed490",
+    "research/20261203/stage2_data/collection_manifest.json": "9c5e39bf3828009784ca54cfdbc0665689fb54e8f9b08252124da6aff827342c",
+    "code/method_registry.json": "76cdbc7c06fbe8a0872e7aa2fb2dfb06a92dcda42d937cf2eda02398def50c9d",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Rubric_Exposure_Ledger_100.csv": "01b1973a259a3afae914d8d47ce6f3c213cde34e8e57672e77861f7801f71b81",
+    "code/DECISIONS.md": "730aa49c701d4e1d8b1d0246769e4413335af52d40a5f32edf322c8c11bd3fc7",
+    "research/20261203/v1_1_audit/SafeVOC_Rollback_and_Reassessment_Log.csv": "b0bf8bda8b3447b5433feeeafc995cb87386e4451a25321507b0bacbb4ef2c8e"
+  },
+  "state": "partial",
+  "method_registry": [
+    {
+      "method_id": "M01",
+      "family": "Classical",
+      "model": "TF-IDF + Logistic Regression",
+      "condition": "supervised",
+      "primary_run": "fixed validation-selected configuration; random_state42 where applicable",
+      "backend_id": "sklearn.linear_model.LogisticRegression"
+    },
+    {
+      "method_id": "M02",
+      "family": "Classical",
+      "model": "TF-IDF + Linear SVM",
+      "condition": "supervised",
+      "primary_run": "fixed validation-selected configuration; random_state42 where applicable",
+      "backend_id": "sklearn.svm.LinearSVC"
+    },
+    {
+      "method_id": "M03",
+      "family": "BERT",
+      "model": "BERT-base-uncased",
+      "condition": "fine_tuning",
+      "primary_run": "seed42; seed17/2026 stability supplement",
+      "backend_id": "google-bert/bert-base-uncased"
+    },
+    {
+      "method_id": "M04",
+      "family": "Kimi",
+      "model": "Kimi-K2.6",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K2.6"
+    },
+    {
+      "method_id": "M05",
+      "family": "Kimi",
+      "model": "Kimi-K2.6",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K2.6"
+    },
+    {
+      "method_id": "M06",
+      "family": "Kimi",
+      "model": "Kimi-K2.6",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K2.6"
+    },
+    {
+      "method_id": "M07",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M08",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M09",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M10",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M11",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M12",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M13",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    },
+    {
+      "method_id": "M14",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    },
+    {
+      "method_id": "M15",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    }
+  ],
+  "audit": {
+    "sizes": {
+      "train": 81,
+      "validation": 31,
+      "test_main": 73,
+      "rag": 73,
+      "fixed": 8,
+      "test_ext": 78
+    },
+    "raw_rows": 1061,
+    "evaluation_grade_counts": {
+      "1": 7,
+      "2": 21,
+      "3": 36,
+      "4": 9
+    },
+    "extension_grade_counts": {
+      "1": 13,
+      "2": 23,
+      "3": 26,
+      "4": 16
+    },
+    "extension_total_reviewed": 100,
+    "extension_labels_sha256": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+    "extension_text_groups_disjoint": true,
+    "evaluation_combined_rows": 151,
+    "sensitivity_rows": 67,
+    "rubric_revision": "20261203-r2",
+    "rubric_sha256": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+    "rubric_hash_matches": true,
+    "raw_sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+    "raw_zip_member_hash_matches": true,
+    "confirmed_disjoint_groups": true,
+    "evaluation_inference_locked_during_prepare": true,
+    "approved_development_code_orders": [
+      5,
+      35,
+      37
+    ],
+    "validation_trace_code_overrides": [
+      37
+    ]
+  },
+  "review_history": {
+    "test_main": "평가 후보 100건은 Claude 초안을 바탕으로 원문과 대조해 검토·확정함(블라인드 판정 아님)",
+    "test_ext": "Claude 초안을 사용자가 원문과 대조해 검토함. 100건 전체 동의, 수정 0건, 비블라인드."
+  },
+  "selection": {
+    "selected": {
+      "baseline": "M02",
+      "llm": null
+    },
+    "scores": {
+      "M01": 0.3643790849673203,
+      "M02": 0.45278298936835526,
+      "M03": 0.24415204678362573,
+      "M04": null,
+      "M05": null,
+      "M06": null,
+      "M07": null,
+      "M08": null,
+      "M09": null,
+      "M10": null,
+      "M11": null,
+      "M12": null,
+      "M13": null,
+      "M14": null,
+      "M15": null
+    },
+    "locked_at": "2026-12-04T09:39:43.177850+00:00",
+    "validation_sha256": "e2b03bbbdd7d424cf221661a8224d94231c64be9779700b99b71b4789f9ea2d0",
+    "lock_sha256": "56cfebef34dcac3f2c911264247d1242828aafdc853e50ec629901832fee195e",
+    "generation": {
+      "state": "awaiting_llm_pilot",
+      "rule_id": "validation_pilot_max_generation_tokens_times_2",
+      "cap": null
+    },
+    "validation_file": "baseline_validation_predictions.json",
+    "partial_lock_file": "partial_baseline_lock.json",
+    "decisions_sha256": "730aa49c701d4e1d8b1d0246769e4413335af52d40a5f32edf322c8c11bd3fc7"
+  },
+  "test_main": {
+    "resamples": 5000,
+    "seed": 2026120301,
+    "methods": {
+      "M01": {
+        "n": 73,
+        "macro_f1": 0.5194912958070853,
+        "per_grade_f1": {
+          "1": 0.5,
+          "2": 0.4864864864864865,
+          "3": 0.7105263157894737,
+          "4": 0.38095238095238093
+        },
+        "recall_grade4": {
+          "hits": 4,
+          "n": 9,
+          "value": 0.4444444444444444,
+          "ci95": [
+            0.18877852109766463,
+            0.7333487065045068
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 39,
+          "n": 45,
+          "value": 0.8666666666666667,
+          "ci95": [
+            0.7382269817382293,
+            0.9374285125243192
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 13,
+          "n": 28,
+          "value": 0.4642857142857143
+        },
+        "valid_output": {
+          "hits": 73,
+          "n": 73,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              3,
+              3,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              9,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              27,
+              5,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              3,
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.37092446783236255,
+          0.6477997360209491
+        ],
+        "execution": {
+          "attempted_cases": 73,
+          "complete": true,
+          "statuses": {
+            "valid": 73
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11687756",
+            "11687757"
+          ],
+          "predicted_3": [
+            "11677516",
+            "11453813",
+            "11389984"
+          ]
+        }
+      },
+      "M02": {
+        "n": 73,
+        "macro_f1": 0.46060717632882586,
+        "per_grade_f1": {
+          "1": 0.4,
+          "2": 0.35714285714285715,
+          "3": 0.7216494845360825,
+          "4": 0.36363636363636365
+        },
+        "recall_grade4": {
+          "hits": 2,
+          "n": 9,
+          "value": 0.2222222222222222,
+          "ci95": [
+            0.06322510711784673,
+            0.5474110308930109
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 43,
+          "n": 45,
+          "value": 0.9555555555555556,
+          "ci95": [
+            0.851724892305644,
+            0.9877258732932801
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 20,
+          "n": 28,
+          "value": 0.7142857142857143
+        },
+        "valid_output": {
+          "hits": 73,
+          "n": 73,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              2,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              35,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              6,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.29697394118937903,
+          0.6005283648498332
+        ],
+        "execution": {
+          "attempted_cases": 73,
+          "complete": true,
+          "statuses": {
+            "valid": 73
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11687757"
+          ],
+          "predicted_3": [
+            "11687756",
+            "11712955",
+            "11434263",
+            "11677516",
+            "11453813",
+            "11389984"
+          ]
+        }
+      },
+      "M03": {
+        "n": 73,
+        "macro_f1": 0.39717294900221733,
+        "per_grade_f1": {
+          "1": 0.25,
+          "2": 0.6341463414634146,
+          "3": 0.7045454545454546,
+          "4": 0.0
+        },
+        "recall_grade4": {
+          "hits": 0,
+          "n": 9,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.2991450484195439
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 39,
+          "n": 45,
+          "value": 0.8666666666666667,
+          "ci95": [
+            0.7382269817382293,
+            0.9374285125243192
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 13,
+          "n": 28,
+          "value": 0.4642857142857143
+        },
+        "valid_output": {
+          "hits": 73,
+          "n": 73,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              1,
+              1,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              13,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              31,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              8,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.28918764302059496,
+          0.5053603652538848
+        ],
+        "execution": {
+          "attempted_cases": 73,
+          "complete": true,
+          "statuses": {
+            "valid": 73
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11677516"
+          ],
+          "predicted_3": [
+            "11687756",
+            "11712955",
+            "11687757",
+            "11373822",
+            "11434263",
+            "11453813",
+            "11389984",
+            "11496811"
+          ]
+        }
+      },
+      "M04": null,
+      "M05": null,
+      "M06": null,
+      "M07": null,
+      "M08": null,
+      "M09": null,
+      "M10": null,
+      "M11": null,
+      "M12": null,
+      "M13": null,
+      "M14": null,
+      "M15": null
+    },
+    "differences": [
+      {
+        "a": "M05",
+        "b": "M04",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M06",
+        "b": "M05",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M08",
+        "b": "M07",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M09",
+        "b": "M08",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M11",
+        "b": "M10",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M12",
+        "b": "M11",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M14",
+        "b": "M13",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M15",
+        "b": "M14",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      }
+    ],
+    "evidence": {
+      "M04": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M05": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M06": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M07": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M08": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M09": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M10": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M11": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M12": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M13": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M14": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M15": {
+        "states": {
+          "not_executed": 73
+        },
+        "all_records": 73,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      }
+    },
+    "rag_changed_correctness": [
+      {
+        "rag": "M06",
+        "few": "M05",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M09",
+        "few": "M08",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M12",
+        "few": "M11",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M15",
+        "few": "M14",
+        "gained": [],
+        "lost": []
+      }
+    ],
+    "bert_seed_stability": {
+      "primary_seed": 42,
+      "by_seed": {
+        "42": {
+          "n": 73,
+          "macro_f1": 0.39717294900221733,
+          "per_grade_f1": {
+            "1": 0.25,
+            "2": 0.6341463414634146,
+            "3": 0.7045454545454546,
+            "4": 0.0
+          },
+          "recall_grade4": {
+            "hits": 0,
+            "n": 9,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2991450484195439
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 39,
+            "n": 45,
+            "value": 0.8666666666666667,
+            "ci95": [
+              0.7382269817382293,
+              0.9374285125243192
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 13,
+            "n": 28,
+            "value": 0.4642857142857143
+          },
+          "valid_output": {
+            "hits": 73,
+            "n": 73,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                1,
+                1,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                13,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                31,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                8,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "17": {
+          "n": 73,
+          "macro_f1": 0.5415972915972916,
+          "per_grade_f1": {
+            "1": 0.6153846153846154,
+            "2": 0.45454545454545453,
+            "3": 0.6349206349206349,
+            "4": 0.46153846153846156
+          },
+          "recall_grade4": {
+            "hits": 6,
+            "n": 9,
+            "value": 0.6666666666666666,
+            "ci95": [
+              0.3542021355803963,
+              0.879416181613089
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 35,
+            "n": 45,
+            "value": 0.7777777777777778,
+            "ci95": [
+              0.6373070782524372,
+              0.8745531446737361
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 9,
+            "n": 28,
+            "value": 0.32142857142857145
+          },
+          "valid_output": {
+            "hits": 73,
+            "n": 73,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                4,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                10,
+                6,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                20,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                6,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "2026": {
+          "n": 73,
+          "macro_f1": 0.4676767676767677,
+          "per_grade_f1": {
+            "1": 0.6,
+            "2": 0.4,
+            "3": 0.6888888888888889,
+            "4": 0.18181818181818182
+          },
+          "recall_grade4": {
+            "hits": 1,
+            "n": 9,
+            "value": 0.1111111111111111,
+            "ci95": [
+              0.01989088763854488,
+              0.4349997055766559
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 41,
+            "n": 45,
+            "value": 0.9111111111111111,
+            "ci95": [
+              0.7926642466571066,
+              0.9648888832736298
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 15,
+            "n": 28,
+            "value": 0.5357142857142857
+          },
+          "valid_output": {
+            "hits": 73,
+            "n": 73,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                3,
+                3,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                14,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                31,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                8,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "macro_f1_mean": 0.4688156694254256,
+      "macro_f1_sample_sd": 0.0722189068485509
+    },
+    "n": 73
+  },
+  "test_ext": {
+    "resamples": 5000,
+    "seed": 2026120301,
+    "methods": {
+      "M01": {
+        "n": 78,
+        "macro_f1": 0.52386242059084,
+        "per_grade_f1": {
+          "1": 0.47619047619047616,
+          "2": 0.5581395348837209,
+          "3": 0.576271186440678,
+          "4": 0.48484848484848486
+        },
+        "recall_grade4": {
+          "hits": 8,
+          "n": 16,
+          "value": 0.5,
+          "ci95": [
+            0.2799956361032602,
+            0.7200043638967397
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 38,
+          "n": 42,
+          "value": 0.9047619047619048,
+          "ci95": [
+            0.7793489419142898,
+            0.9623377511944262
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 12,
+          "n": 36,
+          "value": 0.3333333333333333
+        },
+        "valid_output": {
+          "hits": 78,
+          "n": 78,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              5,
+              6,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              12,
+              7,
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              17,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              8,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.40034016122923494,
+          0.6363729543720961
+        ],
+        "execution": {
+          "attempted_cases": 78,
+          "complete": true,
+          "statuses": {
+            "valid": 78
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11648605"
+          ],
+          "predicted_3": [
+            "11567148",
+            "11500052",
+            "11429239",
+            "11675390",
+            "11765511",
+            "11446599",
+            "11716391"
+          ]
+        }
+      },
+      "M02": {
+        "n": 78,
+        "macro_f1": 0.4371826505434451,
+        "per_grade_f1": {
+          "1": 0.5263157894736842,
+          "2": 0.3448275862068966,
+          "3": 0.5617977528089888,
+          "4": 0.3157894736842105
+        },
+        "recall_grade4": {
+          "hits": 3,
+          "n": 16,
+          "value": 0.1875,
+          "ci95": [
+            0.06591599071428142,
+            0.4300888096197413
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 41,
+          "n": 42,
+          "value": 0.9761904761904762,
+          "ci95": [
+            0.8767879842623336,
+            0.9957845958655676
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 25,
+          "n": 36,
+          "value": 0.6944444444444444
+        },
+        "valid_output": {
+          "hits": 78,
+          "n": 78,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              5,
+              1,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              25,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.3080745088448683,
+          0.5511904761904762
+        ],
+        "execution": {
+          "attempted_cases": 78,
+          "complete": true,
+          "statuses": {
+            "valid": 78
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [],
+          "predicted_3": [
+            "11670529",
+            "11648605",
+            "11365678",
+            "11494474",
+            "11567148",
+            "11500052",
+            "11429239",
+            "11675390",
+            "11765511",
+            "11446599",
+            "11511680",
+            "11716391",
+            "11589593"
+          ]
+        }
+      },
+      "M03": {
+        "n": 78,
+        "macro_f1": 0.4101470588235294,
+        "per_grade_f1": {
+          "1": 0.47058823529411764,
+          "2": 0.5833333333333334,
+          "3": 0.5866666666666667,
+          "4": 0.0
+        },
+        "recall_grade4": {
+          "hits": 0,
+          "n": 16,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344364
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 37,
+          "n": 42,
+          "value": 0.8809523809523809,
+          "ci95": [
+            0.7499960973799032,
+            0.9480619667224176
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 12,
+          "n": 36,
+          "value": 0.3333333333333333
+        },
+        "valid_output": {
+          "hits": 78,
+          "n": 78,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              4,
+              6,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              9,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              22,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              15,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.3015530198565913,
+          0.497082909942499
+        ],
+        "execution": {
+          "attempted_cases": 78,
+          "complete": true,
+          "statuses": {
+            "valid": 78
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11648605"
+          ],
+          "predicted_3": [
+            "11663782",
+            "11670529",
+            "11365678",
+            "11494474",
+            "11567148",
+            "11500052",
+            "11429239",
+            "11675390",
+            "11350996",
+            "11765511",
+            "11714884",
+            "11446599",
+            "11511680",
+            "11716391",
+            "11589593"
+          ]
+        }
+      },
+      "M04": null,
+      "M05": null,
+      "M06": null,
+      "M07": null,
+      "M08": null,
+      "M09": null,
+      "M10": null,
+      "M11": null,
+      "M12": null,
+      "M13": null,
+      "M14": null,
+      "M15": null
+    },
+    "differences": [
+      {
+        "a": "M05",
+        "b": "M04",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M06",
+        "b": "M05",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M08",
+        "b": "M07",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M09",
+        "b": "M08",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M11",
+        "b": "M10",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M12",
+        "b": "M11",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M14",
+        "b": "M13",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M15",
+        "b": "M14",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      }
+    ],
+    "evidence": {
+      "M04": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M05": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M06": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M07": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M08": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M09": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M10": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M11": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M12": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M13": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M14": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M15": {
+        "states": {
+          "not_executed": 78
+        },
+        "all_records": 78,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      }
+    },
+    "rag_changed_correctness": [
+      {
+        "rag": "M06",
+        "few": "M05",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M09",
+        "few": "M08",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M12",
+        "few": "M11",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M15",
+        "few": "M14",
+        "gained": [],
+        "lost": []
+      }
+    ],
+    "bert_seed_stability": {
+      "primary_seed": 42,
+      "by_seed": {
+        "42": {
+          "n": 78,
+          "macro_f1": 0.4101470588235294,
+          "per_grade_f1": {
+            "1": 0.47058823529411764,
+            "2": 0.5833333333333334,
+            "3": 0.5866666666666667,
+            "4": 0.0
+          },
+          "recall_grade4": {
+            "hits": 0,
+            "n": 16,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.1936076805344364
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 37,
+            "n": 42,
+            "value": 0.8809523809523809,
+            "ci95": [
+              0.7499960973799032,
+              0.9480619667224176
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 12,
+            "n": 36,
+            "value": 0.3333333333333333
+          },
+          "valid_output": {
+            "hits": 78,
+            "n": 78,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                4,
+                6,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                22,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                15,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "17": {
+          "n": 78,
+          "macro_f1": 0.5482633053221289,
+          "per_grade_f1": {
+            "1": 0.47619047619047616,
+            "2": 0.6274509803921569,
+            "3": 0.56,
+            "4": 0.5294117647058824
+          },
+          "recall_grade4": {
+            "hits": 9,
+            "n": 16,
+            "value": 0.5625,
+            "ci95": [
+              0.3317855639881191,
+              0.7690134759450764
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 35,
+            "n": 42,
+            "value": 0.8333333333333334,
+            "ci95": [
+              0.6939599725535116,
+              0.9168408335360193
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 7,
+            "n": 36,
+            "value": 0.19444444444444445
+          },
+          "valid_output": {
+            "hits": 78,
+            "n": 78,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                5,
+                7,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                16,
+                4,
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                3,
+                14,
+                7,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                5,
+                9,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "2026": {
+          "n": 78,
+          "macro_f1": 0.4868390663264305,
+          "per_grade_f1": {
+            "1": 0.47058823529411764,
+            "2": 0.5116279069767442,
+            "3": 0.6493506493506493,
+            "4": 0.3157894736842105
+          },
+          "recall_grade4": {
+            "hits": 3,
+            "n": 16,
+            "value": 0.1875,
+            "ci95": [
+              0.06591599071428142,
+              0.4300888096197413
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 40,
+            "n": 42,
+            "value": 0.9523809523809523,
+            "ci95": [
+              0.8421014760304115,
+              0.9868424750910945
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 14,
+            "n": 36,
+            "value": 0.3888888888888889
+          },
+          "valid_output": {
+            "hits": 78,
+            "n": 78,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                4,
+                7,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                11,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                25,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                12,
+                3,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "macro_f1_mean": 0.4817498101573629,
+      "macro_f1_sample_sd": 0.06919862558592667
+    },
+    "n": 78
+  },
+  "combined_151": {
+    "resamples": 5000,
+    "seed": 2026120301,
+    "methods": {
+      "M01": {
+        "n": 151,
+        "macro_f1": 0.5265361952861953,
+        "per_grade_f1": {
+          "1": 0.48484848484848486,
+          "2": 0.525,
+          "3": 0.6518518518518519,
+          "4": 0.4444444444444444
+        },
+        "recall_grade4": {
+          "hits": 12,
+          "n": 25,
+          "value": 0.48,
+          "ci95": [
+            0.30031285954112974,
+            0.6650148304964322
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 77,
+          "n": 87,
+          "value": 0.8850574712643678,
+          "ci95": [
+            0.8011941795053156,
+            0.9363545220434654
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 25,
+          "n": 64,
+          "value": 0.390625
+        },
+        "valid_output": {
+          "hits": 151,
+          "n": 151,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              8,
+              9,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              21,
+              16,
+              6,
+              0,
+              0
+            ],
+            [
+              2,
+              5,
+              44,
+              11,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              10,
+              12,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.4360119224618613,
+          0.6123768525961494
+        ],
+        "execution": {
+          "attempted_cases": 151,
+          "complete": true,
+          "statuses": {
+            "valid": 151
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11687756",
+            "11687757",
+            "11648605"
+          ],
+          "predicted_3": [
+            "11677516",
+            "11453813",
+            "11389984",
+            "11567148",
+            "11500052",
+            "11429239",
+            "11675390",
+            "11765511",
+            "11446599",
+            "11716391"
+          ]
+        }
+      },
+      "M02": {
+        "n": 151,
+        "macro_f1": 0.45303260933200634,
+        "per_grade_f1": {
+          "1": 0.4827586206896552,
+          "2": 0.3508771929824561,
+          "3": 0.6451612903225806,
+          "4": 0.3333333333333333
+        },
+        "recall_grade4": {
+          "hits": 5,
+          "n": 25,
+          "value": 0.2,
+          "ci95": [
+            0.0886058468680258,
+            0.39130950369540335
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 84,
+          "n": 87,
+          "value": 0.9655172413793104,
+          "ci95": [
+            0.903459176131256,
+            0.9882041794724941
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 45,
+          "n": 64,
+          "value": 0.703125
+        },
+        "valid_output": {
+          "hits": 151,
+          "n": 151,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              7,
+              2,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              34,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              60,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              19,
+              5,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.35267836686561416,
+          0.5427089469789615
+        ],
+        "execution": {
+          "attempted_cases": 151,
+          "complete": true,
+          "statuses": {
+            "valid": 151
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11687757"
+          ],
+          "predicted_3": [
+            "11687756",
+            "11712955",
+            "11434263",
+            "11677516",
+            "11453813",
+            "11389984",
+            "11670529",
+            "11648605",
+            "11365678",
+            "11494474",
+            "11567148",
+            "11500052",
+            "11429239",
+            "11675390",
+            "11765511",
+            "11446599",
+            "11511680",
+            "11716391",
+            "11589593"
+          ]
+        }
+      },
+      "M03": {
+        "n": 151,
+        "macro_f1": 0.4142620803749914,
+        "per_grade_f1": {
+          "1": 0.4,
+          "2": 0.6067415730337079,
+          "3": 0.6503067484662577,
+          "4": 0.0
+        },
+        "recall_grade4": {
+          "hits": 0,
+          "n": 25,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.1331922509390484
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 76,
+          "n": 87,
+          "value": 0.8735632183908046,
+          "ci95": [
+            0.7876218511925265,
+            0.9279104712055445
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 25,
+          "n": 64,
+          "value": 0.390625
+        },
+        "valid_output": {
+          "hits": 151,
+          "n": 151,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              5,
+              7,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              27,
+              17,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              53,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              23,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.3332334862725968,
+          0.4861952716697783
+        ],
+        "execution": {
+          "attempted_cases": 151,
+          "complete": true,
+          "statuses": {
+            "valid": 151
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11677516",
+            "11648605"
+          ],
+          "predicted_3": [
+            "11687756",
+            "11712955",
+            "11687757",
+            "11373822",
+            "11434263",
+            "11453813",
+            "11389984",
+            "11496811",
+            "11663782",
+            "11670529",
+            "11365678",
+            "11494474",
+            "11567148",
+            "11500052",
+            "11429239",
+            "11675390",
+            "11350996",
+            "11765511",
+            "11714884",
+            "11446599",
+            "11511680",
+            "11716391",
+            "11589593"
+          ]
+        }
+      },
+      "M04": null,
+      "M05": null,
+      "M06": null,
+      "M07": null,
+      "M08": null,
+      "M09": null,
+      "M10": null,
+      "M11": null,
+      "M12": null,
+      "M13": null,
+      "M14": null,
+      "M15": null
+    },
+    "differences": [
+      {
+        "a": "M05",
+        "b": "M04",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M06",
+        "b": "M05",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M08",
+        "b": "M07",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M09",
+        "b": "M08",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M11",
+        "b": "M10",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M12",
+        "b": "M11",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M14",
+        "b": "M13",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M15",
+        "b": "M14",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      }
+    ],
+    "evidence": {
+      "M04": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M05": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M06": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M07": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M08": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M09": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M10": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M11": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M12": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M13": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M14": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M15": {
+        "states": {
+          "not_executed": 151
+        },
+        "all_records": 151,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      }
+    },
+    "rag_changed_correctness": [
+      {
+        "rag": "M06",
+        "few": "M05",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M09",
+        "few": "M08",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M12",
+        "few": "M11",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M15",
+        "few": "M14",
+        "gained": [],
+        "lost": []
+      }
+    ],
+    "bert_seed_stability": {
+      "primary_seed": 42,
+      "by_seed": {
+        "42": {
+          "n": 151,
+          "macro_f1": 0.4142620803749914,
+          "per_grade_f1": {
+            "1": 0.4,
+            "2": 0.6067415730337079,
+            "3": 0.6503067484662577,
+            "4": 0.0
+          },
+          "recall_grade4": {
+            "hits": 0,
+            "n": 25,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.1331922509390484
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 76,
+            "n": 87,
+            "value": 0.8735632183908046,
+            "ci95": [
+              0.7876218511925265,
+              0.9279104712055445
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 25,
+            "n": 64,
+            "value": 0.390625
+          },
+          "valid_output": {
+            "hits": 151,
+            "n": 151,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                5,
+                7,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                27,
+                17,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                9,
+                53,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                23,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "17": {
+          "n": 151,
+          "macro_f1": 0.5446375243157346,
+          "per_grade_f1": {
+            "1": 0.5294117647058824,
+            "2": 0.5473684210526316,
+            "3": 0.6017699115044248,
+            "4": 0.5
+          },
+          "recall_grade4": {
+            "hits": 15,
+            "n": 25,
+            "value": 0.6,
+            "ci95": [
+              0.40739457358967,
+              0.7659669762225203
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 70,
+            "n": 87,
+            "value": 0.8045977011494253,
+            "ci95": [
+              0.7091678634827149,
+              0.8742661840110969
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 16,
+            "n": 64,
+            "value": 0.25
+          },
+          "valid_output": {
+            "hits": 151,
+            "n": 151,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                9,
+                10,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                26,
+                10,
+                5,
+                0,
+                0
+              ],
+              [
+                2,
+                11,
+                34,
+                15,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                6,
+                15,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "2026": {
+          "n": 151,
+          "macro_f1": 0.4793455823395943,
+          "per_grade_f1": {
+            "1": 0.5185185185185185,
+            "2": 0.46153846153846156,
+            "3": 0.6706586826347305,
+            "4": 0.26666666666666666
+          },
+          "recall_grade4": {
+            "hits": 4,
+            "n": 25,
+            "value": 0.16,
+            "ci95": [
+              0.0640345145667644,
+              0.3465362160717885
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 81,
+            "n": 87,
+            "value": 0.9310344827586207,
+            "ci95": [
+              0.8576030575941972,
+              0.9680111605574232
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 29,
+            "n": 64,
+            "value": 0.453125
+          },
+          "valid_output": {
+            "hits": 151,
+            "n": 151,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                7,
+                10,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                18,
+                26,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                56,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                20,
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "macro_f1_mean": 0.4794150623434401,
+      "macro_f1_sample_sd": 0.06518774974095724
+    },
+    "n": 151,
+    "supplementary": true
+  },
+  "sensitivity": {
+    "resamples": 5000,
+    "seed": 2026120303,
+    "methods": {
+      "M01": {
+        "n": 67,
+        "macro_f1": 0.4745627980922099,
+        "per_grade_f1": {
+          "1": 0.5,
+          "2": 0.4864864864864865,
+          "3": 0.6764705882352942,
+          "4": 0.23529411764705882
+        },
+        "recall_grade4": {
+          "hits": 2,
+          "n": 7,
+          "value": 0.2857142857142857,
+          "ci95": [
+            0.08221892400405684,
+            0.6410655481673807
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 33,
+          "n": 39,
+          "value": 0.8461538461538461,
+          "ci95": [
+            0.7027053635107331,
+            0.927525276230179
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 13,
+          "n": 28,
+          "value": 0.4642857142857143
+        },
+        "valid_output": {
+          "hits": 67,
+          "n": 67,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              3,
+              3,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              9,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              23,
+              5,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              3,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.3288183983034446,
+          0.6088614930391246
+        ],
+        "execution": {
+          "attempted_cases": 67,
+          "complete": true,
+          "statuses": {
+            "valid": 67
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11687756",
+            "11687757"
+          ],
+          "predicted_3": [
+            "11677516",
+            "11453813",
+            "11389984"
+          ]
+        }
+      },
+      "M02": {
+        "n": 67,
+        "macro_f1": 0.4279220779220779,
+        "per_grade_f1": {
+          "1": 0.4,
+          "2": 0.35714285714285715,
+          "3": 0.7045454545454546,
+          "4": 0.25
+        },
+        "recall_grade4": {
+          "hits": 1,
+          "n": 7,
+          "value": 0.14285714285714285,
+          "ci95": [
+            0.02567962434474355,
+            0.5131278292743188
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 37,
+          "n": 39,
+          "value": 0.9487179487179487,
+          "ci95": [
+            0.8311435995238639,
+            0.9858220445847259
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 20,
+          "n": 28,
+          "value": 0.7142857142857143
+        },
+        "valid_output": {
+          "hits": 67,
+          "n": 67,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              2,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              31,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              5,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.2631918453929324,
+          0.5764044284773966
+        ],
+        "execution": {
+          "attempted_cases": 67,
+          "complete": true,
+          "statuses": {
+            "valid": 67
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11687757"
+          ],
+          "predicted_3": [
+            "11687756",
+            "11712955",
+            "11677516",
+            "11453813",
+            "11389984"
+          ]
+        }
+      },
+      "M03": {
+        "n": 67,
+        "macro_f1": 0.40221518987341776,
+        "per_grade_f1": {
+          "1": 0.25,
+          "2": 0.65,
+          "3": 0.7088607594936709,
+          "4": 0.0
+        },
+        "recall_grade4": {
+          "hits": 0,
+          "n": 7,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.3543304350666873
+          ]
+        },
+        "recall_high_risk": {
+          "hits": 34,
+          "n": 39,
+          "value": 0.8717948717948718,
+          "ci95": [
+            0.7329425662025456,
+            0.9439718246302861
+          ]
+        },
+        "high_risk_false_alarm": {
+          "hits": 13,
+          "n": 28,
+          "value": 0.4642857142857143
+        },
+        "valid_output": {
+          "hits": 67,
+          "n": 67,
+          "value": 1.0
+        },
+        "abstain": 0,
+        "invalid": 0,
+        "confusion": {
+          "truth": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prediction": [
+            1,
+            2,
+            3,
+            4,
+            "ABSTAIN",
+            "INVALID"
+          ],
+          "counts": [
+            [
+              1,
+              1,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              13,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              28,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              6,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "macro_f1_ci95": [
+          0.29514363885088923,
+          0.5137467700258398
+        ],
+        "execution": {
+          "attempted_cases": 67,
+          "complete": true,
+          "statuses": {
+            "valid": 67
+          }
+        },
+        "grade4_miss_odis": {
+          "predicted_1_or_2": [
+            "11677516"
+          ],
+          "predicted_3": [
+            "11687756",
+            "11712955",
+            "11687757",
+            "11373822",
+            "11453813",
+            "11389984"
+          ]
+        }
+      },
+      "M04": null,
+      "M05": null,
+      "M06": null,
+      "M07": null,
+      "M08": null,
+      "M09": null,
+      "M10": null,
+      "M11": null,
+      "M12": null,
+      "M13": null,
+      "M14": null,
+      "M15": null
+    },
+    "differences": [
+      {
+        "a": "M05",
+        "b": "M04",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M06",
+        "b": "M05",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M08",
+        "b": "M07",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M09",
+        "b": "M08",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M11",
+        "b": "M10",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M12",
+        "b": "M11",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M14",
+        "b": "M13",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      },
+      {
+        "a": "M15",
+        "b": "M14",
+        "delta": null,
+        "ci95": null,
+        "complete": false
+      }
+    ],
+    "evidence": {
+      "M04": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M05": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M06": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M07": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M08": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M09": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M10": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M11": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M12": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M13": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M14": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      },
+      "M15": {
+        "states": {
+          "not_executed": 67
+        },
+        "all_records": 67,
+        "quotes_checked": 0,
+        "nonempty_string_quotes": 0,
+        "matched": 0,
+        "exact_match_rate_among_checked": null
+      }
+    },
+    "rag_changed_correctness": [
+      {
+        "rag": "M06",
+        "few": "M05",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M09",
+        "few": "M08",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M12",
+        "few": "M11",
+        "gained": [],
+        "lost": []
+      },
+      {
+        "rag": "M15",
+        "few": "M14",
+        "gained": [],
+        "lost": []
+      }
+    ],
+    "bert_seed_stability": {
+      "primary_seed": 42,
+      "by_seed": {
+        "42": {
+          "n": 67,
+          "macro_f1": 0.40221518987341776,
+          "per_grade_f1": {
+            "1": 0.25,
+            "2": 0.65,
+            "3": 0.7088607594936709,
+            "4": 0.0
+          },
+          "recall_grade4": {
+            "hits": 0,
+            "n": 7,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.3543304350666873
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 34,
+            "n": 39,
+            "value": 0.8717948717948718,
+            "ci95": [
+              0.7329425662025456,
+              0.9439718246302861
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 13,
+            "n": 28,
+            "value": 0.4642857142857143
+          },
+          "valid_output": {
+            "hits": 67,
+            "n": 67,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                1,
+                1,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                13,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                28,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                6,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "17": {
+          "n": 67,
+          "macro_f1": 0.5038461538461538,
+          "per_grade_f1": {
+            "1": 0.6153846153846154,
+            "2": 0.45454545454545453,
+            "3": 0.5818181818181818,
+            "4": 0.36363636363636365
+          },
+          "recall_grade4": {
+            "hits": 4,
+            "n": 7,
+            "value": 0.5714285714285714,
+            "ci95": [
+              0.25045836452765724,
+              0.8417801447485302
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 29,
+            "n": 39,
+            "value": 0.7435897435897436,
+            "ci95": [
+              0.5891834407831603,
+              0.8543121945900741
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 9,
+            "n": 28,
+            "value": 0.32142857142857145
+          },
+          "valid_output": {
+            "hits": 67,
+            "n": 67,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                4,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                10,
+                6,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                16,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "2026": {
+          "n": 67,
+          "macro_f1": 0.41666666666666663,
+          "per_grade_f1": {
+            "1": 0.6,
+            "2": 0.4,
+            "3": 0.6666666666666666,
+            "4": 0.0
+          },
+          "recall_grade4": {
+            "hits": 0,
+            "n": 7,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.3543304350666873
+            ]
+          },
+          "recall_high_risk": {
+            "hits": 35,
+            "n": 39,
+            "value": 0.8974358974358975,
+            "ci95": [
+              0.7642114553714349,
+              0.9593866865533162
+            ]
+          },
+          "high_risk_false_alarm": {
+            "hits": 15,
+            "n": 28,
+            "value": 0.5357142857142857
+          },
+          "valid_output": {
+            "hits": 67,
+            "n": 67,
+            "value": 1.0
+          },
+          "abstain": 0,
+          "invalid": 0,
+          "confusion": {
+            "truth": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "prediction": [
+              1,
+              2,
+              3,
+              4,
+              "ABSTAIN",
+              "INVALID"
+            ],
+            "counts": [
+              [
+                3,
+                3,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                14,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                27,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "macro_f1_mean": 0.4409093367954127,
+      "macro_f1_sample_sd": 0.05498175607176706
+    },
+    "n": 67,
+    "parent_cohort": "test_main"
+  },
+  "accounting": {
+    "cohorts": {
+      "test_main": {
+        "M01": {
+          "n_test": 73,
+          "n_attempted_cases": 73,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 73,
+            "mean": 0.000275703726027446,
+            "median": 0.00024379200000002044,
+            "p95": 0.00033789179999992307,
+            "sum_seconds": 0.020126372000003556,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.000275703726027446,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M02": {
+          "n_test": 73,
+          "n_attempted_cases": 73,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 73,
+            "mean": 0.0002197374931507249,
+            "median": 0.00021200000000032304,
+            "p95": 0.00029633399999990924,
+            "sum_seconds": 0.016040837000002917,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.0002197374931507249,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M03": {
+          "n_test": 73,
+          "n_attempted_cases": 73,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 73,
+            "mean": 0.019453708890410745,
+            "median": 0.016341541999999265,
+            "p95": 0.03497960819999974,
+            "sum_seconds": 1.4201207489999845,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.019453708890410745,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M04": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M05": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M06": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M07": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M08": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M09": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M10": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M11": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M12": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M13": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M14": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M15": {
+          "n_test": 73,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 73,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        }
+      },
+      "test_ext": {
+        "M01": {
+          "n_test": 78,
+          "n_attempted_cases": 78,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 78,
+            "mean": 0.0002484945769230543,
+            "median": 0.00023991649999999254,
+            "p95": 0.0003343151500002861,
+            "sum_seconds": 0.019382576999998236,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.0002484945769230543,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M02": {
+          "n_test": 78,
+          "n_attempted_cases": 78,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 78,
+            "mean": 0.0002221336025641016,
+            "median": 0.0002140625000000007,
+            "p95": 0.0003028912000002659,
+            "sum_seconds": 0.017326420999999925,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.0002221336025641016,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M03": {
+          "n_test": 78,
+          "n_attempted_cases": 78,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 78,
+            "mean": 0.02359950107692308,
+            "median": 0.021348770999999545,
+            "p95": 0.0436026607499993,
+            "sum_seconds": 1.8407610840000004,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.02359950107692308,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M04": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M05": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M06": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M07": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M08": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M09": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M10": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M11": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M12": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M13": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M14": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M15": {
+          "n_test": 78,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 78,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        }
+      },
+      "combined_151": {
+        "M01": {
+          "n_test": 151,
+          "n_attempted_cases": 151,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 151,
+            "mean": 0.000261648668874184,
+            "median": 0.0002419580000001531,
+            "p95": 0.00033566699999987293,
+            "sum_seconds": 0.03950894900000179,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.000261648668874184,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M02": {
+          "n_test": 151,
+          "n_attempted_cases": 151,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 151,
+            "mean": 0.00022097521854306517,
+            "median": 0.0002129170000007008,
+            "p95": 0.00030175000000021157,
+            "sum_seconds": 0.03336725800000284,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.00022097521854306517,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M03": {
+          "n_test": 151,
+          "n_attempted_cases": 151,
+          "n_not_executed_cases": 0,
+          "n_api_attempts": 0,
+          "actual_krw_total": 0,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": 0.0,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": {
+            "n": 151,
+            "mean": 0.02159524392715222,
+            "median": 0.018808082999999698,
+            "p95": 0.04166943749999952,
+            "sum_seconds": 3.260881832999985,
+            "mean_components_seconds": {
+              "retrieval_seconds": 0.0,
+              "inference_seconds": 0.02159524392715222,
+              "parse_seconds": 0.0,
+              "retry_seconds": 0.0
+            }
+          }
+        },
+        "M04": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M05": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M06": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M07": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M08": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M09": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M10": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M11": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M12": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M13": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M14": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        },
+        "M15": {
+          "n_test": 151,
+          "n_attempted_cases": 0,
+          "n_not_executed_cases": 151,
+          "n_api_attempts": 0,
+          "actual_krw_total": null,
+          "estimated_krw_total": null,
+          "actual_krw_per_voc": null,
+          "estimated_krw_per_voc": null,
+          "seconds_per_voc": null
+        }
+      }
+    },
+    "units": {
+      "cost": "KRW",
+      "time": "seconds"
+    },
+    "fx": null,
+    "environment": {
+      "python": "3.9.6",
+      "platform": "macOS-15.6-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.2",
+        "scikit-learn": "1.6.1",
+        "torch": "2.8.0",
+        "transformers": "4.57.6",
+        "tiktoken": "0.14.0",
+        "openai": "2.48.0",
+        "ipykernel": "6.31.0"
+      },
+      "concurrency": 1,
+      "execution_mode": "serial",
+      "local_wall_clock_seconds": 203.710860166,
+      "classical_timing": {
+        "tfidf_fit_seconds": 0.009213958000000133,
+        "training_seconds": {
+          "M01": 0.06655279199999997,
+          "M02": 0.011465916999999992
+        },
+        "tfidf_parameters": {
+          "analyzer": "word",
+          "binary": false,
+          "decode_error": "strict",
+          "dtype": "numpy.float64",
+          "encoding": "utf-8",
+          "input": "content",
+          "lowercase": true,
+          "max_df": 1.0,
+          "max_features": null,
+          "min_df": 1,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "norm": "l2",
+          "preprocessor": null,
+          "smooth_idf": true,
+          "stop_words": null,
+          "strip_accents": null,
+          "sublinear_tf": false,
+          "token_pattern": "(?u)\\b\\w\\w+\\b",
+          "tokenizer": null,
+          "use_idf": true,
+          "vocabulary": null
+        }
+      },
+      "bert_device": "Apple GPU (MPS)"
+    },
+    "api": null,
+    "phase_totals": {
+      "pilot": {
+        "attempts": 0,
+        "estimated_krw": 0,
+        "confirmed_actual_krw": 0
+      },
+      "validation": {
+        "attempts": 0,
+        "estimated_krw": 0,
+        "confirmed_actual_krw": 0
+      },
+      "test_main": {
+        "attempts": 0,
+        "estimated_krw": 0,
+        "confirmed_actual_krw": 0
+      },
+      "test_ext": {
+        "attempts": 0,
+        "estimated_krw": 0,
+        "confirmed_actual_krw": 0
+      }
+    },
+    "prior_and_one_off_costs": [],
+    "shared_retrieval": null,
+    "batch_turnaround_seconds": null,
+    "one_off_seconds": {
+      "classical": {
+        "tfidf_fit_seconds": 0.009213958000000133,
+        "training_seconds": {
+          "M01": 0.06655279199999997,
+          "M02": 0.011465916999999992
+        },
+        "tfidf_parameters": {
+          "analyzer": "word",
+          "binary": false,
+          "decode_error": "strict",
+          "dtype": "numpy.float64",
+          "encoding": "utf-8",
+          "input": "content",
+          "lowercase": true,
+          "max_df": 1.0,
+          "max_features": null,
+          "min_df": 1,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "norm": "l2",
+          "preprocessor": null,
+          "smooth_idf": true,
+          "stop_words": null,
+          "strip_accents": null,
+          "sublinear_tf": false,
+          "token_pattern": "(?u)\\b\\w\\w+\\b",
+          "tokenizer": null,
+          "use_idf": true,
+          "vocabulary": null
+        }
+      },
+      "bert_settings": {
+        "model_id": "google-bert/bert-base-uncased",
+        "device": "mps",
+        "device_name": "Apple GPU (MPS)",
+        "cpu_threads": 6,
+        "precision": "float32",
+        "batch_size_documents": 2,
+        "window": {
+          "max_seq_length": 512,
+          "overlap_tokens": 128
+        },
+        "tokenization_seconds": 0.020872250000000037,
+        "primary_seed": 42,
+        "seeds": {
+          "17": {
+            "epoch": 5,
+            "validation_macro_f1": 0.5743006993006993,
+            "epoch_scores": {
+              "1": 0.15555555555555556,
+              "2": 0.15555555555555556,
+              "3": 0.34090909090909094,
+              "4": 0.5633928571428571,
+              "5": 0.5743006993006993
+            },
+            "training_and_validation_seconds": 75.281401417,
+            "optimizer": {
+              "lr": 2e-05,
+              "betas": [
+                0.9,
+                0.999
+              ],
+              "eps": 1e-08,
+              "weight_decay": 0.01,
+              "amsgrad": false,
+              "maximize": false,
+              "foreach": null,
+              "capturable": false,
+              "differentiable": false,
+              "fused": null,
+              "decoupled_weight_decay": true
+            },
+            "pretrained_commit": "86b5e0934494bd15c9632b12f734a8a67f723594",
+            "config": {
+              "return_dict": true,
+              "output_hidden_states": false,
+              "torchscript": false,
+              "dtype": "float32",
+              "pruned_heads": {},
+              "tie_word_embeddings": true,
+              "chunk_size_feed_forward": 0,
+              "is_encoder_decoder": false,
+              "is_decoder": false,
+              "cross_attention_hidden_size": null,
+              "add_cross_attention": false,
+              "tie_encoder_decoder": false,
+              "architectures": [
+                "BertForMaskedLM"
+              ],
+              "finetuning_task": null,
+              "id2label": {
+                "0": "LABEL_0",
+                "1": "LABEL_1",
+                "2": "LABEL_2",
+                "3": "LABEL_3"
+              },
+              "label2id": {
+                "LABEL_0": 0,
+                "LABEL_1": 1,
+                "LABEL_2": 2,
+                "LABEL_3": 3
+              },
+              "task_specific_params": null,
+              "problem_type": null,
+              "tokenizer_class": null,
+              "prefix": null,
+              "bos_token_id": null,
+              "pad_token_id": 0,
+              "eos_token_id": null,
+              "sep_token_id": null,
+              "decoder_start_token_id": null,
+              "max_length": 20,
+              "min_length": 0,
+              "do_sample": false,
+              "early_stopping": false,
+              "num_beams": 1,
+              "temperature": 1.0,
+              "top_k": 50,
+              "top_p": 1.0,
+              "typical_p": 1.0,
+              "repetition_penalty": 1.0,
+              "length_penalty": 1.0,
+              "no_repeat_ngram_size": 0,
+              "encoder_no_repeat_ngram_size": 0,
+              "bad_words_ids": null,
+              "num_return_sequences": 1,
+              "output_scores": false,
+              "return_dict_in_generate": false,
+              "forced_bos_token_id": null,
+              "forced_eos_token_id": null,
+              "remove_invalid_values": false,
+              "exponential_decay_length_penalty": null,
+              "suppress_tokens": null,
+              "begin_suppress_tokens": null,
+              "num_beam_groups": 1,
+              "diversity_penalty": 0.0,
+              "_name_or_path": "google-bert/bert-base-uncased",
+              "transformers_version": "4.57.6",
+              "gradient_checkpointing": false,
+              "model_type": "bert",
+              "tf_legacy_loss": false,
+              "use_bfloat16": false,
+              "vocab_size": 30522,
+              "hidden_size": 768,
+              "num_hidden_layers": 12,
+              "num_attention_heads": 12,
+              "hidden_act": "gelu",
+              "intermediate_size": 3072,
+              "hidden_dropout_prob": 0.1,
+              "attention_probs_dropout_prob": 0.1,
+              "max_position_embeddings": 512,
+              "type_vocab_size": 2,
+              "initializer_range": 0.02,
+              "layer_norm_eps": 1e-12,
+              "position_embedding_type": "absolute",
+              "use_cache": true,
+              "classifier_dropout": null,
+              "output_attentions": false
+            }
+          },
+          "42": {
+            "epoch": 5,
+            "validation_macro_f1": 0.24415204678362573,
+            "epoch_scores": {
+              "1": 0.15555555555555556,
+              "2": 0.15555555555555556,
+              "3": 0.15555555555555556,
+              "4": 0.15555555555555556,
+              "5": 0.24415204678362573
+            },
+            "training_and_validation_seconds": 56.33151741600001,
+            "optimizer": {
+              "lr": 2e-05,
+              "betas": [
+                0.9,
+                0.999
+              ],
+              "eps": 1e-08,
+              "weight_decay": 0.01,
+              "amsgrad": false,
+              "maximize": false,
+              "foreach": null,
+              "capturable": false,
+              "differentiable": false,
+              "fused": null,
+              "decoupled_weight_decay": true
+            },
+            "pretrained_commit": "86b5e0934494bd15c9632b12f734a8a67f723594",
+            "config": {
+              "return_dict": true,
+              "output_hidden_states": false,
+              "torchscript": false,
+              "dtype": "float32",
+              "pruned_heads": {},
+              "tie_word_embeddings": true,
+              "chunk_size_feed_forward": 0,
+              "is_encoder_decoder": false,
+              "is_decoder": false,
+              "cross_attention_hidden_size": null,
+              "add_cross_attention": false,
+              "tie_encoder_decoder": false,
+              "architectures": [
+                "BertForMaskedLM"
+              ],
+              "finetuning_task": null,
+              "id2label": {
+                "0": "LABEL_0",
+                "1": "LABEL_1",
+                "2": "LABEL_2",
+                "3": "LABEL_3"
+              },
+              "label2id": {
+                "LABEL_0": 0,
+                "LABEL_1": 1,
+                "LABEL_2": 2,
+                "LABEL_3": 3
+              },
+              "task_specific_params": null,
+              "problem_type": null,
+              "tokenizer_class": null,
+              "prefix": null,
+              "bos_token_id": null,
+              "pad_token_id": 0,
+              "eos_token_id": null,
+              "sep_token_id": null,
+              "decoder_start_token_id": null,
+              "max_length": 20,
+              "min_length": 0,
+              "do_sample": false,
+              "early_stopping": false,
+              "num_beams": 1,
+              "temperature": 1.0,
+              "top_k": 50,
+              "top_p": 1.0,
+              "typical_p": 1.0,
+              "repetition_penalty": 1.0,
+              "length_penalty": 1.0,
+              "no_repeat_ngram_size": 0,
+              "encoder_no_repeat_ngram_size": 0,
+              "bad_words_ids": null,
+              "num_return_sequences": 1,
+              "output_scores": false,
+              "return_dict_in_generate": false,
+              "forced_bos_token_id": null,
+              "forced_eos_token_id": null,
+              "remove_invalid_values": false,
+              "exponential_decay_length_penalty": null,
+              "suppress_tokens": null,
+              "begin_suppress_tokens": null,
+              "num_beam_groups": 1,
+              "diversity_penalty": 0.0,
+              "_name_or_path": "google-bert/bert-base-uncased",
+              "transformers_version": "4.57.6",
+              "gradient_checkpointing": false,
+              "model_type": "bert",
+              "tf_legacy_loss": false,
+              "use_bfloat16": false,
+              "vocab_size": 30522,
+              "hidden_size": 768,
+              "num_hidden_layers": 12,
+              "num_attention_heads": 12,
+              "hidden_act": "gelu",
+              "intermediate_size": 3072,
+              "hidden_dropout_prob": 0.1,
+              "attention_probs_dropout_prob": 0.1,
+              "max_position_embeddings": 512,
+              "type_vocab_size": 2,
+              "initializer_range": 0.02,
+              "layer_norm_eps": 1e-12,
+              "position_embedding_type": "absolute",
+              "use_cache": true,
+              "classifier_dropout": null,
+              "output_attentions": false
+            }
+          },
+          "2026": {
+            "epoch": 5,
+            "validation_macro_f1": 0.2982456140350877,
+            "epoch_scores": {
+              "1": 0.2316849816849817,
+              "2": 0.2625,
+              "3": 0.19699812382739212,
+              "4": 0.24239864864864866,
+              "5": 0.2982456140350877
+            },
+            "training_and_validation_seconds": 69.19904375000002,
+            "optimizer": {
+              "lr": 2e-05,
+              "betas": [
+                0.9,
+                0.999
+              ],
+              "eps": 1e-08,
+              "weight_decay": 0.01,
+              "amsgrad": false,
+              "maximize": false,
+              "foreach": null,
+              "capturable": false,
+              "differentiable": false,
+              "fused": null,
+              "decoupled_weight_decay": true
+            },
+            "pretrained_commit": "86b5e0934494bd15c9632b12f734a8a67f723594",
+            "config": {
+              "return_dict": true,
+              "output_hidden_states": false,
+              "torchscript": false,
+              "dtype": "float32",
+              "pruned_heads": {},
+              "tie_word_embeddings": true,
+              "chunk_size_feed_forward": 0,
+              "is_encoder_decoder": false,
+              "is_decoder": false,
+              "cross_attention_hidden_size": null,
+              "add_cross_attention": false,
+              "tie_encoder_decoder": false,
+              "architectures": [
+                "BertForMaskedLM"
+              ],
+              "finetuning_task": null,
+              "id2label": {
+                "0": "LABEL_0",
+                "1": "LABEL_1",
+                "2": "LABEL_2",
+                "3": "LABEL_3"
+              },
+              "label2id": {
+                "LABEL_0": 0,
+                "LABEL_1": 1,
+                "LABEL_2": 2,
+                "LABEL_3": 3
+              },
+              "task_specific_params": null,
+              "problem_type": null,
+              "tokenizer_class": null,
+              "prefix": null,
+              "bos_token_id": null,
+              "pad_token_id": 0,
+              "eos_token_id": null,
+              "sep_token_id": null,
+              "decoder_start_token_id": null,
+              "max_length": 20,
+              "min_length": 0,
+              "do_sample": false,
+              "early_stopping": false,
+              "num_beams": 1,
+              "temperature": 1.0,
+              "top_k": 50,
+              "top_p": 1.0,
+              "typical_p": 1.0,
+              "repetition_penalty": 1.0,
+              "length_penalty": 1.0,
+              "no_repeat_ngram_size": 0,
+              "encoder_no_repeat_ngram_size": 0,
+              "bad_words_ids": null,
+              "num_return_sequences": 1,
+              "output_scores": false,
+              "return_dict_in_generate": false,
+              "forced_bos_token_id": null,
+              "forced_eos_token_id": null,
+              "remove_invalid_values": false,
+              "exponential_decay_length_penalty": null,
+              "suppress_tokens": null,
+              "begin_suppress_tokens": null,
+              "num_beam_groups": 1,
+              "diversity_penalty": 0.0,
+              "_name_or_path": "google-bert/bert-base-uncased",
+              "transformers_version": "4.57.6",
+              "gradient_checkpointing": false,
+              "model_type": "bert",
+              "tf_legacy_loss": false,
+              "use_bfloat16": false,
+              "vocab_size": 30522,
+              "hidden_size": 768,
+              "num_hidden_layers": 12,
+              "num_attention_heads": 12,
+              "hidden_act": "gelu",
+              "intermediate_size": 3072,
+              "hidden_dropout_prob": 0.1,
+              "attention_probs_dropout_prob": 0.1,
+              "max_position_embeddings": 512,
+              "type_vocab_size": 2,
+              "initializer_range": 0.02,
+              "layer_norm_eps": 1e-12,
+              "position_embedding_type": "absolute",
+              "use_cache": true,
+              "classifier_dropout": null,
+              "output_attentions": false
+            }
+          }
+        }
+      }
+    },
+    "budget": {
+      "cap_krw": 50000,
+      "project_actual_total_krw": 0,
+      "actual_confirmed_minimum_krw": 0,
+      "actual_confirmed": true,
+      "unconfirmed_attempts": 0,
+      "unconfirmed_local_evaluation_methods": [],
+      "usage_plus_unsettled_reservations_krw": 0,
+      "known_or_observed_over_cap": false,
+      "invoice_accounts_for_known_charges": true
+    }
+  },
+  "coverage": {
+    "attempted_cases_by_cohort_and_method": {
+      "test_main": {
+        "M01": 73,
+        "M02": 73,
+        "M03": 73,
+        "M04": 0,
+        "M05": 0,
+        "M06": 0,
+        "M07": 0,
+        "M08": 0,
+        "M09": 0,
+        "M10": 0,
+        "M11": 0,
+        "M12": 0,
+        "M13": 0,
+        "M14": 0,
+        "M15": 0
+      },
+      "test_ext": {
+        "M01": 78,
+        "M02": 78,
+        "M03": 78,
+        "M04": 0,
+        "M05": 0,
+        "M06": 0,
+        "M07": 0,
+        "M08": 0,
+        "M09": 0,
+        "M10": 0,
+        "M11": 0,
+        "M12": 0,
+        "M13": 0,
+        "M14": 0,
+        "M15": 0
+      }
+    },
+    "expected_method_cases": 2265,
+    "all_15_completed": false
+  },
+  "log_refs": {
+    "raw_calls.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "evaluation_timing.json": "f6912bda3f8f2a17730c405df945938176b7c93b37050934417c67c1656608ed",
+    "billing_evidence.json": "228e41c58a0ef2ab42c691ce5f4adaf0470536dca3912e758b1c8aba75a2afa5",
+    "baseline_validation_predictions.json": "e2b03bbbdd7d424cf221661a8224d94231c64be9779700b99b71b4789f9ea2d0",
+    "pre_evaluation_commitment.json": "a344616d3fdc1b8c439b0bdf333b0fcadf9d90ddf469874a1be7cd734094a96c",
+    "baseline_runtime.json": "6fcefe82023fe5de80b9cffd65fa1f07fc02d313fb9f3bf8134e05eaa1f2ab49"
+  },
+  "display_contract": {
+    "ODI": "string",
+    "proportion": "0..1, display percentage with 1 decimal",
+    "time": "seconds",
+    "currency": "KRW",
+    "median_and_p95": "quantiles of serial per-case elapsed time",
+    "unknown": null
+  },
+  "execution_scope": "baselines_only",
+  "method_status": {
+    "M01": {
+      "state": "executed",
+      "display": "실행 완료"
+    },
+    "M02": {
+      "state": "executed",
+      "display": "실행 완료"
+    },
+    "M03": {
+      "state": "executed",
+      "display": "실행 완료"
+    },
+    "M04": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M05": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M06": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M07": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M08": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M09": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M10": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M11": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M12": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M13": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M14": {
+      "state": "not_executed",
+      "display": "미실행"
+    },
+    "M15": {
+      "state": "not_executed",
+      "display": "미실행"
+    }
+  }
+}

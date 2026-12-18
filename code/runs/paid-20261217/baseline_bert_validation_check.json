@@ -1,0 +1,15 @@
+{
+  "validation_count": 31,
+  "attempts": [
+    {
+      "device": "cuda",
+      "matches_by_seed": {
+        "17": 31,
+        "42": 31,
+        "2026": 31
+      },
+      "match": true
+    }
+  ],
+  "accepted_device": "cuda"
+}

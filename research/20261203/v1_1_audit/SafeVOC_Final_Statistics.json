@@ -1,0 +1,67 @@
+{
+  "training_all_status": {
+    "확정": 77,
+    "판정보류": 7,
+    "잠정": 16
+  },
+  "training_candidate_status": {
+    "확정": 73,
+    "판정보류": 7,
+    "잠정": 16
+  },
+  "test_all_status": {
+    "확정": 73,
+    "판정보류": 8,
+    "잠정": 19
+  },
+  "role_counts": {
+    "고정 예시": 8,
+    "검증": 31,
+    "제외": 15,
+    "학습": 96,
+    "평가": 100
+  },
+  "effective_supervised_train_count": 81,
+  "classification_rag_example_count": 73,
+  "validation_confirmed_count": 31,
+  "test_confirmed_count": 73,
+  "test_confirmed_grade_counts": {
+    "2": 21,
+    "3": 36,
+    "1": 7,
+    "4": 9
+  },
+  "speed_sensitivity": [
+    {
+      "threshold_kmh": 60,
+      "development_grade4_confirmed": 7,
+      "training_grade4_confirmed": 11,
+      "grade4_confirmed_total": 18,
+      "changed_vs_80_numbers": "137|145",
+      "changed_vs_80_count": 2,
+      "new_boundary_provisional": ""
+    },
+    {
+      "threshold_kmh": 80,
+      "development_grade4_confirmed": 7,
+      "training_grade4_confirmed": 9,
+      "grade4_confirmed_total": 16,
+      "changed_vs_80_numbers": "",
+      "changed_vs_80_count": 0,
+      "new_boundary_provisional": ""
+    },
+    {
+      "threshold_kmh": 100,
+      "development_grade4_confirmed": 5,
+      "training_grade4_confirmed": 8,
+      "grade4_confirmed_total": 13,
+      "changed_vs_80_numbers": "13|23|57",
+      "changed_vs_80_count": 3,
+      "new_boundary_provisional": "13:3|4"
+    }
+  ],
+  "quote_counts": {
+    "train": 125,
+    "test": 128
+  }
+}

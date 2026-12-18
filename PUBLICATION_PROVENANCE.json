@@ -1,0 +1,17 @@
+{
+  "execution_id": "paid-20261217",
+  "raw_source_zip": {
+    "path": "research/20261203/SafeVOC_Experiment_v1_Plan_and_Blind_Reviews.zip",
+    "original_sha256": "fbb98aa241de2a147b920667da37cb0e27d11f650b65c1225ed1470b614eab76",
+    "public_sha256": "3cb76b176e7ee9f483a73a0a146d26b6615b8b768293f85445e1d2d5ae133edf",
+    "retained_member": "SafeVOC_Public_VOC_1061.csv",
+    "retained_member_sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4"
+  },
+  "notebook": {
+    "path": "code/SafeVOC_Experiment.ipynb",
+    "removed_output_entries": 9,
+    "default_paid_enabled": false,
+    "dry_run_stage2_count_uses_collection_manifest": true
+  },
+  "egmp_collection": "Original manifests and CSVs retained. API response JSON excluded because it carries structured VIN fields."
+}

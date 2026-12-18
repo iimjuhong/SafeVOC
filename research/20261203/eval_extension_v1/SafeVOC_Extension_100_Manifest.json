@@ -1,0 +1,19 @@
+{
+ "created": "2026-12-04",
+ "cohort": "test_ext",
+ "total": 100,
+ "user_decisions": {
+  "동의": 100
+ },
+ "user_modified": 0,
+ "eligible_confirmed": 78,
+ "confirmed_grade_counts": {
+  "1": 13,
+  "2": 23,
+  "3": 26,
+  "4": 16
+ },
+ "review_mode": "non-blind (Claude draft visible)",
+ "use": "evaluation only; never in training, validation, representative selection, or RAG pool",
+ "labels_sha256": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374"
+}

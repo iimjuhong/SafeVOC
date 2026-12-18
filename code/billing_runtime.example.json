@@ -1,0 +1,40 @@
+{
+  "krw_per_usd": null,
+  "exchange_date": null,
+  "exchange_source": null,
+  "payment_fee_rate": null,
+  "tax_rate": null,
+  "pricing_checked_on": null,
+  "pricing_terms_source": null,
+  "prior_costs": [],
+  "models": {
+    "Kimi": {
+      "context_tokens": 262144,
+      "max_output_tokens": null,
+      "completion_includes_reasoning": null,
+      "max_tokens_includes_billable_generation": null,
+      "source": null
+    },
+    "DeepSeek": {
+      "context_tokens": null,
+      "max_output_tokens": null,
+      "completion_includes_reasoning": null,
+      "max_tokens_includes_billable_generation": null,
+      "source": null
+    },
+    "Qwen": {
+      "context_tokens": null,
+      "max_output_tokens": null,
+      "completion_includes_reasoning": null,
+      "max_tokens_includes_billable_generation": null,
+      "source": null
+    },
+    "Gemma": {
+      "context_tokens": null,
+      "max_output_tokens": null,
+      "completion_includes_reasoning": null,
+      "max_tokens_includes_billable_generation": null,
+      "source": null
+    }
+  }
+}

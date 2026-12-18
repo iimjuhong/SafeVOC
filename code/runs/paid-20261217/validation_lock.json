@@ -1,0 +1,1139 @@
+{
+  "stage": 1,
+  "state": "representatives_locked",
+  "execution_id": "paid-20261217",
+  "locked_at": "2026-12-17T07:05:26.658379+00:00",
+  "generation": {
+    "stage": 1,
+    "state": "generation_frozen",
+    "common_cap": true,
+    "frozen_at": "2026-12-17T06:47:21.144681+00:00",
+    "pilot_sha256": "eb0d20b0bfb6a8483f720b16332c410cf571d40bfdcb84c29ed24fc25b942fa3",
+    "pilot_seed": 42,
+    "pilot_odi": [
+      "11641171",
+      "11405999",
+      "11348737",
+      "11664592",
+      "11524893"
+    ],
+    "rule_id": "validation_pilot_max_generation_tokens_times_2",
+    "observed_max": 105,
+    "cap": 210,
+    "source_hashes": {
+      "research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+      "code/stage1_protocol.json": "5522deba2c6587a9fff3ba8301762fa87ad8c3396e326b555ceadf92a9fefd42",
+      "deliverables/safevoc_poc_v1_1/stage2/SafeVOC_Stage2_Settings_r1.json": "48d05b915a10182ac22bcda8e2f9f5ecc20edd7f803385cd1585caddb22aec3e",
+      "deliverables/safevoc_poc_v1_1/01a_LLM_Frozen_Rules.txt": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+      "research/20261203/SafeVOC_Experiment_v1_Plan_and_Blind_Reviews.zip": "fbb98aa241de2a147b920667da37cb0e27d11f650b65c1225ed1470b614eab76",
+      "research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef",
+      "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Manifest.json": "89ae725a916c9262c35a702402d5e5554f1364a9d80135366bf9c0032c8ecf88",
+      "research/20261203/v1_1_audit/SafeVOC_250_Row_Trace.csv": "05b7e6718f7cc72052566ca1a19581cd8ce326349a8789dad1e42e7c354f8ee4",
+      "deliverables/safevoc_poc_v1_1/SafeVOC_Execution_Settings_v1_1.json": "3cb81d436d495e32a87e1cbfdfbb8691acef02b5faa4db394665be40cc52ba43",
+      "research/20261203/v1_1_review/SafeVOC_Development_50_v1_1_Compatibility.csv": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638",
+      "code/baseline_20261204_inputs.json": "4b87ceff1abc88f5dbb1c326b052a8402d6e8122e726424addfdc113ce2bf9ba",
+      "research/20261203/history_v0_to_v1_0/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+      "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+      "research/20261203/v1_1_frozen/SafeVOC_Rubric_v1_1_Frozen_r2.md": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+      "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Sensitivity_67_IDs_No_Gold.csv": "eedccfb0aca51cfac208642872924828a0b351597ac49e8d0fbe46d6e1a3659a",
+      "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Rubric_Exposure_Ledger_100.csv": "01b1973a259a3afae914d8d47ce6f3c213cde34e8e57672e77861f7801f71b81",
+      "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Labels_v1_0.csv": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+      "research/20261203/v1_1_audit/SafeVOC_Rollback_and_Reassessment_Log.csv": "b0bf8bda8b3447b5433feeeafc995cb87386e4451a25321507b0bacbb4ef2c8e",
+      "code/method_registry.json": "76cdbc7c06fbe8a0872e7aa2fb2dfb06a92dcda42d937cf2eda02398def50c9d",
+      "code/analysis_plan_v1_3_addendum.md": "bba741944841334fa8db873d95781fc08fd1a7a0eb29206c653d9402659ca59a",
+      "code/DECISIONS.md": "a641c1aa1bf059254d1e60d8005039a09c13abd531e1c75a202dc2b5732e53e6",
+      "research/20261203/v1_1_audit/SafeVOC_Final_Audit_Manifest.json": "967457d27f37f75ab5711bb744caac6636402cf321498093cfdb3ab83e5e1c90",
+      "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json": "80ff571e700d678f134406b4df8c6fa8a2fde956e5068067dcdbe220f4d4eb14",
+      "deliverables/safevoc_poc_v1_1/prompts/few_shot_8_rag_3.txt": "8c7dde9254fc7590768ef8f980b88549e5f0ff3686a700d7d7485d431ebed490",
+      "research/20261203/stage2_data/collection_manifest.json": "9c5e39bf3828009784ca54cfdbc0665689fb54e8f9b08252124da6aff827342c",
+      "research/20261203/data/SafeVOC_Public_VOC_1061.csv": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+      "research/20261203/experiment_v1/SafeVOC_Split_Manifest_v1.json": "00ff6504eef773917750c8d6a3bd8f8832f6478bc6fb4e697997a5c31ac47d42",
+      "research/20261203/v1_1_review/SafeVOC_Audit_Manifest.json": "1ad90b1cbbd78bb9ab7632d2911ef8915cc05fb29022133b2c49396eb4f55d79",
+      "deliverables/safevoc_poc_v1_1/prompts/zero_shot.txt": "5c92ddf90987833d5d8ef5f7c4ec1542a42e4692eee524b2f12cfc802b5aec51",
+      "deliverables/safevoc_poc_v1_1/prompts/few_shot_8.txt": "7d70b0ec61c55b9953640c9333a2145e70474fa720a3184e6eda056807b55f7c"
+    },
+    "code_hashes": {
+      "code/build_page_data.py": "570bf981aef8be6012e49d8823a70974ada1c4ab9076ec0c243d9f476489b156",
+      "code/collect_egmp.py": "1aae8db235cc1131014c5730f509b6f25405bf0d8d0e857b9c5345c2b2e927f6",
+      "code/embed_page_data.py": "6cbf5aebd195ef8b33a616a6d9f992909154b96e3a0ff50cbe15426b45cae6e6",
+      "code/operating_points_posthoc.py": "78215ffa5af4bab7bb208d6bb38cf9e4b255d19bccc618cc45e8aea4415f127f",
+      "code/page_v2/build_page_v2.py": "fc49a52613aca6423e98d257e7fd18faba4ab894d5901c96522c20f346720cf7",
+      "code/run_baselines.py": "7f5c727c8deec51312edfab648f5f938c623add9d5d4274d6c24a3c1e7770a86",
+      "code/safevoc/__init__.py": "4a70ce35104b9949d49b6dff427c82b2ece2454491569a1cc1e17e0149128308",
+      "code/safevoc/artifacts.py": "48f4aa5d0e60662f4ede98c97289f670f3267efe9d92eb7b4e8c0192e1101d9b",
+      "code/safevoc/baseline.py": "2386fa98ff1b84b5b1509d99c7a2b7d8f83bebb5e558d6c9f844e9c4930c8c0a",
+      "code/safevoc/baseline_inputs.py": "ad0a6be109683be99fd6d1af5d91196b6a4d0cc109aa18ccbe90c0c0bd25d3fd",
+      "code/safevoc/baseline_reuse.py": "0ffb675bbe6cc92f8af5abd21cdb1c2a4eab103ff0569fb82662a64f96df84b3",
+      "code/safevoc/bert.py": "c6ddb10e6abee9b861d9f3825bda0a61af836120c1a563ab737c3f1d83e1d79f",
+      "code/safevoc/budget.py": "e37499b20ac2c8ba684e09d124ef944024b01d02a4b5a8fee40b21293599aa2a",
+      "code/safevoc/budget_forecast.py": "1d825303e10da2dbff18dcb9c0fac6c59438c23d0a4d51a1ba70ebc58b692857",
+      "code/safevoc/collection.py": "79b610fab9a15c919735179b61682711d369ba4594b40a4b706427b45158df1a",
+      "code/safevoc/data.py": "110f40ab05283858a04c3f23a3c43dc1d0f64e2d87ad56b1caf2231a01657fdd",
+      "code/safevoc/execution.py": "c637fd4f97f0123be56c54313c78e2aa46e1c0bb6229149ada8b0289f587b434",
+      "code/safevoc/freeze.py": "43461ed8587bb385e7a886d27e5841262d657c383f9b3d3f41f3c6d96b213d17",
+      "code/safevoc/io.py": "312653327e92edd26dd03c1cc466525fad527e1c0127ab6f7d7382eaaf67f2aa",
+      "code/safevoc/llm.py": "d98c5819e0fbc981e6bc196647f08293b5867a1feb0f86c7e81a0c9c92113968",
+      "code/safevoc/metrics.py": "c153fe51827341e5d3218e113a5792e19223b9f540ccdedda62106878b27ff3d",
+      "code/safevoc/operating_points.py": "1b1eb113bb0d534d6b906115f8c2eccb858eb12f99378b7a05ace6bfc643cfcc",
+      "code/safevoc/parsing.py": "7ef2e53285138bee57e04128cf65e42d1da298a54ac17fc4e7fb29fbd10aba42",
+      "code/safevoc/partial_baselines.py": "a069d94d61c0db5398f0bf256eab4e98c3ad5d9a1d5100d108f1fd61ddb0f0b2",
+      "code/safevoc/prompts.py": "dff9995d55bf66118fdf0781809a383d5204ecc4f3f538f5759dd1f3b66413fb",
+      "code/safevoc/stage2.py": "df07246405c22219de6bc7df96a55000ab10e334c5f12c0fb56034b96e9298fc",
+      "code/safevoc/technical_check.py": "661bcaf7e9f53872441b4df994472140cca7cfd91d21f3293b1dd8bd0f050610",
+      "code/validate_artifacts.py": "b0984e0119f6e89ebb6eb64901599affe730bc533cf9be9a1b76fdcfe93b033c"
+    },
+    "budget_check": {
+      "prior_and_held_krw": 130.7005335419433,
+      "cap_krw": 33000,
+      "requested_krw": 6176.547667678771,
+      "projected_total_krw": 6307.248201220715,
+      "remaining_by_phase_krw": {
+        "validation": 358.2757926327242,
+        "test_main": 843.6817052318988,
+        "test_ext": 901.4681233984672,
+        "stage2_full": 2827.9651559116655
+      },
+      "pilot_usage": {
+        "case_count": 60,
+        "retry_rate": 0.25,
+        "by_method": {
+          "M04": {
+            "cost_usd": 0.0009962,
+            "input_cost_usd": 0.0007323000000000001,
+            "pilot_input_estimate_mean": 7078.4,
+            "reported_cached_input_mean": 4608,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M05": {
+            "cost_usd": 0.0011391700000000001,
+            "input_cost_usd": 0.00090117,
+            "pilot_input_estimate_mean": 8576.2,
+            "reported_cached_input_mean": 5772.8,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M06": {
+            "cost_usd": 0.0013022899999999998,
+            "input_cost_usd": 0.0010509899999999997,
+            "pilot_input_estimate_mean": 9827.8,
+            "reported_cached_input_mean": 6745.6,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M07": {
+            "cost_usd": 3.083760000000002e-05,
+            "input_cost_usd": 1.6490400000000017e-05,
+            "pilot_input_estimate_mean": 7078.4,
+            "reported_cached_input_mean": 3968,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M08": {
+            "cost_usd": 3.727280000000002e-05,
+            "input_cost_usd": 2.1514400000000015e-05,
+            "pilot_input_estimate_mean": 8576.2,
+            "reported_cached_input_mean": 5120,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M09": {
+            "cost_usd": 4.275879999999995e-05,
+            "input_cost_usd": 2.7059199999999946e-05,
+            "pilot_input_estimate_mean": 9827.8,
+            "reported_cached_input_mean": 6092.8,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M10": {
+            "cost_usd": 0.00027434299999999997,
+            "input_cost_usd": 0.00014721799999999999,
+            "pilot_input_estimate_mean": 7078.4,
+            "reported_cached_input_mean": 3136,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M11": {
+            "cost_usd": 0.00044594299999999997,
+            "input_cost_usd": 0.000323318,
+            "pilot_input_estimate_mean": 8576.2,
+            "reported_cached_input_mean": 3136,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M12": {
+            "cost_usd": 0.000594563,
+            "input_cost_usd": 0.00046968800000000006,
+            "pilot_input_estimate_mean": 9827.8,
+            "reported_cached_input_mean": 3136,
+            "all_pilot_attempts": 5,
+            "observed_attempts": 5
+          },
+          "M13": {
+            "cost_usd": 0.0007510000000000001,
+            "input_cost_usd": 0.0007291600000000001,
+            "pilot_input_estimate_mean": 7078.4,
+            "reported_cached_input_mean": 0,
+            "all_pilot_attempts": 10,
+            "observed_attempts": 10
+          },
+          "M14": {
+            "cost_usd": 0.0009782000000000002,
+            "input_cost_usd": 0.0009603600000000002,
+            "pilot_input_estimate_mean": 8576.2,
+            "reported_cached_input_mean": 0,
+            "all_pilot_attempts": 10,
+            "observed_attempts": 10
+          },
+          "M15": {
+            "cost_usd": 0.0011724800000000003,
+            "input_cost_usd": 0.00115232,
+            "pilot_input_estimate_mean": 9827.8,
+            "reported_cached_input_mean": 0,
+            "all_pilot_attempts": 10,
+            "observed_attempts": 10
+          }
+        }
+      },
+      "forecast": {
+        "expected_by_phase_krw": {
+          "validation": 358.2757926327242,
+          "test_main": 843.6817052318988,
+          "test_ext": 901.4681233984672,
+          "stage2_full": 2827.9651559116655
+        },
+        "retry_rate_applied": 0.25,
+        "one_attempt_reserve_krw": 12.3091962103275,
+        "worst_reference_krw": 52943.10305934894,
+        "by_phase_method": {
+          "validation": {
+            "M04": {
+              "calls": 31,
+              "expected_krw": 45.964155763922,
+              "single_reserve_krw": 9.054129904957499,
+              "worst_reference_krw": 558.27735970743
+            },
+            "M05": {
+              "calls": 31,
+              "expected_krw": 52.560718050177705,
+              "single_reserve_krw": 10.7263141729425,
+              "worst_reference_krw": 661.932691320615
+            },
+            "M06": {
+              "calls": 31,
+              "expected_krw": 60.08699097550489,
+              "single_reserve_krw": 12.3091962103275,
+              "worst_reference_krw": 732.3720582621302
+            },
+            "M07": {
+              "calls": 31,
+              "expected_krw": 1.422831007614457,
+              "single_reserve_krw": 1.1320218657547803,
+              "worst_reference_krw": 69.78307294187155
+            },
+            "M08": {
+              "calls": 31,
+              "expected_krw": 1.7197478266989692,
+              "single_reserve_krw": 1.3505206101048202,
+              "worst_reference_krw": 83.32736960599436
+            },
+            "M09": {
+              "calls": 31,
+              "expected_krw": 1.9728690458526257,
+              "single_reserve_krw": 1.55735052965646,
+              "worst_reference_krw": 92.53144688635231
+            },
+            "M10": {
+              "calls": 31,
+              "expected_krw": 12.65804495557283,
+              "single_reserve_krw": 2.1780814043339998,
+              "worst_reference_krw": 134.425308188721
+            },
+            "M11": {
+              "calls": 31,
+              "expected_krw": 20.57558072056883,
+              "single_reserve_krw": 2.5125182579309997,
+              "worst_reference_krw": 155.156374511358
+            },
+            "M12": {
+              "calls": 31,
+              "expected_krw": 27.432831101651036,
+              "single_reserve_krw": 2.8290946654080003,
+              "worst_reference_krw": 169.24424789966102
+            },
+            "M13": {
+              "calls": 31,
+              "expected_krw": 34.65075384331001,
+              "single_reserve_krw": 2.2477371442019995,
+              "worst_reference_krw": 138.538717767208
+            },
+            "M14": {
+              "calls": 31,
+              "expected_krw": 45.13364501934202,
+              "single_reserve_krw": 2.6936529489980003,
+              "worst_reference_krw": 166.180139530724
+            },
+            "M15": {
+              "calls": 31,
+              "expected_krw": 54.09762432250881,
+              "single_reserve_krw": 3.115754825634,
+              "worst_reference_krw": 184.963970715128
+            }
+          },
+          "test_main": {
+            "M04": {
+              "calls": 73,
+              "expected_krw": 108.238173250526,
+              "single_reserve_krw": 9.054129904957499,
+              "worst_reference_krw": 1314.653137375561
+            },
+            "M05": {
+              "calls": 73,
+              "expected_krw": 123.77201347299909,
+              "single_reserve_krw": 10.7263141729425,
+              "worst_reference_krw": 1558.7447247227387
+            },
+            "M06": {
+              "calls": 73,
+              "expected_krw": 141.4951722971567,
+              "single_reserve_krw": 12.3091962103275,
+              "worst_reference_krw": 1724.6180726817904
+            },
+            "M07": {
+              "calls": 73,
+              "expected_krw": 3.3505375340598498,
+              "single_reserve_krw": 1.1320218657547803,
+              "worst_reference_krw": 164.32788144376204
+            },
+            "M08": {
+              "calls": 73,
+              "expected_krw": 4.049728753194347,
+              "single_reserve_krw": 1.3505206101048202,
+              "worst_reference_krw": 196.2225155237932
+            },
+            "M09": {
+              "calls": 73,
+              "expected_krw": 4.6457883982981185,
+              "single_reserve_krw": 1.55735052965646,
+              "worst_reference_krw": 217.89663299044255
+            },
+            "M10": {
+              "calls": 73,
+              "expected_krw": 29.807654250219883,
+              "single_reserve_krw": 2.1780814043339998,
+              "worst_reference_krw": 316.5499192831172
+            },
+            "M11": {
+              "calls": 73,
+              "expected_krw": 48.45217395488789,
+              "single_reserve_krw": 2.5125182579309997,
+              "worst_reference_krw": 365.36823675255266
+            },
+            "M12": {
+              "calls": 73,
+              "expected_krw": 64.59989259421049,
+              "single_reserve_krw": 2.8290946654080003,
+              "worst_reference_krw": 398.5429063443631
+            },
+            "M13": {
+              "calls": 73,
+              "expected_krw": 81.59693646973003,
+              "single_reserve_krw": 2.2477371442019995,
+              "worst_reference_krw": 326.23633538729626
+            },
+            "M14": {
+              "calls": 73,
+              "expected_krw": 106.28245440038603,
+              "single_reserve_krw": 2.6936529489980003,
+              "worst_reference_krw": 391.32742534654363
+            },
+            "M15": {
+              "calls": 73,
+              "expected_krw": 127.39117985623044,
+              "single_reserve_krw": 3.115754825634,
+              "worst_reference_krw": 435.560318135624
+            }
+          },
+          "test_ext": {
+            "M04": {
+              "calls": 78,
+              "expected_krw": 115.65174676083599,
+              "single_reserve_krw": 9.054129904957499,
+              "worst_reference_krw": 1404.6978728122433
+            },
+            "M05": {
+              "calls": 78,
+              "expected_krw": 132.24954864238262,
+              "single_reserve_krw": 10.7263141729425,
+              "worst_reference_krw": 1665.5080620325152
+            },
+            "M06": {
+              "calls": 78,
+              "expected_krw": 151.18662245449616,
+              "single_reserve_krw": 12.3091962103275,
+              "worst_reference_krw": 1842.7425982079405
+            },
+            "M07": {
+              "calls": 78,
+              "expected_krw": 3.5800264062557305,
+              "single_reserve_krw": 1.1320218657547803,
+              "worst_reference_krw": 175.5832157892252
+            },
+            "M08": {
+              "calls": 78,
+              "expected_krw": 4.327107434919987,
+              "single_reserve_krw": 1.3505206101048202,
+              "worst_reference_krw": 209.66241384734067
+            },
+            "M09": {
+              "calls": 78,
+              "expected_krw": 4.963993083113058,
+              "single_reserve_krw": 1.55735052965646,
+              "worst_reference_krw": 232.82105990759615
+            },
+            "M10": {
+              "calls": 78,
+              "expected_krw": 31.84927440434454,
+              "single_reserve_krw": 2.1780814043339998,
+              "worst_reference_krw": 338.2314206038787
+            },
+            "M11": {
+              "calls": 78,
+              "expected_krw": 51.770816006592526,
+              "single_reserve_krw": 2.5125182579309997,
+              "worst_reference_krw": 390.39345844793297
+            },
+            "M12": {
+              "calls": 78,
+              "expected_krw": 69.02454277189615,
+              "single_reserve_krw": 2.8290946654080003,
+              "worst_reference_krw": 425.84036568301804
+            },
+            "M13": {
+              "calls": 78,
+              "expected_krw": 87.18576773478001,
+              "single_reserve_krw": 2.2477371442019995,
+              "worst_reference_krw": 348.5812898658782
+            },
+            "M14": {
+              "calls": 78,
+              "expected_krw": 113.56207456479603,
+              "single_reserve_krw": 2.6936529489980003,
+              "worst_reference_krw": 418.1306736579507
+            },
+            "M15": {
+              "calls": 78,
+              "expected_krw": 136.11660313405443,
+              "single_reserve_krw": 3.115754825634,
+              "worst_reference_krw": 465.393216638064
+            }
+          },
+          "stage2_full": {
+            "M06": {
+              "calls": 1459,
+              "expected_krw": 2827.9651559116655,
+              "single_reserve_krw": 12.3091962103275,
+              "worst_reference_krw": 34468.73654853058
+            }
+          }
+        },
+        "stage2_candidates": {
+          "M04": {
+            "calls": 1459,
+            "expected_krw": 2728.4022350544014,
+            "single_reserve_krw": 11.812452552615003,
+            "worst_reference_krw": 34468.73654853058
+          },
+          "M05": {
+            "calls": 1459,
+            "expected_krw": 2705.9807975938315,
+            "single_reserve_krw": 11.812452552615003,
+            "worst_reference_krw": 34468.73654853058
+          },
+          "M06": {
+            "calls": 1459,
+            "expected_krw": 2827.9651559116655,
+            "single_reserve_krw": 12.3091962103275,
+            "worst_reference_krw": 34468.73654853058
+          },
+          "M07": {
+            "calls": 1459,
+            "expected_krw": 79.69062012245428,
+            "single_reserve_krw": 1.49244269171536,
+            "worst_reference_krw": 4354.94777442542
+          },
+          "M08": {
+            "calls": 1459,
+            "expected_krw": 86.48346826460421,
+            "single_reserve_krw": 1.49244269171536,
+            "worst_reference_krw": 4354.94777442542
+          },
+          "M09": {
+            "calls": 1459,
+            "expected_krw": 92.85212702899938,
+            "single_reserve_krw": 1.55735052965646,
+            "worst_reference_krw": 4354.94777442542
+          },
+          "M10": {
+            "calls": 1459,
+            "expected_krw": 709.3540122931527,
+            "single_reserve_krw": 2.7297459338655004,
+            "worst_reference_krw": 7965.39863501953
+          },
+          "M11": {
+            "calls": 1459,
+            "expected_krw": 1051.7004231669255,
+            "single_reserve_krw": 2.7297459338655004,
+            "worst_reference_krw": 7965.39863501953
+          },
+          "M12": {
+            "calls": 1459,
+            "expected_krw": 1291.1129218486724,
+            "single_reserve_krw": 2.8290946654080003,
+            "worst_reference_krw": 7965.39863501953
+          },
+          "M13": {
+            "calls": 1459,
+            "expected_krw": 2193.5192859838025,
+            "single_reserve_krw": 2.983289850244,
+            "worst_reference_krw": 8705.239783011992
+          },
+          "M14": {
+            "calls": 1459,
+            "expected_krw": 2371.682759427058,
+            "single_reserve_krw": 2.983289850244,
+            "worst_reference_krw": 8705.239783011992
+          },
+          "M15": {
+            "calls": 1459,
+            "expected_krw": 2546.0785124690437,
+            "single_reserve_krw": 3.115754825634,
+            "worst_reference_krw": 8705.239783011992
+          }
+        },
+        "stage2_locked_method": null
+      }
+    },
+    "runtime_sha256": "ad21b2b7eb1bba4605cecb095e002ce618b3f9925690a0f0db9b253ef3522411",
+    "hash": "208cfc25690a56dc271cb83397e88116075c3e2aa8d4481cadc4cfd2c3d2ee0e"
+  },
+  "validation_sha256": "6130ed08127bd521f6ddd2610dc8257973e9c72052b8194f7cb17c132123358f",
+  "source_hashes": {
+    "research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+    "code/stage1_protocol.json": "5522deba2c6587a9fff3ba8301762fa87ad8c3396e326b555ceadf92a9fefd42",
+    "deliverables/safevoc_poc_v1_1/stage2/SafeVOC_Stage2_Settings_r1.json": "48d05b915a10182ac22bcda8e2f9f5ecc20edd7f803385cd1585caddb22aec3e",
+    "deliverables/safevoc_poc_v1_1/01a_LLM_Frozen_Rules.txt": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+    "research/20261203/SafeVOC_Experiment_v1_Plan_and_Blind_Reviews.zip": "fbb98aa241de2a147b920667da37cb0e27d11f650b65c1225ed1470b614eab76",
+    "research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef",
+    "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Manifest.json": "89ae725a916c9262c35a702402d5e5554f1364a9d80135366bf9c0032c8ecf88",
+    "research/20261203/v1_1_audit/SafeVOC_250_Row_Trace.csv": "05b7e6718f7cc72052566ca1a19581cd8ce326349a8789dad1e42e7c354f8ee4",
+    "deliverables/safevoc_poc_v1_1/SafeVOC_Execution_Settings_v1_1.json": "3cb81d436d495e32a87e1cbfdfbb8691acef02b5faa4db394665be40cc52ba43",
+    "research/20261203/v1_1_review/SafeVOC_Development_50_v1_1_Compatibility.csv": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638",
+    "code/baseline_20261204_inputs.json": "4b87ceff1abc88f5dbb1c326b052a8402d6e8122e726424addfdc113ce2bf9ba",
+    "research/20261203/history_v0_to_v1_0/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+    "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+    "research/20261203/v1_1_frozen/SafeVOC_Rubric_v1_1_Frozen_r2.md": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Sensitivity_67_IDs_No_Gold.csv": "eedccfb0aca51cfac208642872924828a0b351597ac49e8d0fbe46d6e1a3659a",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Rubric_Exposure_Ledger_100.csv": "01b1973a259a3afae914d8d47ce6f3c213cde34e8e57672e77861f7801f71b81",
+    "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Labels_v1_0.csv": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+    "research/20261203/v1_1_audit/SafeVOC_Rollback_and_Reassessment_Log.csv": "b0bf8bda8b3447b5433feeeafc995cb87386e4451a25321507b0bacbb4ef2c8e",
+    "code/method_registry.json": "76cdbc7c06fbe8a0872e7aa2fb2dfb06a92dcda42d937cf2eda02398def50c9d",
+    "code/analysis_plan_v1_3_addendum.md": "bba741944841334fa8db873d95781fc08fd1a7a0eb29206c653d9402659ca59a",
+    "code/DECISIONS.md": "a641c1aa1bf059254d1e60d8005039a09c13abd531e1c75a202dc2b5732e53e6",
+    "research/20261203/v1_1_audit/SafeVOC_Final_Audit_Manifest.json": "967457d27f37f75ab5711bb744caac6636402cf321498093cfdb3ab83e5e1c90",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json": "80ff571e700d678f134406b4df8c6fa8a2fde956e5068067dcdbe220f4d4eb14",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8_rag_3.txt": "8c7dde9254fc7590768ef8f980b88549e5f0ff3686a700d7d7485d431ebed490",
+    "research/20261203/stage2_data/collection_manifest.json": "9c5e39bf3828009784ca54cfdbc0665689fb54e8f9b08252124da6aff827342c",
+    "research/20261203/data/SafeVOC_Public_VOC_1061.csv": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+    "research/20261203/experiment_v1/SafeVOC_Split_Manifest_v1.json": "00ff6504eef773917750c8d6a3bd8f8832f6478bc6fb4e697997a5c31ac47d42",
+    "research/20261203/v1_1_review/SafeVOC_Audit_Manifest.json": "1ad90b1cbbd78bb9ab7632d2911ef8915cc05fb29022133b2c49396eb4f55d79",
+    "deliverables/safevoc_poc_v1_1/prompts/zero_shot.txt": "5c92ddf90987833d5d8ef5f7c4ec1542a42e4692eee524b2f12cfc802b5aec51",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8.txt": "7d70b0ec61c55b9953640c9333a2145e70474fa720a3184e6eda056807b55f7c"
+  },
+  "scores": {
+    "M01": 0.3643790849673203,
+    "M02": 0.45278298936835526,
+    "M03": 0.24415204678362573,
+    "M04": 0.8122041920216362,
+    "M05": 0.8112535612535613,
+    "M06": 0.8888888888888888,
+    "M07": 0.8170051487414187,
+    "M08": 0.8155797101449275,
+    "M09": 0.8088461538461539,
+    "M10": 0.7845238095238094,
+    "M11": 0.8096992481203007,
+    "M12": 0.8782051282051282,
+    "M13": 0.0,
+    "M14": 0.0,
+    "M15": 0.0
+  },
+  "selected": {
+    "llm": "M06",
+    "baseline": "M02"
+  },
+  "stage2_selected": {
+    "llm": "M06",
+    "baseline": "M02"
+  },
+  "model_files": {
+    "classical.joblib": "0125e7a553db45b4d3ffda5489721a64909a82942c7dbe8474148b342758e98f",
+    "bert/17/config.json": "52ff8b32cb1b5264f79aba79eba1817692faecd725917e29c0c7cd3f8c1913d6",
+    "bert/17/model.pt": "5ccacad44e673a9f1f1f2d5caa54ef6158b080e5b8103b98815a5c153b2c0f75",
+    "bert/2026/config.json": "52ff8b32cb1b5264f79aba79eba1817692faecd725917e29c0c7cd3f8c1913d6",
+    "bert/2026/model.pt": "3a95eedd9198ebb35c986dfdebbda35866b0342142940bbd73aa50e6a6273662",
+    "bert/42/config.json": "52ff8b32cb1b5264f79aba79eba1817692faecd725917e29c0c7cd3f8c1913d6",
+    "bert/42/model.pt": "531b9060cc2c9e160645f8a79eef802272b38c3b0ea3666744823e42e62e915b",
+    "bert/checkpoints.json": "87ac872b3761ebb2385dd13f89763f748cc8f39a6f9970bb1caef459e0987c1c",
+    "bert/tokenizer/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "bert/tokenizer/tokenizer.json": "52741ed8407da7cc028f6d63112654276cfb571e00b722166c207501bb60de6f",
+    "bert/tokenizer/tokenizer_config.json": "1f92c93d2e31974acffab86d48e80a9357acb18c68346c5472ef1d12c72d5d77",
+    "bert/tokenizer/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "bert/training.json": "5f852758bd04f0918d857a6b1488ca37879935ca3d0245ddf4c44eb2114a7f66",
+    "baseline_reuse.json": "d88bea6963082660f68e689b93341fc059c14ca08d5806131bf8a85252dd1c92",
+    "baseline_bert_validation_check.json": "428866126dbdb4087c05310d2d5040c817f324c1e2924aa324ff9e56c10146e1"
+  },
+  "effective": {
+    "classical": {
+      "M01": {
+        "chosen_C": 0.1,
+        "validation_macro_f1": 0.3643790849673203,
+        "candidate_scores": {
+          "0.1": 0.3643790849673203,
+          "1": 0.2778745644599303,
+          "10": 0.2778745644599303
+        },
+        "parameters": {
+          "C": 0.1,
+          "class_weight": "balanced",
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": null,
+          "max_iter": 100,
+          "multi_class": "deprecated",
+          "n_jobs": null,
+          "penalty": "l2",
+          "random_state": 42,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "M02": {
+        "chosen_C": 10,
+        "validation_macro_f1": 0.45278298936835526,
+        "candidate_scores": {
+          "0.1": 0.15555555555555556,
+          "1": 0.24612403100775193,
+          "10": 0.45278298936835526
+        },
+        "parameters": {
+          "C": 10,
+          "class_weight": null,
+          "dual": "auto",
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "loss": "squared_hinge",
+          "max_iter": 1000,
+          "multi_class": "ovr",
+          "penalty": "l2",
+          "random_state": 42,
+          "tol": 0.0001,
+          "verbose": 0
+        }
+      }
+    },
+    "classical_index": {
+      "tfidf_fit_seconds": 0.009213958000000133,
+      "training_seconds": {
+        "M01": 0.06655279199999997,
+        "M02": 0.011465916999999992
+      },
+      "tfidf_parameters": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "numpy.float64",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      }
+    },
+    "bert": {
+      "model_id": "google-bert/bert-base-uncased",
+      "device": "mps",
+      "device_name": "Apple GPU (MPS)",
+      "cpu_threads": 6,
+      "precision": "float32",
+      "batch_size_documents": 2,
+      "window": {
+        "max_seq_length": 512,
+        "overlap_tokens": 128
+      },
+      "tokenization_seconds": 0.020872250000000037,
+      "primary_seed": 42,
+      "seeds": {
+        "17": {
+          "epoch": 5,
+          "validation_macro_f1": 0.5743006993006993,
+          "epoch_scores": {
+            "1": 0.15555555555555556,
+            "2": 0.15555555555555556,
+            "3": 0.34090909090909094,
+            "4": 0.5633928571428571,
+            "5": 0.5743006993006993
+          },
+          "training_and_validation_seconds": 75.281401417,
+          "optimizer": {
+            "lr": 2e-05,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.01,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": true
+          },
+          "pretrained_commit": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "config": {
+            "return_dict": true,
+            "output_hidden_states": false,
+            "torchscript": false,
+            "dtype": "float32",
+            "pruned_heads": {},
+            "tie_word_embeddings": true,
+            "chunk_size_feed_forward": 0,
+            "is_encoder_decoder": false,
+            "is_decoder": false,
+            "cross_attention_hidden_size": null,
+            "add_cross_attention": false,
+            "tie_encoder_decoder": false,
+            "architectures": [
+              "BertForMaskedLM"
+            ],
+            "finetuning_task": null,
+            "id2label": {
+              "0": "LABEL_0",
+              "1": "LABEL_1",
+              "2": "LABEL_2",
+              "3": "LABEL_3"
+            },
+            "label2id": {
+              "LABEL_0": 0,
+              "LABEL_1": 1,
+              "LABEL_2": 2,
+              "LABEL_3": 3
+            },
+            "task_specific_params": null,
+            "problem_type": null,
+            "tokenizer_class": null,
+            "prefix": null,
+            "bos_token_id": null,
+            "pad_token_id": 0,
+            "eos_token_id": null,
+            "sep_token_id": null,
+            "decoder_start_token_id": null,
+            "max_length": 20,
+            "min_length": 0,
+            "do_sample": false,
+            "early_stopping": false,
+            "num_beams": 1,
+            "temperature": 1.0,
+            "top_k": 50,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "encoder_no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "num_return_sequences": 1,
+            "output_scores": false,
+            "return_dict_in_generate": false,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "num_beam_groups": 1,
+            "diversity_penalty": 0.0,
+            "_name_or_path": "google-bert/bert-base-uncased",
+            "transformers_version": "4.57.6",
+            "gradient_checkpointing": false,
+            "model_type": "bert",
+            "tf_legacy_loss": false,
+            "use_bfloat16": false,
+            "vocab_size": 30522,
+            "hidden_size": 768,
+            "num_hidden_layers": 12,
+            "num_attention_heads": 12,
+            "hidden_act": "gelu",
+            "intermediate_size": 3072,
+            "hidden_dropout_prob": 0.1,
+            "attention_probs_dropout_prob": 0.1,
+            "max_position_embeddings": 512,
+            "type_vocab_size": 2,
+            "initializer_range": 0.02,
+            "layer_norm_eps": 1e-12,
+            "position_embedding_type": "absolute",
+            "use_cache": true,
+            "classifier_dropout": null,
+            "output_attentions": false
+          }
+        },
+        "42": {
+          "epoch": 5,
+          "validation_macro_f1": 0.24415204678362573,
+          "epoch_scores": {
+            "1": 0.15555555555555556,
+            "2": 0.15555555555555556,
+            "3": 0.15555555555555556,
+            "4": 0.15555555555555556,
+            "5": 0.24415204678362573
+          },
+          "training_and_validation_seconds": 56.33151741600001,
+          "optimizer": {
+            "lr": 2e-05,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.01,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": true
+          },
+          "pretrained_commit": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "config": {
+            "return_dict": true,
+            "output_hidden_states": false,
+            "torchscript": false,
+            "dtype": "float32",
+            "pruned_heads": {},
+            "tie_word_embeddings": true,
+            "chunk_size_feed_forward": 0,
+            "is_encoder_decoder": false,
+            "is_decoder": false,
+            "cross_attention_hidden_size": null,
+            "add_cross_attention": false,
+            "tie_encoder_decoder": false,
+            "architectures": [
+              "BertForMaskedLM"
+            ],
+            "finetuning_task": null,
+            "id2label": {
+              "0": "LABEL_0",
+              "1": "LABEL_1",
+              "2": "LABEL_2",
+              "3": "LABEL_3"
+            },
+            "label2id": {
+              "LABEL_0": 0,
+              "LABEL_1": 1,
+              "LABEL_2": 2,
+              "LABEL_3": 3
+            },
+            "task_specific_params": null,
+            "problem_type": null,
+            "tokenizer_class": null,
+            "prefix": null,
+            "bos_token_id": null,
+            "pad_token_id": 0,
+            "eos_token_id": null,
+            "sep_token_id": null,
+            "decoder_start_token_id": null,
+            "max_length": 20,
+            "min_length": 0,
+            "do_sample": false,
+            "early_stopping": false,
+            "num_beams": 1,
+            "temperature": 1.0,
+            "top_k": 50,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "encoder_no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "num_return_sequences": 1,
+            "output_scores": false,
+            "return_dict_in_generate": false,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "num_beam_groups": 1,
+            "diversity_penalty": 0.0,
+            "_name_or_path": "google-bert/bert-base-uncased",
+            "transformers_version": "4.57.6",
+            "gradient_checkpointing": false,
+            "model_type": "bert",
+            "tf_legacy_loss": false,
+            "use_bfloat16": false,
+            "vocab_size": 30522,
+            "hidden_size": 768,
+            "num_hidden_layers": 12,
+            "num_attention_heads": 12,
+            "hidden_act": "gelu",
+            "intermediate_size": 3072,
+            "hidden_dropout_prob": 0.1,
+            "attention_probs_dropout_prob": 0.1,
+            "max_position_embeddings": 512,
+            "type_vocab_size": 2,
+            "initializer_range": 0.02,
+            "layer_norm_eps": 1e-12,
+            "position_embedding_type": "absolute",
+            "use_cache": true,
+            "classifier_dropout": null,
+            "output_attentions": false
+          }
+        },
+        "2026": {
+          "epoch": 5,
+          "validation_macro_f1": 0.2982456140350877,
+          "epoch_scores": {
+            "1": 0.2316849816849817,
+            "2": 0.2625,
+            "3": 0.19699812382739212,
+            "4": 0.24239864864864866,
+            "5": 0.2982456140350877
+          },
+          "training_and_validation_seconds": 69.19904375000002,
+          "optimizer": {
+            "lr": 2e-05,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.01,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null,
+            "decoupled_weight_decay": true
+          },
+          "pretrained_commit": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "config": {
+            "return_dict": true,
+            "output_hidden_states": false,
+            "torchscript": false,
+            "dtype": "float32",
+            "pruned_heads": {},
+            "tie_word_embeddings": true,
+            "chunk_size_feed_forward": 0,
+            "is_encoder_decoder": false,
+            "is_decoder": false,
+            "cross_attention_hidden_size": null,
+            "add_cross_attention": false,
+            "tie_encoder_decoder": false,
+            "architectures": [
+              "BertForMaskedLM"
+            ],
+            "finetuning_task": null,
+            "id2label": {
+              "0": "LABEL_0",
+              "1": "LABEL_1",
+              "2": "LABEL_2",
+              "3": "LABEL_3"
+            },
+            "label2id": {
+              "LABEL_0": 0,
+              "LABEL_1": 1,
+              "LABEL_2": 2,
+              "LABEL_3": 3
+            },
+            "task_specific_params": null,
+            "problem_type": null,
+            "tokenizer_class": null,
+            "prefix": null,
+            "bos_token_id": null,
+            "pad_token_id": 0,
+            "eos_token_id": null,
+            "sep_token_id": null,
+            "decoder_start_token_id": null,
+            "max_length": 20,
+            "min_length": 0,
+            "do_sample": false,
+            "early_stopping": false,
+            "num_beams": 1,
+            "temperature": 1.0,
+            "top_k": 50,
+            "top_p": 1.0,
+            "typical_p": 1.0,
+            "repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "encoder_no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "num_return_sequences": 1,
+            "output_scores": false,
+            "return_dict_in_generate": false,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "num_beam_groups": 1,
+            "diversity_penalty": 0.0,
+            "_name_or_path": "google-bert/bert-base-uncased",
+            "transformers_version": "4.57.6",
+            "gradient_checkpointing": false,
+            "model_type": "bert",
+            "tf_legacy_loss": false,
+            "use_bfloat16": false,
+            "vocab_size": 30522,
+            "hidden_size": 768,
+            "num_hidden_layers": 12,
+            "num_attention_heads": 12,
+            "hidden_act": "gelu",
+            "intermediate_size": 3072,
+            "hidden_dropout_prob": 0.1,
+            "attention_probs_dropout_prob": 0.1,
+            "max_position_embeddings": 512,
+            "type_vocab_size": 2,
+            "initializer_range": 0.02,
+            "layer_norm_eps": 1e-12,
+            "position_embedding_type": "absolute",
+            "use_cache": true,
+            "classifier_dropout": null,
+            "output_attentions": false
+          }
+        }
+      }
+    },
+    "runtime": {
+      "python": "3.13.18",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "packages": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.6.1",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "tiktoken": "0.14.0",
+        "openai": "2.54.0",
+        "ipykernel": "6.17.1"
+      },
+      "concurrency": 1,
+      "execution_mode": "serial"
+    },
+    "retrieval_vectorizer": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "numpy.float64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": false,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "fixed_odi": [
+      "11441332",
+      "11541676",
+      "11700148",
+      "11460268",
+      "11378638",
+      "11684516",
+      "11710212",
+      "11665064"
+    ],
+    "token_estimate": {
+      "encoding": "cl100k_base",
+      "margin": 1.3
+    },
+    "authentication_precedence": [
+      "secrets",
+      "getpass"
+    ],
+    "pilot_source": "five_validation_ODIs_selected_by_seed",
+    "approved_replacements": "DECISIONS.md",
+    "baseline_reuse": {
+      "source_execution_id": "baselines-20261204",
+      "source_partial_lock_sha256": "94103c73a7d4296cafab38d4231e5d14125c8ba3b5243e6fe63d69424cfeae3b",
+      "source_validation_sha256": "e2b03bbbdd7d424cf221661a8224d94231c64be9779700b99b71b4789f9ea2d0",
+      "training_inputs_sha256": "1fe358c71c0f991c6f8821478384cabf00cf3e3a56528235f72c9b1338adaed2",
+      "source_predictions_sha256": "21417aa7a97a2eb8e4a99b71285f3570e01b9508503e16cf73bb0493b8aefae5",
+      "bert_validation_check": {
+        "validation_count": 31,
+        "attempts": [
+          {
+            "device": "cuda",
+            "matches_by_seed": {
+              "17": 31,
+              "42": 31,
+              "2026": 31
+            },
+            "match": true
+          }
+        ],
+        "accepted_device": "cuda"
+      },
+      "training_platform": "macOS-15.6-arm64-arm-64bit",
+      "bert_training_device": "Apple GPU (MPS)",
+      "training_packages": {
+        "numpy": "2.0.2",
+        "scikit-learn": "1.6.1",
+        "torch": "2.8.0",
+        "transformers": "4.57.6",
+        "tiktoken": "0.14.0",
+        "openai": "2.48.0",
+        "ipykernel": "6.31.0"
+      },
+      "validation_predictions_reused": true,
+      "bert_inference_device": "cuda"
+    }
+  },
+  "hash": "a033f9f51c4d59c1daebd66accdb91faf1ca038d5b50a5018357a503d2dcfc4c"
+}

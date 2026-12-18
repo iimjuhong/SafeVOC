@@ -1,0 +1,33 @@
+# OS, Python and notebook caches
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credentials and private billing material
+.env
+.env.*
+*.pem
+*.key
+*receipt*
+*영수증*
+billing_runtime.json
+
+# Model weights and private call records
+bert/
+*.joblib
+*.pt
+*.safetensors
+*.sqlite3
+*.sqlite3-*
+*raw_calls.json
+*_attempt_*_response.json
+code/runs/*
+!code/runs/paid-20261217/
+!code/runs/baselines-20261204/
+_archive/
+archive/
+00_과제안내/

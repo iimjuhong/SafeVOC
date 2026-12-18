@@ -1,0 +1,44 @@
+{
+  "revision": "stage2-taxonomy-r1",
+  "frozen_on": "2026-12-19",
+  "provenance": "별첨 E2와 페이지 v0 표현으로 작성. EV6 원문 및 월별 결과·모델별 신호를 열람하기 전에 고정. 2단계 판정의 저장 이후에 고정했으므로 판정 전 동결 요건에는 시점 편차가 있음.",
+  "manual_audit": {"requested": 30, "reviewed": 0, "state": "미실시", "seed": null, "odi": []},
+  "input": "summary only; case insensitive regex; original substrings and character offsets",
+  "scope": "Sentence or clause bounded by punctuation or contrasting conjunction. Exclude a local preceding negation, hypothetical wording, or other-vehicle experience. Outcome tags require an affirmative event and exclude compound test/indicator descriptions.",
+  "clause_boundary": "[.!?;\\n]+|\\b(?:but|however|although|instead|whereas)\\b",
+  "negation_before": "\\b(?:no|not|never|without|denied|did not|has not|had not)\\s+(?:(?!and\\b|or\\b)\\w+[\\s-]+){0,5}$",
+  "hypothesis_before": "\\b(?:risk of|possibility of|potential(?:ly)?|may|might|could|would|can cause|can lead to|if|fear(?:ed)?(?: of)?)\\s+(?:\\w+[\\s-]+){0,6}$",
+  "other_vehicle": "\\b(?:another|an unrelated|a different|my previous|our previous|my old|the other)\\s+(?:car|vehicle|truck|SUV)\\b|\\b(?:heard|read|learned|told)\\s+(?:of|about|that)\\s+(?:other|another|a different)\\b",
+  "tags": {
+    "iccu": {
+      "label": "ICCU",
+      "patterns": ["\\bICCU\\b", "\\bintegrated charg(?:ing|e) control unit\\b"]
+    },
+    "propulsion_loss": {
+      "label": "구동 상실·제한",
+      "patterns": ["\\bloss of (?:all |motive |drive |propulsion |motor |engine )?power\\b", "\\blost (?:all |motive |drive |propulsion |motor |engine )?power\\b", "\\bpower (?:was |is |became )?(?:limited|reduced)\\b", "\\b(?:limited|reduced) (?:motive |drive |propulsion |motor )power\\b", "\\bturtle(?: mode| warning| icon| light)?\\b", "\\b(?:no longer|could not|would not|cannot|can't) accelerate\\b"]
+    },
+    "battery_12v_discharge": {
+      "label": "12V 방전·충전 상실",
+      "patterns": ["\\b12[ -]?v(?:olt)?(?: auxiliary)?(?: battery)?\\s+(?:(?:was|is|had|has|went|kept|completely|fully|being|been)\\s+){0,4}(?:dead|died|drain(?:ed|ing|s)?|discharg(?:ed|ing|e)|depleted|fail(?:ed|ure)|not charging|would not charge)\\b", "\\b(?:dead|drained|discharged|depleted|low)\\s+(?:auxiliary\\s+)?12[ -]?v(?:olt)?(?: battery)?\\b", "\\b(?:unable|failed|failure|inability) to (?:re)?charge (?:the |my )?12[ -]?v(?:olt)?(?: battery)?\\b"]
+    },
+    "unintended_braking": {
+      "label": "의도치 않은 제동",
+      "patterns": ["\\b(?:unintended|unexpected|uncommanded|unnecessary|phantom|false) brak(?:e|ed|es|ing)\\b", "\\b(?:brakes? (?:were )?(?:applied|engaged|activated)|brak(?:ed|ing)) (?:on (?:its|their) own|by itself|automatically for no reason|without (?:my |the driver'?s )?(?:input|intervention|pressing))\\b", "\\b(?:car|vehicle|system) (?:automatically |suddenly )?(?:slammed on|applied|activated|engaged) (?:the |its )?brakes (?:on its own|by itself|for no reason|unexpectedly|when there was nothing|without (?:any |my )?input)\\b"]
+    },
+    "actual_fire": {
+      "label": "실제 화재",
+      "patterns": ["\\b(?:caught|was on|went up in) (?:a )?fire\\b", "\\b(?:burst|engulfed) (?:into|in|by) flames\\b", "\\bfire (?:started|broke out|erupted|spread|burned|destroyed)\\b", "\\bflames (?:were (?:seen|visible)|came out|erupted)\\b", "\\bburn(?:ed|t) (?:to the ground|to a crisp)\\b"]
+    },
+    "death_or_severe_injury": {
+      "label": "사망·중상",
+      "patterns": ["\\b(?:driver|passenger|occupant|pedestrian|cyclist|victim|child|spouse|wife|husband|son|daughter|mother|father|person|people) (?:was |were |had )?(?:killed|died|passed away)\\b", "\\b(?:resulted|resulting) in (?:a |one |two |multiple )?(?:death|fatalit(?:y|ies))\\b", "\\b(?:suffered|sustained|incurred|had|resulted in|diagnosed with) (?:a |an |multiple )?(?:serious injur(?:y|ies)|severe injur(?:y|ies)|critical injur(?:y|ies)|life[- ]threatening injur(?:y|ies)|(?:bone |skull |spinal |multiple )?fractur(?:e|es)|traumatic brain injury|internal bleeding|third[- ]degree burns?)\\b"]
+    }
+  },
+  "official_mapping": {
+    "PE23-011": {"tags": ["iccu", "propulsion_loss", "battery_12v_discharge"], "basis": "조사 종결 요약에서 ICCU·12V 충전 상실·구동력 상실 경로 확인."},
+    "PE23-012": {"tags": ["iccu", "propulsion_loss", "battery_12v_discharge"], "basis": "조사 개시 문서에서 EV6 구동력 상실, ICCU 및 12V 재충전 불능 경로 확인."},
+    "24V-204": {"tags": ["iccu", "propulsion_loss", "battery_12v_discharge"], "basis": "최초 Part 573 제출의 ICCU 결함과 12V 충전 중단·구동력 점진 감소 경로. 공식 대상 차종·연식 적용."},
+    "24V-200": {"tags": ["iccu", "propulsion_loss", "battery_12v_discharge"], "basis": "Kia 통지문으로 주제·범위만 매핑. 최초 사건일은 고정 카탈로그의 null을 유지."}
+  }
+}

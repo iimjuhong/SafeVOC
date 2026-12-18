@@ -1,0 +1,16 @@
+﻿method_id,family,model,condition,primary_run,backend_id
+M01,Classical,TF-IDF + Logistic Regression,supervised,fixed validation-selected configuration; random_state42 where applicable,sklearn.linear_model.LogisticRegression
+M02,Classical,TF-IDF + Linear SVM,supervised,fixed validation-selected configuration; random_state42 where applicable,sklearn.svm.LinearSVC
+M03,BERT,BERT-base-uncased,fine_tuning,seed42; seed17/2026 stability supplement,google-bert/bert-base-uncased
+M04,Kimi,Kimi-K3.1-Pro,zero_shot,one frozen API run; no best-of repeated generations,moonshotai/Kimi-K3.1-Pro
+M05,Kimi,Kimi-K3.1-Pro,few_shot_8,one frozen API run; no best-of repeated generations,moonshotai/Kimi-K3.1-Pro
+M06,Kimi,Kimi-K3.1-Pro,few_shot_8_plus_rag_3,one frozen API run; no best-of repeated generations,moonshotai/Kimi-K3.1-Pro
+M07,DeepSeek,DeepSeek-V4.1-Flash-1017,zero_shot,one frozen API run; no best-of repeated generations,deepseek-ai/DeepSeek-V4.1-Flash-1017
+M08,DeepSeek,DeepSeek-V4.1-Flash-1017,few_shot_8,one frozen API run; no best-of repeated generations,deepseek-ai/DeepSeek-V4.1-Flash-1017
+M09,DeepSeek,DeepSeek-V4.1-Flash-1017,few_shot_8_plus_rag_3,one frozen API run; no best-of repeated generations,deepseek-ai/DeepSeek-V4.1-Flash-1017
+M10,Qwen,Qwen3.8-27B,zero_shot,one frozen API run; no best-of repeated generations,Qwen/Qwen3.8-27B
+M11,Qwen,Qwen3.8-27B,few_shot_8,one frozen API run; no best-of repeated generations,Qwen/Qwen3.8-27B
+M12,Qwen,Qwen3.8-27B,few_shot_8_plus_rag_3,one frozen API run; no best-of repeated generations,Qwen/Qwen3.8-27B
+M13,Gemma,gemma-4-31B-it,zero_shot,one frozen API run; no best-of repeated generations,google/gemma-4-31B-it
+M14,Gemma,gemma-4-31B-it,few_shot_8,one frozen API run; no best-of repeated generations,google/gemma-4-31B-it
+M15,Gemma,gemma-4-31B-it,few_shot_8_plus_rag_3,one frozen API run; no best-of repeated generations,google/gemma-4-31B-it

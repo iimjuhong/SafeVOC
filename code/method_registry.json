@@ -1,0 +1,126 @@
+{
+  "source_analysis_plan": "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json",
+  "execution_policy_revision": "2026-12-04-kimi-k26-full-scope",
+  "methods": [
+    {
+      "method_id": "M01",
+      "family": "Classical",
+      "model": "TF-IDF + Logistic Regression",
+      "condition": "supervised",
+      "primary_run": "fixed validation-selected configuration; random_state42 where applicable",
+      "backend_id": "sklearn.linear_model.LogisticRegression"
+    },
+    {
+      "method_id": "M02",
+      "family": "Classical",
+      "model": "TF-IDF + Linear SVM",
+      "condition": "supervised",
+      "primary_run": "fixed validation-selected configuration; random_state42 where applicable",
+      "backend_id": "sklearn.svm.LinearSVC"
+    },
+    {
+      "method_id": "M03",
+      "family": "BERT",
+      "model": "BERT-base-uncased",
+      "condition": "fine_tuning",
+      "primary_run": "seed42; seed17/2026 stability supplement",
+      "backend_id": "google-bert/bert-base-uncased"
+    },
+    {
+      "method_id": "M04",
+      "family": "Kimi",
+      "model": "Kimi-K2.6",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K2.6"
+    },
+    {
+      "method_id": "M05",
+      "family": "Kimi",
+      "model": "Kimi-K2.6",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K2.6"
+    },
+    {
+      "method_id": "M06",
+      "family": "Kimi",
+      "model": "Kimi-K2.6",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K2.6"
+    },
+    {
+      "method_id": "M07",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M08",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M09",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M10",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M11",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M12",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M13",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    },
+    {
+      "method_id": "M14",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    },
+    {
+      "method_id": "M15",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    }
+  ]
+}

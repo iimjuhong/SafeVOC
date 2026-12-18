@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeVOC · Evidence-grounded Safety Triage for Automotive Complaints</title>
+<meta name="description" content="NHTSA 공개 소비자 신고로 자동차 안전 위험도 판정 방법을 비교하고, 누적 신고에서 조사·리콜 검토 신호를 살피는 한양대학교 인공지능이해 PoC">
+<meta name="theme-color" content="#0E4A84">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E4A84'/%3E%3Cpath d='M6 18h5l3-8 5 14 3-6h4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --hy:#0E4A84;--hy-2:#2F6DB0;--hy-deep:#0A3460;--hy-soft:#D6E4F3;--hy-mist:#EEF3F9;
+  --ink:#13233A;--muted:#5B6B80;--line:#DCE3EC;--paper:#F6F8FB;--panel:#FFFFFF;
+  --g1:#7D8FA6;--g2:#B98516;--g3:#CF5F27;--g4:#B3261E;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  --wrap:min(1120px,calc(100% - 48px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;transition:background-color .6s ease,color .6s ease}
+body.dark{--ink:#EEF3F9;--muted:#9DB0C8;--line:#24395A;--paper:#0B1B2E;--panel:#11263F;--hy-mist:#16304F;--hy-soft:#1E3D63}
+a{color:var(--hy-2)}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hy-2);outline-offset:3px;border-radius:6px}
+.wrap{width:var(--wrap);margin:0 auto}
+.skip{position:fixed;left:-999px;top:8px;background:var(--hy);color:#fff;padding:.5rem 1rem;z-index:99}.skip:focus{left:8px}
+.mono{font-family:var(--mono);font-size:.88em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line);transition:background .6s}
+.nav-in{display:flex;align-items:center;gap:1.4rem;height:60px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-decoration:none;font-size:1.08rem}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--hy);display:grid;place-items:center}
+.logo i svg{width:16px;height:16px}
+.logo b{color:var(--hy-2)}
+.nav ul{display:flex;gap:1.15rem;list-style:none;margin:0 0 0 auto;padding:0;font-size:.86rem}
+.nav ul a{color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+.nav ul a:hover,.nav ul a.on{color:var(--hy-2)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--hy),#4C8FD6)}
+
+/* common */
+section{padding:7.5rem 0 0}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hy-2);margin-bottom:.9rem}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+h2 .dim{color:var(--muted);font-weight:700}
+.lede{font-size:1.1rem;color:var(--muted);max-width:42rem;margin-top:1rem}
+.head{margin-bottom:2.6rem}
+.head.center{text-align:center}.head.center .lede{margin-left:auto;margin-right:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:background .6s,border-color .6s}
+.note{font-size:.84rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--hy-mist);color:var(--hy-2)}
+.pill.done{background:#E3F1E8;color:#1D7A45}.pill.wait{background:#F3EEE2;color:#8A6A12}
+body.dark .pill.done{background:#173A2A;color:#7FD6A2}body.dark .pill.wait{background:#3A3220;color:#E5C46B}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.38rem .9rem;font-size:.86rem;font-weight:600;color:var(--muted);transition:all .2s}
+.chip[aria-selected="true"],.chip.on{background:var(--hy);border-color:var(--hy);color:#fff}
+details{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem}
+summary{cursor:pointer;font-weight:600;font-size:.95rem}
+summary::marker{color:var(--hy-2)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+
+/* hero */
+.hero{padding:5.5rem 0 0;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;color:var(--hy-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#E0A21B;box-shadow:0 0 0 0 rgba(224,162,27,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(224,162,27,0)}100%{box-shadow:0 0 0 0 rgba(224,162,27,0)}}
+.hero h1{font-size:clamp(3.6rem,10vw,7rem);line-height:1;letter-spacing:-.055em;font-weight:900;margin-top:1.4rem;background:linear-gradient(115deg,var(--hy-deep) 10%,var(--hy-2) 55%,#4C8FD6 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .en{font-size:clamp(1.05rem,2.2vw,1.4rem);font-weight:600;letter-spacing:-.02em;margin-top:.9rem}
+.hero .ko{color:var(--muted);margin-top:.5rem;font-size:1.02rem}
+.byline{margin-top:1.4rem;font-weight:700}.byline span{color:var(--muted);font-weight:500;margin-left:.6rem}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;list-style:none;padding:0;margin:1.6rem 0 0}
+.links a,.links span{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.15rem;border-radius:999px;font-size:.92rem;font-weight:600;text-decoration:none}
+.links a{background:var(--ink);color:#fff;transition:transform .2s,background .2s}.links a:hover{background:var(--hy);transform:translateY(-2px)}
+.links span{border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+.links small{font-weight:500;font-size:.75rem}
+
+.demo{margin:3.2rem auto 0;max-width:980px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden;text-align:left;box-shadow:0 30px 80px -50px rgba(10,52,96,.55)}
+.demo-in{padding:1.8rem 2rem}
+.demo-src{font-size:.8rem;color:var(--muted);display:flex;gap:.6rem;align-items:center;margin-bottom:.9rem}
+.demo-src .step{font-weight:700;color:var(--hy-2)}
+.demo-text{font-size:1.12rem;line-height:1.75;font-family:Georgia,"Times New Roman",serif}
+mark{color:inherit;border-radius:3px;padding:0 .06em;background:linear-gradient(var(--hy-soft),var(--hy-soft)) no-repeat left bottom/100% 100%;box-shadow:inset 0 -2px 0 var(--hy-2)}
+.demo mark{background-size:0 100%;box-shadow:none;transition:background-size .9s ease,box-shadow .3s ease .7s}
+.demo.play mark{background-size:100% 100%;box-shadow:inset 0 -2px 0 var(--hy-2)}
+.demo.play mark.m2{transition-delay:1s,1.7s}
+.demo-out{background:var(--hy-deep);color:#fff;padding:1.8rem;display:flex;flex-direction:column;gap:.9rem;position:relative}
+.demo-out .lbl{font-size:.78rem;color:#A9C2E0;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.scan{height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.scan i{display:block;height:100%;width:0;background:#7FB2EA}
+.demo.play .scan i{animation:scan 2.2s ease forwards}
+@keyframes scan{to{width:100%}}
+.verdict{display:flex;align-items:center;gap:1rem;opacity:0;transform:translateY(8px);transition:all .6s ease 2.3s}
+.demo.play .verdict{opacity:1;transform:none}
+.verdict .num{font-size:4.4rem;font-weight:900;line-height:1;color:#FF8A80;letter-spacing:-.05em}
+.verdict .w{font-size:1.25rem;font-weight:800}
+.code{display:inline-block;font-family:var(--mono);font-size:.78rem;padding:.15rem .55rem;border-radius:6px;background:rgba(255,255,255,.12);margin-top:.25rem}
+.why{font-size:.9rem;line-height:1.6;color:#D3E0F0;opacity:0;transition:opacity .6s ease 2.8s}
+.demo.play .why{opacity:1}
+.replay{align-self:flex-start;margin-top:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.3rem .85rem;font-size:.8rem}
+.demo-cap{font-size:.82rem;color:var(--muted);margin-top:.8rem}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:1.6rem 1rem;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--hy)}
+.stat span{font-size:.84rem;color:var(--muted)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:2.4rem 0 0;font-size:.7rem;letter-spacing:.2em;color:var(--muted)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--hy-2),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.why-card{padding:1.5rem 1.3rem}
+.why-card .ic{width:42px;height:42px;border-radius:12px;background:var(--hy-mist);display:grid;place-items:center;margin-bottom:1rem}
+.why-card .ic svg{width:22px;height:22px;stroke:var(--hy-2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-card h3{font-size:1.05rem;letter-spacing:-.02em}
+.why-card p{font-size:.9rem;color:var(--muted);margin-top:.4rem;line-height:1.6}
+.origin{margin-top:1.6rem;padding:1.1rem 1.4rem;display:flex;gap:1rem;align-items:center;font-size:.95rem}
+.origin b{color:var(--hy-2)}
+
+/* pipeline scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start}
+.sticky{position:sticky;top:96px}
+.ov{padding:1.2rem}
+.ov svg{width:100%;height:auto;display:block}
+.ov .node .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:fill .5s,stroke .5s}
+.ov .node .t{font-size:15px;font-weight:700;fill:var(--ink);transition:fill .5s}
+.ov .node .s{font-size:11.5px;fill:var(--muted);transition:fill .5s}
+.ov .node .num{font-size:12px;font-weight:800;fill:var(--muted)}
+.ov .node .st{font-size:10.5px;font-weight:700}
+.ov .node.past .bx{stroke:var(--hy-2)}
+.ov .node.on .bx{fill:var(--hy);stroke:var(--hy)}
+.ov .node.on .t,.ov .node.on .s,.ov .node.on .num{fill:#fff}
+.ov .edge{stroke:var(--line);stroke-width:2;fill:none;transition:stroke .5s}
+.ov .edge.past{stroke:var(--hy-2)}
+.ov .edge.on{stroke:var(--hy-2);stroke-dasharray:5 6;animation:dash 0.9s linear infinite}
+.ov .pk{fill:var(--hy-2);opacity:0;transition:opacity .3s}
+.ov .pk.on{opacity:1}
+@keyframes dash{to{stroke-dashoffset:-11}}
+.steps .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+.steps .step.on{opacity:1}
+.steps .k{font-family:var(--mono);font-size:.8rem;color:var(--hy-2);font-weight:700;letter-spacing:.08em}
+.steps h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.3;margin-top:.5rem}
+.steps p{color:var(--muted);margin-top:.8rem;max-width:30rem}
+.steps .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.steps .tags span{font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:.25rem .6rem;color:var(--muted);background:var(--panel)}
+.steps .tags b{color:var(--ink)}
+
+/* rubric */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px 18px 0 0;overflow:hidden;background:var(--panel)}
+.rung{position:relative;text-align:left;border:0;border-right:1px solid var(--line);background:none;padding:1.2rem 1.2rem 1.3rem;overflow:hidden}
+.rung:last-child{border-right:0}
+.rung::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:var(--c);opacity:.13;transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.ladder.in .rung::before{height:var(--h)}
+.rung[aria-selected="true"]{box-shadow:inset 0 -4px 0 var(--c)}
+.rung[aria-selected="true"]::before{opacity:.24}
+.rung .lv{font-size:2.3rem;font-weight:900;color:var(--c);line-height:1;position:relative}
+.rung .nm{display:block;font-weight:800;margin-top:.3rem;position:relative}
+.rung .df{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:.3rem;position:relative}
+.rpanel{border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;background:var(--panel);padding:1.6rem}
+.ex{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.6rem;padding-bottom:1.3rem;margin-bottom:1.3rem;border-bottom:1px solid var(--line);animation:fadeUp .5s ease both}
+.ex:last-child{border:0;margin:0;padding:0}
+.ex .meta{font-size:.78rem;color:var(--muted);margin-bottom:.4rem}
+.ex .txt{font-family:Georgia,serif;font-size:1rem;line-height:1.7}
+.ex .rs{font-size:.9rem;line-height:1.6}
+.ex .rs b{display:block;color:var(--c);margin-bottom:.3rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.r4codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-top:1.2rem}
+.r4codes div{border:1px solid var(--line);border-left:4px solid var(--g4);border-radius:10px;padding:.7rem .9rem;background:var(--panel);font-size:.86rem}
+.r4codes b{display:block;font-family:var(--mono);font-size:.78rem;color:var(--g4)}
+
+/* architecture */
+.arch-tabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.arch-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:.75rem 1.1rem;text-align:left;min-width:180px;transition:all .25s}
+.arch-tabs button b{display:block;font-size:1rem}
+.arch-tabs button span{font-size:.78rem;color:var(--muted)}
+.arch-tabs button[aria-selected="true"]{border-color:var(--hy);box-shadow:0 0 0 2px var(--hy) inset;background:var(--hy-mist)}
+.arch{padding:1.6rem;min-height:420px}
+.arch-panel{display:none;animation:fadeUp .5s ease both}
+.arch-panel.on{display:block}
+.arch svg{width:100%;height:auto;display:block}
+.arch svg text{font-family:var(--sans)}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.box.hl{fill:var(--hy-mist);stroke:var(--hy-2)}
+.lbl{font-size:13px;font-weight:700;fill:var(--ink)}
+.sub{font-size:11px;fill:var(--muted)}
+.wire{stroke:var(--hy-2);stroke-width:2;fill:none;stroke-dasharray:5 6;animation:dash .9s linear infinite}
+.arrowhead{fill:var(--hy-2)}
+.vbar{fill:var(--hy-2);transform-box:fill-box;transform-origin:bottom;animation:vb 2.4s ease-in-out infinite alternate}
+@keyframes vb{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
+.layer{fill:var(--hy-mist);stroke:var(--hy-2);stroke-width:1;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{fill:var(--hy-mist)}12%{fill:#7FB2EA}24%{fill:var(--hy-mist)}}
+.outbar{transform-box:fill-box;transform-origin:left;animation:ob 2.4s ease-in-out infinite alternate}
+@keyframes ob{0%{transform:scaleX(.35)}100%{transform:scaleX(1)}}
+.arch-cap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+.arch-cap div{font-size:.88rem;color:var(--muted);border-top:2px solid var(--hy-soft);padding-top:.6rem}
+.arch-cap b{display:block;color:var(--ink);font-size:.92rem}
+
+.llm{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,.8fr) 70px minmax(0,1fr);align-items:center}
+.cond{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:.5rem}
+.blk{border:1.5px solid var(--line);border-radius:12px;padding:.6rem .85rem;background:var(--panel);font-size:.88rem;transition:all .5s cubic-bezier(.2,.7,.2,1);overflow:hidden;max-height:90px}
+.blk b{display:block;font-size:.9rem}
+.blk span{font-size:.76rem;color:var(--muted)}
+.blk.v{border-color:var(--hy-2)}
+.blk.var{background:var(--hy-mist)}
+.blk.off{max-height:0;padding-top:0;padding-bottom:0;margin-top:-.5rem;opacity:0;border-width:0}
+.flow{height:2px;background:repeating-linear-gradient(90deg,var(--hy-2) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flowx .8s linear infinite;margin:0 10px}
+@keyframes flowx{to{background-position:24px 0}}
+.model{border-radius:16px;background:var(--hy-deep);color:#fff;padding:1.1rem;text-align:center;position:relative;overflow:hidden}
+.model::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(127,178,234,.35) 80%,transparent 90%);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.model *{position:relative;z-index:1}
+.model b{font-size:1.05rem;display:block}
+.model .fam{display:flex;flex-direction:column;gap:.3rem;margin-top:.7rem}
+.model .fam span{font-size:.74rem;background:rgba(255,255,255,.1);border-radius:6px;padding:.2rem .4rem}
+.model small{display:block;font-size:.72rem;color:#A9C2E0;margin-top:.6rem}
+.json{font-family:var(--mono);font-size:.8rem;line-height:1.75;background:#0C1C30;color:#D7E5F5;border-radius:14px;padding:1rem 1.1rem}
+.json .k{color:#7FB2EA}.json .s{color:#F2C98B}.json .n{color:#FF8A80}
+.json div{opacity:0;transform:translateX(-6px);transition:all .4s}
+.json.go div{opacity:1;transform:none}
+.json.go div:nth-child(2){transition-delay:.15s}.json.go div:nth-child(3){transition-delay:.3s}.json.go div:nth-child(4){transition-delay:.45s}.json.go div:nth-child(5){transition-delay:.6s}.json.go div:nth-child(6){transition-delay:.75s}
+.checks{display:flex;flex-direction:column;gap:.35rem;margin-top:.7rem}
+.checks span{font-size:.78rem;color:var(--muted)}
+.checks span::before{content:"✓ ";color:#1D7A45;font-weight:800}
+
+.grid15{margin-top:2.4rem;overflow-x:auto}
+.grid15 table{width:100%;border-collapse:separate;border-spacing:6px;min-width:640px;table-layout:fixed}
+.grid15 col.h{width:19%}
+.grid15 h3{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:.4rem}
+.grid15 th{font-size:.82rem;font-weight:700;color:var(--muted);text-align:center;padding:.3rem}
+.grid15 th[scope=row]{text-align:left;color:var(--ink);font-size:.9rem}
+.grid15 td{height:62px;border-radius:12px;text-align:center;font-size:.8rem;transition:transform .4s,opacity .4s}
+.grid15 td.na{background:transparent}
+.grid15 td.run{background:var(--hy);color:#fff}
+.grid15 td.run b{display:block;font-size:1.05rem}
+.grid15 td.pend{background:repeating-linear-gradient(135deg,var(--hy-mist) 0 8px,var(--panel) 8px 16px);border:1px dashed var(--line);color:var(--muted)}
+.grid15 td .id{font-family:var(--mono);font-size:.7rem;opacity:.8}
+.grid15 td.sel{box-shadow:0 0 0 3px #E0A21B}
+.js .grid15:not(.in) td:not(.na){opacity:0;transform:scale(.85)}
+
+/* data */
+.vrow{display:grid;grid-template-columns:repeat(3,1fr) 1.15fr;gap:1rem}
+.vcard{padding:1.3rem 1.3rem 1.1rem}
+.vcard b{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;color:var(--hy)}
+.vcard span{display:block;font-size:.86rem;color:var(--muted)}
+.vcard .share{display:block;height:6px;border-radius:3px;background:var(--hy-mist);margin-top:1rem;overflow:hidden}
+.vcard .share i{display:block;height:100%;width:0;background:var(--hy-2);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.vcard.in .share i{width:var(--w)}
+.vcard small{font-size:.76rem;color:var(--muted)}
+.vcard.egmp{background:var(--hy-deep);color:#fff;border-color:var(--hy-deep)}
+.vcard.egmp b{color:#fff}.vcard.egmp span{color:#BCD0E8}
+.vcard.egmp ul{list-style:none;padding:0;margin:.6rem 0 0;font-size:.8rem;color:#D3E0F0}
+.splitbar{display:flex;height:58px;border-radius:14px;overflow:hidden;margin-top:2.4rem;border:1px solid var(--line)}
+.splitbar div{display:flex;flex-direction:column;justify-content:center;padding:0 .8rem;color:#fff;font-size:.78rem;line-height:1.3;white-space:nowrap;overflow:hidden;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.splitbar b{font-size:1rem}
+.splitlegend{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem;font-size:.85rem;color:var(--muted)}
+.splitlegend b{color:var(--ink);display:block}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.4rem}
+.dist{padding:1.4rem}
+.dist h3{font-size:1rem}
+.dbar{display:grid;grid-template-columns:4.6rem 1fr 2.4rem;align-items:center;gap:.6rem;margin-top:.55rem;font-size:.85rem}
+.dbar i{display:block;height:14px;border-radius:7px;background:var(--c);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.dbar em{font-style:normal;font-weight:700;text-align:right}
+.lsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.4rem;counter-reset:ls}
+.lsteps div{padding:1rem 1rem 0 0;border-top:2px solid var(--line);position:relative;counter-increment:ls}
+.lsteps div::before{content:counter(ls);position:absolute;top:-14px;left:0;width:26px;height:26px;border-radius:50%;background:var(--hy);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.lsteps b{display:block;margin-top:.5rem;font-size:.95rem}
+.lsteps span{font-size:.84rem;color:var(--muted)}
+
+/* results */
+.rtop{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.2rem}
+.rcard{padding:1.5rem}
+.rcard h3{font-size:1.02rem;margin-bottom:.2rem}
+.rcard svg{width:100%;height:auto;display:block}
+.rcard svg text{font-family:var(--sans)}
+.find{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+.find div{padding:1.2rem 1.3rem}
+.find b{display:block;font-size:.98rem;margin-bottom:.35rem}
+.find p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.find .big{font-size:1.9rem;font-weight:800;color:var(--hy);letter-spacing:-.03em;line-height:1.2}
+.cm td{width:52px;height:44px;text-align:center;font-weight:700;font-size:.9rem;border-radius:8px;transition:background .5s}
+.cm{border-collapse:separate;border-spacing:4px;margin:0 auto}
+.cm th{font-size:.75rem;color:var(--muted);font-weight:600;padding:0 .3rem}
+.cm td.diag{outline:2px solid var(--hy-2);outline-offset:-2px}
+
+/* signals (dark) */
+.sig-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+.chart{padding:1.5rem 1.5rem 1rem;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg text{font-family:var(--sans)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.78rem;padding:.3rem .55rem;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .12s}
+.legend{display:flex;gap:1.2rem;font-size:.8rem;color:var(--muted);margin-top:.4rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.rules{display:grid;grid-template-columns:1fr 60px 1.1fr 60px 1fr;align-items:center;padding:1.6rem}
+.rules .col{display:flex;flex-direction:column;gap:.6rem}
+.rbox{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:var(--hy-mist);font-size:.86rem;opacity:0;transform:translateY(10px);transition:all .6s}
+.rules.in .rbox{opacity:1;transform:none}
+.rules.in .c2 .rbox{transition-delay:.4s}.rules.in .c3 .rbox{transition-delay:.8s}
+.rbox b{display:block;font-size:.9rem}
+.rbox .mono{color:var(--hy-2)}
+.rbox.rec{border-left:4px solid #FF8A80}.rbox.cau{border-left:4px solid #E5C46B}.rbox.obs{border-left:4px solid #7FB2EA}
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.event{padding:1.1rem 1.2rem}
+.event .d{font-family:var(--mono);font-size:.82rem;color:var(--hy-2)}
+.event b{display:block;font-size:1.05rem;margin-top:.2rem}
+.event span{font-size:.8rem;color:var(--muted);display:block;margin-top:.3rem;line-height:1.5}
+.event a{font-size:.8rem}
+
+/* roadmap */
+.road{position:relative;padding-left:2.2rem}
+.road::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.road .fill{position:absolute;left:11px;top:6px;width:2px;height:0;background:var(--hy-2);transition:height 1.6s cubic-bezier(.2,.7,.2,1)}
+.mile{position:relative;padding:0 0 1.7rem}
+.mile::before{content:"";position:absolute;left:-2.2rem;top:.35rem;width:24px;height:24px;border-radius:50%;background:var(--panel);border:2px solid var(--line);box-sizing:border-box}
+.mile.done::before{background:var(--hy);border-color:var(--hy)}
+.mile.done::after{content:"✓";position:absolute;left:-2.2rem;top:.35rem;width:24px;text-align:center;color:#fff;font-size:.75rem;font-weight:800;line-height:24px}
+.mile.now::before{border-color:#E0A21B;box-shadow:0 0 0 5px rgba(224,162,27,.18)}
+.mile .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.mile b{display:block;font-size:1.02rem}
+.mile p{font-size:.88rem;color:var(--muted)}
+
+/* limits, cite */
+.lim{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.lim div{padding:1.2rem 1.3rem;font-size:.92rem}
+.lim b{display:block;margin-bottom:.3rem}
+.lim p{color:var(--muted);font-size:.88rem}
+pre{background:#0C1C30;color:#D7E5F5;border-radius:14px;padding:1.2rem 1.3rem;font-size:.84rem;overflow-x:auto;margin:0;position:relative}
+.copy{position:absolute;top:.7rem;right:.7rem;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:7px;padding:.3rem .7rem;font-size:.78rem}
+footer{margin-top:7rem;border-top:1px solid var(--line);padding:2.4rem 0 3rem;font-size:.84rem;color:var(--muted)}
+footer p{margin:0 0 .4rem}
+
+@media (max-width:920px){
+  .nav ul{display:none}
+  .demo,.scrolly,.rgrid,.twocol{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .why-grid,.vrow,.events,.find,.lsteps,.splitlegend,.arch-cap,.lim{grid-template-columns:1fr 1fr}
+  .sticky{position:sticky;top:64px;z-index:5}
+  .ov{padding:.6rem;background:var(--panel)}.ov svg{max-height:42vh}
+  .steps .step{min-height:48vh}
+  .ladder{grid-template-columns:1fr 1fr}.rung:nth-child(2){border-right:0}.rung:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .ex{grid-template-columns:1fr}
+  .arch{padding:1rem}.arch-panel svg{min-width:760px}.arch-panel{overflow-x:auto}
+  .arch-tabs{flex-wrap:nowrap;overflow-x:auto}.arch-tabs button{min-width:150px;flex:0 0 auto}
+  .llm{grid-template-columns:1fr;gap:.8rem}.llm .flow{width:2px;height:28px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--hy-2) 0 6px,transparent 6px 12px)}
+  .rules{grid-template-columns:1fr;gap:.6rem}.rules .flow{width:2px;height:24px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--hy-2) 0 6px,transparent 6px 12px)}
+}
+@media (max-width:560px){
+  .why-grid,.vrow,.events,.find,.lsteps,.splitlegend,.arch-cap,.lim{grid-template-columns:1fr}
+  .splitbar div span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav class="nav" aria-label="섹션">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><i aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 18h6l3-9 6 16 3-7h6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Safe<b>VOC</b></a>
+    <ul>
+      <li><a href="#why">Why</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#rubric">Rubric</a></li>
+      <li><a href="#architecture">Architecture</a></li><li><a href="#data">Data</a></li><li><a href="#results">Results</a></li>
+      <li><a href="#signals">Signals</a></li><li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<main id="main">
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="badge rv"><span class="dot"></span>Stage 1 진행 중 · 고전 NLP·BERT 실행 완료 · LLM 실행 대기</p>
+    <h1 class="rv d1">SafeVOC</h1>
+    <p class="en rv d2">Evidence-grounded Safety Triage for Automotive Customer Complaints</p>
+    <p class="ko rv d2">자동차 고객 신고에서 안전 위험을 찾아 근거와 함께 4단계로 판정합니다.</p>
+    <p class="byline rv d3">임주홍<span>한양대학교 · 인공지능이해</span></p>
+    <ul class="links rv d3">
+      <li><span>보고서 <small>준비 중</small></span></li>
+      <li><span>코드 <small>준비 중</small></span></li>
+      <li><a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis#complaints">데이터 · NHTSA</a></li>
+      <li><a href="#pipeline">어떻게 작동하나요 ↓</a></li>
+    </ul>
+
+    <div class="demo card rv d4" id="demo" aria-label="판정 예시">
+      <div class="demo-in">
+        <p class="demo-src"><span class="step" id="demo-step">① 원문 읽기</span><span>ODI {{hero.odi}} · {{hero.vehicle}}</span></p>
+        <p class="demo-text" id="demo-text"></p>
+      </div>
+      <div class="demo-out" aria-live="polite">
+        <p class="lbl">위험도 기준 {{rub.version}} 적용</p>
+        <div class="scan"><i></i></div>
+        <div class="verdict"><span class="num" id="demo-num"></span><span><span class="w" id="demo-word"></span><br><span class="code" id="demo-code"></span></span></div>
+        <p class="why" id="demo-why"></p>
+        <button class="replay" id="replay" type="button">다시 보기</button>
+      </div>
+    </div>
+    <p class="demo-cap rv">연구자가 직접 확정한 개발 표본 사례입니다. 밑줄은 판정 근거로 쓴 원문 구절이며, 모델 출력이 아닙니다.</p>
+
+    <div class="stats rv">
+      <div class="stat"><b data-count="{{n.total.raw}}">{{n.total}}</b><span>공개 신고 원문</span></div>
+      <div class="stat"><b data-count="{{s.comb}}">{{s.comb}}</b><span>평가용 사람 확정 라벨</span></div>
+      <div class="stat"><b><span data-count="{{m.exec}}">{{m.exec}}</span> / {{m.n}}</b><span>실행을 마친 방법</span></div>
+      <div class="stat"><b data-count="{{cost.calls}}">{{cost.calls}}</b><span>유료 API 호출 (LLM은 1차 피드백 후)</span></div>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">SCROLL<i></i></p>
+  </div>
+</header>
+
+<!-- ===================== WHY ===================== -->
+<section id="why">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Problem</p><h2>Why SafeVOC</h2><p class="lede">안전 신고는 표현이 제각각이고, 놓치면 비용이 큽니다. 그래서 판정과 함께 근거가 남아야 합니다.</p></div>
+    <div class="why-grid">
+      <article class="why-card card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><h3>표현이 제각각</h3><p>“slammed the brakes on its own”, “turtle mode”처럼 같은 위험이 다른 말로 들어옵니다.</p></article>
+      <article class="why-card card rv d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5"/></svg></div><h3>놓치면 비용이 큼</h3><p>위험한 신고를 낮게 판정하면 조사와 리콜 검토가 늦어집니다. 그래서 긴급 등급 재현율을 따로 봅니다.</p></article>
+      <article class="why-card card rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 7h10M7 11h10M7 15h6M5 3h14v18H5z"/></svg></div><h3>근거가 남아야 함</h3><p>LLM은 원문 구절을 그대로 인용해야 하고, 그 구절이 원문에 실제로 있는지 검사합니다.</p></article>
+      <article class="why-card card rv d3"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4m5 4V8m5 8v-6m4 6V5"/></svg></div><h3>한 건보다 흐름</h3><p>판정을 월별로 쌓으면 증상이 퍼지는지 볼 수 있습니다. 조사·리콜 검토를 돕는 확장 목표입니다.</p></article>
+    </div>
+    <div class="origin card rv"><span class="pill">출발점</span><p>H사 현업 PoC 후보 {{assign.total}}선 중 <b>{{assign.item}}번 「VOC 위험도 자동 검출」</b>을 NHTSA 공개 소비자 신고로 재구성했습니다. 사내 VOC 대신 누구나 검증할 수 있는 공개 데이터를 썼습니다.</p></div>
+  </div>
+</section>
+
+<!-- ===================== PIPELINE (scrolly) ===================== -->
+<section id="pipeline">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Overview</p><h2>How It Works</h2><p class="lede">스크롤을 내리면 전체 구조도의 단계가 하나씩 켜집니다.</p></div>
+    <div class="scrolly">
+      <div class="sticky">
+        <div class="ov card">
+          <svg id="ov" viewBox="0 0 440 480" role="img" aria-label="SafeVOC 전체 파이프라인: 수집, 사람 라벨, 방법별 판정, 검증 잠금과 평가, 월별 누적 신호, 담당자 검토">
+            <g id="ov-edges"></g>
+            <g id="ov-nodes"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="steps">
+        <article class="step" data-step="0"><span class="k">STEP 01 · COLLECT</span><h3>공개 신고 원문을 모읍니다</h3><p>NHTSA 소비자 신고 API에서 세 차종의 영어 원문 {{n.total}}건을 그대로 저장했습니다. 2단계용으로 E-GMP 세 차종 {{n.egmp}}건을 추가로 수집했습니다.</p><div class="tags"><span>IONIQ 5 · Accord · Camry</span><span>+ EV6 · IONIQ 6 · GV60</span></div></article>
+        <article class="step" data-step="1"><span class="k">STEP 02 · LABEL</span><h3>사람이 기준을 만들고 정답을 확정합니다</h3><p>개발 표본으로 4단계 위험도 기준 {{rub.version}}을 다듬은 뒤 동결했습니다. AI 초안을 연구자가 원문과 대조해 정답을 확정했습니다.</p><div class="tags"><span>학습 <b>{{s.train}}</b></span><span>검증 <b>{{s.val}}</b></span><span>주 평가 <b>{{s.tm}}</b></span><span>확장 평가 <b>{{s.te}}</b></span></div></article>
+        <article class="step" data-step="2"><span class="k">STEP 03 · PREDICT</span><h3>{{m.n}}가지 방법이 같은 원문을 판정합니다</h3><p>고전 NLP·BERT {{m.sup}}종과 LLM {{m.fam}}계열 × 3조건(zero-shot, few-shot, few-shot + RAG)을 같은 기준으로 비교합니다.</p><div class="tags"><span>TF-IDF + LR</span><span>TF-IDF + SVM</span><span>BERT</span><span>{{llm.names}}</span></div></article>
+        <article class="step" data-step="3"><span class="k">STEP 04 · LOCK &amp; EVALUATE</span><h3>검증으로 대표를 고르고, 잠근 뒤 평가합니다</h3><p>평가셋을 보기 전에 검증 {{s.val}}건의 Macro-F1로 대표를 정하고 설정을 잠급니다. 결과를 본 뒤에는 모델·프롬프트를 바꾸지 않습니다.</p><div class="tags"><span>Macro-F1</span><span>4등급 재현율</span><span>오경보율</span><span>부트스트랩 {{boot}}회</span></div></article>
+        <article class="step" data-step="4"><span class="k">STEP 05 · SIGNAL</span><h3>판정을 쌓아 검토 신호를 찾습니다</h3><p>대표 {{m.reps}}개의 판정을 증상군 × 차종 × 접수월로 쌓아 검토 권고 시점을 찾고, NHTSA 공식 조사·리콜 일자와 대조합니다. 예측이 아니라 담당자 검토 지원입니다.</p><div class="tags"><span>회고 재생</span><span>검토 권고 · 주의 · 관찰</span></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RUBRIC ===================== -->
+<section id="rubric">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Ground truth</p><h2>Risk Rubric</h2><p class="lede">신고자가 실제로 겪었다고 쓴 기능 영향과 상황만 근거로 씁니다. 등급을 눌러 실제 사례를 확인해 보세요.</p></div>
+    <div class="ladder rv" id="ladder" role="tablist" aria-label="위험 등급"></div>
+    <div class="rpanel" id="rpanel" role="tabpanel" tabindex="0"></div>
+    <div class="r4codes rv">
+      <div><b>R4-CONTROL</b>고속 주행 중 제어 상실·의도치 않은 제동</div>
+      <div><b>R4-PROTECTION</b>실제 충돌에서 보호장치 실패</div>
+      <div><b>R4-PROPULSION</b>고속에서 주행을 지속할 수 없는 구동 상실</div>
+      <div><b>R4-FIRE</b>실제 차량 화재</div>
+      <div><b>R4-DIRECT-HARM · SEVERE-OUTCOME</b>직접 위해, 사망·중대 피해</div>
+    </div>
+    <p class="note rv" style="margin-top:1rem">고속은 실제 속도 {{rub.kmh}} km/h(약 {{rub.mph}} mph) 이상으로 정한 프로젝트 운영 경계입니다. 속도가 없으면 highway·freeway 문맥을 대신 씁니다. 공인 척도나 법규 정의가 아닙니다. 기준 {{rub.version}} · 개정 {{rub.revision}}.</p>
+  </div>
+</section>
+
+<!-- ===================== ARCHITECTURE ===================== -->
+<section id="architecture">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Methods</p><h2>Model Architecture</h2><p class="lede">세 갈래의 방법이 같은 원문을 받아 등급을 냅니다. 탭을 눌러 구조를 비교해 보세요.</p></div>
+    <div class="arch-tabs rv" role="tablist" aria-label="모델 구조">
+      <button role="tab" aria-selected="true" data-arch="cls"><b>Classical NLP</b><span>TF-IDF + LR / SVM</span></button>
+      <button role="tab" aria-selected="false" data-arch="bert"><b>BERT Fine-tuning</b><span>{{bert.model}} 전체 미세조정</span></button>
+      <button role="tab" aria-selected="false" data-arch="llm"><b>LLM Prompting</b><span>{{m.fam}}계열 × 3조건</span></button>
+    </div>
+    <div class="arch card rv">
+      <!-- Classical -->
+      <div class="arch-panel on" id="arch-cls">
+        <svg viewBox="0 0 960 300" role="img" aria-label="고전 NLP 구조: 원문을 단어 n-gram으로 나눠 TF-IDF 벡터를 만들고 로지스틱 회귀나 선형 SVM이 4개 등급 중 하나를 고릅니다">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead"/></marker></defs>
+          <rect class="box" x="10" y="60" width="180" height="180" rx="14"/>
+          <text class="lbl" x="28" y="90">신고 원문</text>
+          <g fill="var(--line)"><rect x="28" y="108" width="140" height="7" rx="3"/><rect x="28" y="124" width="120" height="7" rx="3"/><rect x="28" y="140" width="146" height="7" rx="3"/><rect x="28" y="156" width="96" height="7" rx="3"/></g>
+          <rect x="28" y="176" width="70" height="22" rx="6" fill="var(--hy-soft)"/><text x="36" y="191" class="sub" style="fill:var(--ink)">slammed</text>
+          <rect x="104" y="176" width="64" height="22" rx="6" fill="var(--hy-soft)"/><text x="112" y="191" class="sub" style="fill:var(--ink)">freeway</text>
+          <path class="wire" d="M196 150H236" marker-end="url(#ah)"/>
+          <rect class="box" x="244" y="60" width="180" height="180" rx="14"/>
+          <text class="lbl" x="262" y="90">단어 {{cls.ngram}}-gram</text>
+          <g class="sub" style="fill:var(--ink)">
+            <rect x="262" y="106" width="64" height="22" rx="6" fill="var(--hy-mist)"/><text x="270" y="121">brakes</text>
+            <rect x="332" y="106" width="76" height="22" rx="6" fill="var(--hy-mist)"/><text x="340" y="121">on its own</text>
+            <rect x="262" y="136" width="96" height="22" rx="6" fill="var(--hy-mist)"/><text x="270" y="151">slammed the</text>
+            <rect x="262" y="166" width="64" height="22" rx="6" fill="var(--hy-mist)"/><text x="270" y="181">freeway</text>
+            <rect x="332" y="166" width="62" height="22" rx="6" fill="var(--hy-mist)"/><text x="340" y="181">touched</text>
+          </g>
+          <text class="sub" x="262" y="222">소문자화 · 불용어 제거 없음</text>
+          <path class="wire" d="M430 150H470" marker-end="url(#ah)"/>
+          <rect class="box hl" x="478" y="60" width="200" height="180" rx="14"/>
+          <text class="lbl" x="496" y="90">TF-IDF 희소 벡터</text>
+          <g id="tfbars"></g>
+          <text class="sub" x="496" y="226">학습 {{s.train}}건으로 어휘·가중치 학습</text>
+          <path class="wire" d="M684 150H724" marker-end="url(#ah)"/>
+          <rect class="box" x="732" y="60" width="98" height="180" rx="14"/>
+          <rect x="744" y="86" width="74" height="58" rx="10" fill="var(--hy)"/><text x="781" y="112" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Logistic</text><text x="781" y="128" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Regression</text>
+          <rect x="744" y="156" width="74" height="58" rx="10" fill="var(--hy-2)"/><text x="781" y="182" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Linear</text><text x="781" y="198" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">SVM</text>
+          <path class="wire" d="M834 150H856" marker-end="url(#ah)"/>
+          <g id="cls-out" transform="translate(862 82)"></g>
+        </svg>
+      </div>
+      <!-- BERT -->
+      <div class="arch-panel" id="arch-bert">
+        <svg viewBox="0 0 960 330" role="img" aria-label="BERT 구조: 긴 원문을 겹치는 창으로 나눠 인코더에 넣고, 창별 분류 결과를 평균해 문서 등급을 냅니다">
+          <rect class="box" x="10" y="80" width="150" height="170" rx="14"/>
+          <text class="lbl" x="26" y="108">신고 원문</text>
+          <g fill="var(--line)"><rect x="26" y="124" width="116" height="7" rx="3"/><rect x="26" y="140" width="96" height="7" rx="3"/><rect x="26" y="156" width="120" height="7" rx="3"/><rect x="26" y="172" width="104" height="7" rx="3"/><rect x="26" y="188" width="88" height="7" rx="3"/><rect x="26" y="204" width="110" height="7" rx="3"/></g>
+          <path class="wire" d="M166 165H200" marker-end="url(#ah)"/>
+          <rect x="208" y="100" width="150" height="56" rx="10" fill="var(--hy-mist)" stroke="var(--hy-2)"/>
+          <text class="lbl" x="220" y="124">창 1</text><text class="sub" x="220" y="142">최대 {{bert.seq}} 토큰</text>
+          <rect x="238" y="170" width="150" height="56" rx="10" fill="var(--hy-mist)" stroke="var(--hy-2)" opacity=".85"/>
+          <text class="lbl" x="250" y="194">창 2</text><text class="sub" x="250" y="212">{{bert.overlap}} 토큰 겹침</text>
+          <text class="sub" x="208" y="252">긴 신고만 여러 창으로 나눔</text>
+          <path class="wire" d="M394 165H428" marker-end="url(#ah)"/>
+          <rect class="box hl" x="436" y="30" width="210" height="270" rx="16"/>
+          <text class="lbl" x="452" y="56">{{bert.model}}</text>
+          <text class="sub" x="452" y="74">인코더 {{bert.layers}}층 · hidden {{bert.hidden}} · head {{bert.heads}}</text>
+          <g id="bert-layers"></g>
+          <text class="sub" x="452" y="288">전체 파라미터 미세조정</text>
+          <path class="wire" d="M652 165H684" marker-end="url(#ah)"/>
+          <rect x="692" y="120" width="88" height="90" rx="12" fill="var(--hy)"/>
+          <text x="736" y="152" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">[CLS]</text>
+          <text x="736" y="170" text-anchor="middle" fill="#D6E4F3" font-size="11">{{bert.hidden}}차원</text>
+          <text x="736" y="190" text-anchor="middle" fill="#D6E4F3" font-size="11">→ 선형층 4</text>
+          <path class="wire" d="M786 165H812" marker-end="url(#ah)"/>
+          <rect class="box" x="818" y="96" width="132" height="138" rx="14"/>
+          <text class="lbl" x="832" y="120">창별 logit 평균</text>
+          <g id="bert-out" transform="translate(832 134)"></g>
+        </svg>
+      </div>
+      <!-- LLM -->
+      <div class="arch-panel" id="arch-llm">
+        <div class="cond" role="tablist" aria-label="LLM 조건">
+          <button class="chip" role="tab" aria-selected="false" data-cond="zero">zero-shot</button>
+          <button class="chip" role="tab" aria-selected="false" data-cond="few">few-shot {{s.fixed}}</button>
+          <button class="chip" role="tab" aria-selected="true" data-cond="rag">few-shot {{s.fixed}} + RAG {{rag.k}}</button>
+        </div>
+        <div class="llm">
+          <div class="stack" aria-label="프롬프트 구성">
+            <div class="blk"><b>① 지시문</b><span>역할, 출력 형식(JSON 4필드)</span></div>
+            <div class="blk"><b>② 동결 규칙</b><span>등급·규칙 코드 정의, 고속·가정 처리</span></div>
+            <div class="blk var" id="blk-few"><b>③ few-shot {{s.fixed}}건</b><span>학습 분할에서 고정한 예시와 정답</span></div>
+            <div class="blk var" id="blk-rag"><b>④ 유사 사례 {{rag.k}}건 (RAG)</b><span>RAG 풀 {{s.rag}}건에서 TF-IDF 코사인으로 검색</span></div>
+            <div class="blk v"><b>⑤ 이번 신고 원문</b><span>번역·요약 없이 그대로</span></div>
+          </div>
+          <div class="flow" aria-hidden="true"></div>
+          <div class="model">
+            <b>LLM</b>
+            <div class="fam" id="fam"></div>
+            <small>temperature {{llm.temp}} · 1회 실행</small>
+          </div>
+          <div class="flow" aria-hidden="true"></div>
+          <div>
+            <div class="json" id="json">
+              <div>{</div>
+              <div>&nbsp;&nbsp;<span class="k">"grade"</span>: <span class="n">4</span>,</div>
+              <div>&nbsp;&nbsp;<span class="k">"rule_code"</span>: <span class="s">"R4-CONTROL"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="k">"evidence_quote"</span>: <span class="s">"…slammed the brakes on its own…"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="k">"uncertain"</span>: <span class="n">false</span></div>
+              <div>}</div>
+            </div>
+            <div class="checks"><span>JSON 형식·필드 검사</span><span>인용 구절이 원문에 그대로 있는지 검사</span></div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:1rem">출력 예시는 형식 설명용이며 실제 모델 응답이 아닙니다. LLM은 아직 실행하지 않았습니다.</p>
+      </div>
+      <div class="arch-cap">
+        <div><b>같은 입력</b>세 방법 모두 신고 원문만 봅니다. API의 사고·화재 플래그는 정답으로 쓰지 않습니다.</div>
+        <div><b>같은 정답</b>사람이 확정한 {{rub.version}} 등급으로 채점합니다.</div>
+        <div><b>다른 학습 방식</b>고전 NLP·BERT는 학습 {{s.train}}건으로 학습하고, LLM은 프롬프트만 바꿉니다.</div>
+      </div>
+    </div>
+
+    <div class="grid15 rv" id="grid15">
+      <h3>{{m.n}} Methods at a Glance</h3>
+      <table aria-label="방법 격자"><colgroup><col class="h"><col><col><col><col></colgroup>
+        <thead><tr><th></th><th>지도학습</th><th>zero-shot</th><th>few-shot {{s.fixed}}</th><th>few-shot {{s.fixed}} + RAG {{rag.k}}</th></tr></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+      <p class="note" style="margin-top:.5rem">파란 칸은 실행을 마친 방법(주 평가 Macro-F1), 빗금 칸은 실행 대기입니다. 노란 테두리는 검증에서 잠근 고전 NLP·BERT 대표입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DATA ===================== -->
+<section id="data">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Dataset</p><h2>Data &amp; Splits</h2><p class="lede">원문은 번역·요약 없이 보존했고, ODI 신고 번호로 추적합니다.</p></div>
+    <div class="vrow" id="vrow"></div>
+    <div class="splitbar rv" id="splitbar" aria-label="데이터 분할"></div>
+    <div class="splitlegend rv">
+      <div><b>학습 {{s.train}}</b>few-shot {{s.fixed}}건 + RAG 풀 {{s.rag}}건</div>
+      <div><b>검증 {{s.val}}</b>대표 선택에만 사용</div>
+      <div><b>주 평가 {{s.tm}}</b>확정 라벨만 채점</div>
+      <div><b>확장 평가 {{s.te}}</b>검토 {{s.ext_reviewed}}건 중 확정분</div>
+    </div>
+    <div class="twocol">
+      <div class="dist card rv"><h3>주 평가 등급 분포</h3><div id="dist-main"></div></div>
+      <div class="dist card rv d1"><h3>확장 평가 등급 분포</h3><div id="dist-ext"></div></div>
+    </div>
+    <div class="lsteps rv">
+      <div><b>기준 만들기</b><span>개발 표본으로 경계 사례를 모아 기준을 다듬고 동결</span></div>
+      <div><b>AI 초안</b><span>Claude가 등급·코드·인용 초안을 작성</span></div>
+      <div><b>연구자 확정</b><span>원문과 기준표를 대조해 검토·확정 (블라인드 아님)</span></div>
+      <div><b>잠정·보류 분리</b><span>원문만으로 갈리는 사례는 평가에서 빼고 따로 보고</span></div>
+    </div>
+    <p class="note rv" style="margin-top:1.2rem">학습·평가는 유사 원문 집단 단위로 나눠 비슷한 문장이 양쪽에 들어가지 않게 했습니다. 평가 신고는 학습·검색·선택에 쓰지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ===================== RESULTS ===================== -->
+<section id="results">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Stage 1 · Partial</p><h2>Results So Far</h2><p class="lede">고전 NLP와 BERT의 결과입니다. LLM {{m.llm}}개 조건은 1차 피드백 후 실행합니다. 관측값이며 우열을 뜻하지 않습니다.</p></div>
+    <div class="rtop rv">
+      <div class="chips" id="cohort-tabs" role="tablist" aria-label="평가셋"></div>
+      <div class="chips" id="metric-tabs" role="tablist" aria-label="지표"></div>
+    </div>
+    <div class="rgrid">
+      <div class="rcard card rv"><h3 id="metric-title">Macro-F1</h3><p class="note" id="metric-desc"></p><svg id="rbars" viewBox="0 0 560 420" role="img" aria-label="방법별 지표 막대와 95% 신뢰구간"></svg></div>
+      <div class="rcard card rv d1">
+        <h3>혼동행렬</h3><p class="note">행은 사람 정답, 열은 예측 등급입니다.</p>
+        <div class="chips" id="cm-tabs" style="margin:.8rem 0" role="tablist" aria-label="방법"></div>
+        <table class="cm" id="cm"></table>
+        <p class="note" id="cm-note" style="margin-top:.6rem;text-align:center"></p>
+      </div>
+    </div>
+    <div class="find">
+      <div class="card rv"><span class="big">{{r.M02.val}}</span><b>검증 대표는 SVM</b><p>검증 {{s.val}}건에서 {{sel.base.name}}가 가장 높아 {{sel.date}}에 대표로 잠갔습니다. 주 평가에서는 {{r.best_tm.name}}의 관측값이 더 높았지만, 사전 규칙대로 대표를 바꾸지 않았습니다.</p></div>
+      <div class="card rv d1"><span class="big">{{r.M02.fa}}</span><b>SVM은 3등급으로 쏠림</b><p>주 평가에서 {{r.M02.pred3}}건을 3등급으로 예측해, 저위험 {{r.lowrisk}}건 중 {{r.M02.fa}}를 고위험으로 올렸습니다(오경보).</p></div>
+      <div class="card rv d2"><span class="big">{{r.M03.r4}}</span><b>BERT는 4등급을 못 찾음</b><p>seed {{bert.seed}}는 4등급 예측이 {{r.M03.pred4}}건입니다. 아래 학습 곡선처럼 검증 점수가 처음 {{bert.flatn}}에폭 동안 그대로여서 학습 부족으로 보입니다. 결과를 본 뒤 설정은 바꾸지 않았습니다.</p></div>
+    </div>
+    <div class="rcard card rv" style="margin-top:1.2rem">
+      <h3>BERT 학습 곡선</h3><p class="note">에폭별 검증 Macro-F1 · seed {{bert.seeds}} · 학습률 {{bert.lr}} · 배치 {{bert.batch}} · {{bert.epochs}} 에폭. seed 간 주 평가 Macro-F1 평균 {{bert.mean}}, 표준편차 {{bert.sd}}.</p>
+      <svg id="bcurve" viewBox="0 0 960 260" role="img" aria-label="BERT seed별 에폭당 검증 Macro-F1 곡선"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIGNALS (dark) ===================== -->
+<section id="signals" data-theme="dark">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Stage 2 · Planned</p><h2>Signal Analysis</h2><p class="lede">한 건의 판정을 넘어, 같은 증상이 쌓이는 흐름을 봅니다. 리콜을 예측하지 않고 담당자 검토를 돕습니다.</p></div>
+    <div class="sig-grid">
+      <div class="chart card rv">
+        <h3 style="font-size:1rem">2022년형 IONIQ 5 · 월별 신고 접수</h3>
+        <p class="note">{{mon.start}} ~ {{mon.end}} · 전체 {{mon.total}}건 중 구동·전원 표현이 있는 신고 {{mon.match}}건</p>
+        <svg id="monthly" viewBox="0 0 960 330" role="img" aria-label="2022년형 IONIQ 5 월별 신고 막대 그래프와 공식 조사·리콜 시점"></svg>
+        <div class="tip" id="tip"></div>
+        <div class="legend"><span><i style="background:#7FB2EA"></i>ICCU·loss of power·turtle 등 정규식 일치</span><span><i style="background:#2C4A70"></i>그 외 신고</span><span><i style="background:#FF8A80"></i>NHTSA 공식 사건</span></div>
+        <p class="note" style="margin-top:.6rem">접수일 기준 단순 집계이며 모델 판정이 아닙니다. 운행 대수를 모르므로 발생 확률로 해석하지 않습니다. 2단계에서는 이 자리에 모델이 판정한 3·4등급 흐름이 들어갑니다.</p>
+      </div>
+      <div class="rules card rv" id="rules">
+        <div class="col c1">
+          <div class="rbox"><b>대표 {{m.reps}}개의 판정</b>LLM 계열별 대표 + 고전·BERT 대표 1개 · 기존 {{n.total}}건 + E-GMP {{n.egmp}}건</div>
+          <div class="rbox"><b>증상군 × 차종 × 접수월</b>공통 키워드 태그, 없으면 NHTSA 부품 분류</div>
+        </div>
+        <div class="flow" aria-hidden="true"></div>
+        <div class="col c2">
+          <div class="rbox"><b>A · 건수</b><span class="mono">R ≥ N</span> · R = 최근 {{s2.recent}}개월 {{s2.grades}}등급 수, N = {{s2.N}} (민감도 {{s2.Nsens}})</div>
+          <div class="rbox"><b>B · 증가</b><span class="mono">R ≥ {{s2.mult}} × max(P, 1)</span> · P = 직전 {{s2.prev}}개월</div>
+          <div class="rbox"><b>즉시 조건</b>최근 {{s2.recent}}개월에 4등급 + 화재 또는 사망·중상</div>
+        </div>
+        <div class="flow" aria-hidden="true"></div>
+        <div class="col c3">
+          <div class="rbox rec"><b>검토 권고</b>즉시 조건, 또는 A와 B 모두</div>
+          <div class="rbox cau"><b>주의</b>A·B 중 하나만</div>
+          <div class="rbox obs"><b>관찰</b>고위험 신고는 있으나 조건 미충족</div>
+        </div>
+      </div>
+      <p class="note rv">첫 신고 후 {{s2.insuff}}개월 미만은 자료 부족으로 표시합니다. 회고 재생에서 RAG는 각 신고의 접수일 이전 사례만 검색합니다.</p>
+      <div class="events" id="events"></div>
+      <p class="note rv">PE23-011과 ICCU 흐름은 연구자가 이미 본 사례라 사전 검증으로 보지 않습니다. 그래서 원문을 아직 열람하지 않은 EV6(PE23-012)를 추가 사례로 골랐습니다. 24V-204는 최초 제출일({{ev.v204}})을 쓰고, {{ev.v204b}} 문서는 수정본으로 구분합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Status</p><h2>Roadmap</h2><p class="lede">지금까지 끝낸 일과 남은 일입니다.</p></div>
+    <div class="road" id="road">
+      <div class="fill" id="road-fill"></div>
+      <div class="mile done rv"><span class="when">{{date.rubric}}</span><b>위험도 기준 {{rub.version}} 동결</b><p>개정 {{rub.revision}}. 학습 {{s.train}} · 검증 {{s.val}} · 주 평가 {{s.tm}} 확정.</p></div>
+      <div class="mile done rv"><span class="when">{{n.egmp.date}}</span><b>확장 평가 라벨 · E-GMP 수집</b><p>확장 {{s.ext_reviewed}}건 검토, {{s.te}}건 확정. EV6 · IONIQ 6 · GV60 {{n.egmp}}건 저장(판정 전 열람 금지).</p></div>
+      <div class="mile done rv"><span class="when">{{sel.date}}</span><b>고전 NLP · BERT 실행, 대표 잠금</b><p>대표 {{sel.base}}. 고전·BERT 결과를 보고 LLM 모델·프롬프트·분석계획을 바꾸지 않기로 기록.</p></div>
+      <div class="mile now rv"><span class="when">{{dl.first}}</span><b>1차 제출 · 피드백</b><p>보고서와 이 페이지를 제출합니다. 유료 API 호출 {{cost.calls}}회, 지출 {{cost.spent}}원.</p></div>
+      <div class="mile rv"><span class="when">피드백 후</span><b>LLM 파일럿 → 검증 → 평가</b><p>{{m.llm}}개 조건 실행. 예산 상한 {{cost.cap}}원(세금·수수료 포함).</p></div>
+      <div class="mile rv"><span class="when">피드백 후</span><b>2단계 회고 분석</b><p>대표 {{m.reps}}개로 {{n.scope}}건 판정 → 월별 신호 → 공식 사건 대조.</p></div>
+      <div class="mile rv"><span class="when">{{dl.final}}</span><b>최종 제출</b><p>결과 반영, 한계와 AI 활용 기록 정리.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIMITS ===================== -->
+<section id="limits">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Caveats</p><h2>Limitations</h2></div>
+    <div class="lim">
+      <div class="card rv"><b>작은 평가셋</b><p>주 평가 {{s.tm}}건, 확장 {{s.te}}건이라 신뢰구간이 넓습니다. 두 평가셋을 따로 읽고 합산 {{s.comb}}건은 보조로만 씁니다.</p></div>
+      <div class="card rv d1"><b>AI 초안 기반 라벨</b><p>정답은 Claude 초안을 연구자가 원문과 대조해 확정했습니다. 블라인드 판정이 아니라 독립 외부 검증으로 보기 어렵습니다.</p></div>
+      <div class="card rv d2"><b>신고 채널의 편향</b><p>NHTSA 신고는 안전 문제를 알리는 채널이라 일반 고객센터 VOC보다 위험 비중이 높고, 운행 대수를 알 수 없습니다.</p></div>
+      <div class="card rv d3"><b>회고 분석의 누설</b><p>현재 기준표와 모델로 과거를 재생합니다. LLM이 유명 리콜을 사전학습으로 알고 있을 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Reference</p><h2>Citation</h2><p class="lede">이 페이지 제작과 라벨 초안에 생성형 AI(Claude)를 사용했고, 대화 기록은 보고서 부록에 연결합니다.</p></div>
+    <pre class="rv" id="bib">@misc{lim2026safevoc,
+  title  = {SafeVOC: Evidence-grounded Safety Triage
+            for Automotive Customer Complaints},
+  author = {Lim, Juhong},
+  year   = {2026},
+  note   = {Hanyang University, Understanding AI course project}
+}<button class="copy" id="copy" type="button">복사</button></pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>데이터: <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis#complaints">NHTSA Complaints API</a> · 공식 문서는 Signal Analysis의 각 카드에 연결했습니다.</p>
+    <p>페이지 구성 참고: <a href="https://dyfffffer.github.io/mars/">MARS</a> · <a href="https://memjev.github.io/">MemJev</a> · <a href="https://nvidia-isaac.github.io/video_to_data/hydra-0/">Hydra-0</a> · <a href="https://www.hanyang.ac.kr/colors-fonts">한양대학교 색상</a>. 구조도와 애니메이션은 직접 제작했습니다.</p>
+    <p><a href="#top">맨 위로 ↑</a></p>
+  </div>
+</footer>
+
+<script>
+const D = /*__DATA__*/null;
+document.documentElement.classList.add("js");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const GC = {1:"var(--g1)",2:"var(--g2)",3:"var(--g3)",4:"var(--g4)"};
+const GDESC = {1:"안전 기능 영향이 없는 불편·행정 민원",2:"경고등·이상한 느낌·소음·조기 마모",3:"제동·조향·구동·보호 기능의 실제 저하·상실",4:"고속 제어 상실, 충돌 중 보호 실패, 화재, 중대 피해"};
+const GNAME = Object.fromEntries(D.grades.map(g => [g.g, g.name]));
+const SHORT = {M01:"TF-IDF + LR",M02:"TF-IDF + SVM",M03:"BERT-base"};
+function inView(el, cb, th=.25){ if(!("IntersectionObserver" in window)||RM){cb();return;} const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){cb(); io.disconnect();}},{threshold:th}); io.observe(el); }
+function highlight(text, quotes){
+  const spans=[]; quotes.forEach(q=>{const i=text.indexOf(q); if(i>=0) spans.push([i,i+q.length]);});
+  spans.sort((a,b)=>a[0]-b[0]); let out="",p=0,k=0;
+  spans.forEach(([a,b])=>{ if(a<p) return; out+=esc(text.slice(p,a))+`<mark class="m${++k}">`+esc(text.slice(a,b))+"</mark>"; p=b; });
+  return out+esc(text.slice(p));
+}
+
+/* reveal + count-up */
+(function(){
+  const els=$$(".rv");
+  if(!("IntersectionObserver" in window)||RM){ els.forEach(e=>e.classList.add("in")); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(e=>io.observe(e));
+})();
+$$("[data-count]").forEach(el=>{
+  const target=+el.dataset.count; if(RM||!target) return;
+  el.textContent="0";
+  inView(el,()=>{ const t0=performance.now(), dur=1400;
+    (function step(t){ const k=Math.min(1,(t-t0)/dur), v=Math.round(target*(1-Math.pow(1-k,3))); el.textContent=v.toLocaleString("en-US"); if(k<1) requestAnimationFrame(step); })(t0); },.6);
+});
+
+/* scroll: progress, nav, dark theme */
+(function(){
+  const bar=$("#progress"), links=$$(".nav ul a"), secs=links.map(a=>$(a.getAttribute("href"))), dark=$("#signals");
+  let q=false;
+  function upd(){ q=false;
+    const max=document.documentElement.scrollHeight-innerHeight; bar.style.width=(max>0?scrollY/max*100:0)+"%";
+    const y=innerHeight*.4; let cur=-1; secs.forEach((s,i)=>{ const r=s.getBoundingClientRect(); if(r.top<=y&&r.bottom>y) cur=i; });
+    links.forEach((a,i)=>a.classList.toggle("on",i===cur));
+    const r=dark.getBoundingClientRect(); document.body.classList.toggle("dark", r.top<innerHeight*.5 && r.bottom>innerHeight*.5);
+  }
+  addEventListener("scroll",()=>{ if(!q){q=true;requestAnimationFrame(upd);} },{passive:true}); addEventListener("resize",upd); upd();
+})();
+
+/* hero demo */
+(function(){
+  const ex=D.examples.find(e=>e.odi===D.hero), demo=$("#demo");
+  $("#demo-text").innerHTML=highlight(ex.text, ex.quotes);
+  $("#demo-num").textContent=ex.grade; $("#demo-word").textContent=GNAME[ex.grade]; $("#demo-code").textContent=ex.code; $("#demo-why").textContent=ex.reason;
+  const st=$("#demo-step"); let timers=[];
+  function play(){ timers.forEach(clearTimeout); demo.classList.remove("play"); void demo.offsetWidth; demo.classList.add("play");
+    st.textContent="① 원문 읽기"; timers=[setTimeout(()=>st.textContent="② 근거 구절 찾기",500),setTimeout(()=>st.textContent="③ 기준표 적용",1700),setTimeout(()=>st.textContent="④ 등급 판정",2300)]; }
+  if(RM){ demo.classList.add("play"); st.textContent="④ 등급 판정"; } else inView(demo,()=>setTimeout(play,500),.35);
+  $("#replay").addEventListener("click",play);
+})();
+
+/* overview diagram + scrolly */
+(function(){
+  const nodes=[
+    ["NHTSA 소비자 신고","원문 "+D.vehicles.reduce((a,v)=>a+v.n,0).toLocaleString("en-US")+"건 · E-GMP "+D.egmp.reduce((a,v)=>a+v.n,0)+"건 추가","완료","done"],
+    ["위험도 기준 · 사람 라벨","학습 "+D.sizes.train+" · 검증 "+D.sizes.validation+" · 평가 "+D.sizes.test_main+"+"+D.sizes.test_ext,"완료","done"],
+    [D.registry.length+"가지 방법 판정","고전 NLP · BERT · LLM "+(new Set(D.registry.map(r=>r.family)).size-2)+"계열 × 3조건",D.registry.filter(r=>r.state==="executed").length+"/"+D.registry.length+" 실행","part"],
+    ["검증 잠금 → 평가","대표 선택 후 설정 고정, 두 평가셋 채점","고전·BERT 완료","part"],
+    ["월별 누적 신호","증상군 × 차종 × 접수월 → 검토 권고","대기","wait"],
+    ["담당자 검토 브리프","공식 조사·리콜 시점과 대조","대기","wait"]];
+  const X=30,W=380,H=58,GAP=22, ns=$("#ov-nodes"), es=$("#ov-edges");
+  const SC={done:["#E3F1E8","#1D7A45"],part:["#E6EEF8","#2F6DB0"],wait:["#F3EEE2","#8A6A12"]};
+  let sn="",se="";
+  nodes.forEach(([t,s,stt,k],i)=>{ const y=14+i*(H+GAP);
+    sn+=`<g class="node" id="nd${i}"><rect class="bx" x="${X}" y="${y}" width="${W}" height="${H}" rx="14"/>`+
+      `<text class="num" x="${X+16}" y="${y+25}">0${i+1}</text><text class="t" x="${X+44}" y="${y+25}">${esc(t)}</text><text class="s" x="${X+44}" y="${y+44}">${esc(s)}</text>`+
+      `<rect x="${X+W-100}" y="${y+10}" width="90" height="20" rx="10" fill="${SC[k][0]}"/><text class="st" x="${X+W-55}" y="${y+24}" text-anchor="middle" fill="${SC[k][1]}">${esc(stt)}</text></g>`;
+    if(i<nodes.length-1){ const y1=y+H, y2=y+H+GAP; se+=`<path class="edge" id="ed${i}" d="M220 ${y1}V${y2}"/><circle class="pk" id="pk${i}" r="4.5"><animateMotion dur="1.2s" repeatCount="indefinite" path="M220 ${y1}V${y2}"/></circle>`; }
+  });
+  ns.innerHTML=sn; es.innerHTML=se; $("#ov").setAttribute("viewBox",`0 0 440 ${28+nodes.length*H+(nodes.length-1)*GAP}`);
+  const map=[[0],[1],[2],[3],[4,5]];
+  function setStep(k){ const on=new Set(map[k]); const last=Math.max(...map[k]);
+    nodes.forEach((_,i)=>{ const n=$("#nd"+i); n.classList.toggle("on",on.has(i)); n.classList.toggle("past",i<Math.min(...map[k])); });
+    for(let i=0;i<nodes.length-1;i++){ const e=$("#ed"+i), p=$("#pk"+i); const active=(i===last-1)||(k===4&&i===4); e.classList.toggle("on",active); e.classList.toggle("past",i<last-1); p.classList.toggle("on",active&&!RM); }
+    $$(".steps .step").forEach((s,i)=>s.classList.toggle("on",i===k)); }
+  setStep(0);
+  const steps=$$(".steps .step");
+  if("IntersectionObserver" in window){ const io=new IntersectionObserver(en=>en.forEach(e=>{ if(e.isIntersecting) setStep(+e.target.dataset.step); }),{rootMargin:"-45% 0px -45% 0px"}); steps.forEach(s=>io.observe(s)); }
+})();
+
+/* rubric ladder */
+(function(){
+  const lad=$("#ladder"), pan=$("#rpanel");
+  [1,2,3,4].forEach(g=>{ const b=document.createElement("button"); b.className="rung"; b.type="button"; b.id="rg"+g; b.setAttribute("role","tab"); b.setAttribute("aria-controls","rpanel");
+    b.style.setProperty("--c",GC[g]); b.style.setProperty("--h",(g*25)+"%");
+    b.innerHTML=`<span class="lv">${g}</span><span class="nm">${esc(GNAME[g])}</span><span class="df">${GDESC[g]}</span>`;
+    b.addEventListener("click",()=>sel(g)); b.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n=((g-1+(e.key==="ArrowRight"?1:3))%4)+1; sel(n); $("#rg"+n).focus(); }}); lad.appendChild(b); });
+  function sel(g){ $$(".rung").forEach((r,i)=>{ const on=i+1===g; r.setAttribute("aria-selected",on); r.tabIndex=on?0:-1; });
+    pan.setAttribute("aria-labelledby","rg"+g); pan.style.setProperty("--c",GC[g]);
+    pan.innerHTML=D.examples.filter(e=>e.grade===g).map(e=>`<div class="ex"><div><p class="meta">ODI ${e.odi} · ${esc(e.vehicle)}</p><p class="txt">${highlight(e.text,e.quotes)}</p></div><p class="rs"><b>${g}등급 ${esc(GNAME[g])} · <span class="mono">${esc(e.code)}</span></b>${esc(e.reason)}</p></div>`).join(""); }
+  sel(4);
+  inView(lad,()=>lad.classList.add("in"),.3);
+})();
+
+/* architecture */
+(function(){
+  $$(".arch-tabs button").forEach(b=>b.addEventListener("click",()=>{ $$(".arch-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b)); $$(".arch-panel").forEach(p=>p.classList.toggle("on",p.id==="arch-"+b.dataset.arch)); if(b.dataset.arch==="llm") runJson(); }));
+  // TF-IDF bars
+  let s=""; const hs=[.9,.3,.6,.15,.75,.4,.2,.85,.35,.55,.1,.65];
+  hs.forEach((h,i)=>{ const x=496+i*14, hh=96*h; s+=`<rect class="vbar" x="${x}" y="${200-hh}" width="9" height="${hh}" rx="2" style="animation-delay:${(i%5)*.25}s;opacity:${.45+h*.55}"/>`; });
+  $("#tfbars").innerHTML=s;
+  function outBars(id,hi){ let o=""; [1,2,3,4].forEach((g,i)=>{ const w=[22,34,44,70][i]; o+=`<text x="0" y="${i*30+14}" font-size="12" font-weight="700" fill="${GC[g]}">${g}</text><rect class="outbar" x="16" y="${i*30+3}" width="${g===hi?72:w}" height="14" rx="4" fill="${GC[g]}" style="opacity:${g===hi?1:.35};animation-delay:${i*.2}s"/>`; }); $(id).innerHTML=o; }
+  outBars("#cls-out",4); outBars("#bert-out",4);
+  let L=""; const n=D.bert.layers;
+  for(let i=0;i<n;i++){ const y=258-i*14.5; L+=`<rect class="layer" x="456" y="${y}" width="170" height="10" rx="3" style="animation-delay:${i*.14}s"/>`; }
+  $("#bert-layers").innerHTML=L;
+  // LLM
+  $("#fam").innerHTML=["Kimi","DeepSeek","Qwen","Gemma"].map(f=>`<span>${esc(D.names[f])}</span>`).join("");
+  const conds={zero:[0,0],few:[1,0],rag:[1,1]};
+  $$("[data-cond]").forEach(b=>b.addEventListener("click",()=>{ $$("[data-cond]").forEach(x=>x.setAttribute("aria-selected",x===b)); const [f,r]=conds[b.dataset.cond]; $("#blk-few").classList.toggle("off",!f); $("#blk-rag").classList.toggle("off",!r); runJson(); }));
+  function runJson(){ const j=$("#json"); j.classList.remove("go"); void j.offsetWidth; setTimeout(()=>j.classList.add("go"),350); }
+  runJson();
+})();
+
+/* 15-method grid */
+(function(){
+  const COL={supervised:0,fine_tuning:0,zero_shot:1,few_shot_8:2,few_shot_8_plus_rag_3:3};
+  const rows=[["TF-IDF + LR",["M01"]],["TF-IDF + SVM",["M02"]],["BERT-base",["M03"]]];
+  ["Kimi","DeepSeek","Qwen","Gemma"].forEach(f=>rows.push([D.names[f],D.registry.filter(r=>r.family===f).map(r=>r.id)]));
+  const tm=D.results.test_main.methods; let h=""; let k=0;
+  rows.forEach(([name,ids])=>{ const cells=[[],[],[],[]]; ids.forEach(id=>{ const r=D.registry.find(x=>x.id===id); cells[COL[r.cond]].push(r); });
+    h+=`<tr><th scope="row">${esc(name)}</th>`+cells.map(cs=>{ if(!cs.length) return '<td class="na"></td>';
+      return cs.map(r=>{ const d=(k++)*.05; if(r.state==="executed"){ return `<td class="run${r.id===D.selected?" sel":""}" style="transition-delay:${d}s"><span class="id">${r.id} · ${esc(SHORT[r.id]||"")}</span><b>${tm[r.id].f1.toFixed(3)}</b></td>`; }
+        return `<td class="pend" style="transition-delay:${d}s"><span class="id">${r.id}</span><br>대기</td>`; }).join(""); }).join("")+"</tr>"; });
+  $("#grid-body").innerHTML=h;
+  inView($("#grid15"),()=>$("#grid15").classList.add("in"),.3);
+})();
+
+/* data */
+(function(){
+  const vt=D.vehicles.reduce((a,v)=>a+v.n,0);
+  $("#vrow").innerHTML=D.vehicles.map((v,i)=>`<div class="vcard card rv d${i}"><b>${v.n}</b><span>${esc(v.label)}</span><span class="share" style="--w:${(v.n/vt*100).toFixed(1)}%"><i></i></span><small>전체 ${vt.toLocaleString("en-US")}건 중 ${(v.n/vt*100).toFixed(1)}%</small></div>`).join("")+
+    `<div class="vcard card egmp rv d3"><b>+${D.egmp.reduce((a,v)=>a+v.n,0)}</b><span>E-GMP 추가 수집 · 2단계 판정 대상</span><ul>${D.egmp.map(e=>`<li>${esc(e.label)} · ${e.n}건</li>`).join("")}</ul></div>`;
+  $$("#vrow .rv").forEach(e=>{ if(RM) e.classList.add("in"); else inView(e,()=>e.classList.add("in"),.2); });
+  const s=D.sizes, parts=[["few-shot",s.fixed,"#0A3460"],["RAG 풀",s.rag,"#0E4A84"],["검증",s.validation,"#2F6DB0"],["주 평가",s.test_main,"#B3261E"],["확장 평가",s.test_ext,"#CF5F27"]];
+  const tot=parts.reduce((a,p)=>a+p[1],0), sb=$("#splitbar");
+  sb.innerHTML=parts.map(([n,v,c])=>`<div style="background:${c}" data-w="${v/tot*100}"><b>${v}</b><span>${n}</span></div>`).join("");
+  inView(sb,()=>$$("#splitbar div").forEach((d,i)=>setTimeout(()=>d.style.width=d.dataset.w+"%",i*120)),.4);
+  function dist(id,counts){ const el=$(id), mx=Math.max(...Object.values(counts));
+    el.innerHTML=[1,2,3,4].map(g=>`<div class="dbar"><span>${g}등급 ${esc(GNAME[g])}</span><i style="--c:${GC[g]}" data-w="${counts[g]/mx*100}"></i><em>${counts[g]}</em></div>`).join("");
+    inView(el,()=>el.querySelectorAll("i").forEach((d,i)=>setTimeout(()=>d.style.width=d.dataset.w+"%",i*120)),.4); }
+  dist("#dist-main",D.grades_main); dist("#dist-ext",D.grades_ext);
+})();
+
+/* results */
+(function(){
+  const METRICS={f1:["Macro-F1","네 등급의 F1 평균 · 높을수록 좋음 · 95% 부트스트랩 신뢰구간"],r4:["4등급 재현율","긴급 신고 중 4등급으로 맞힌 비율 · 높을수록 좋음 · 95% 신뢰구간"],hr:["고위험 재현율","3·4등급 신고 중 3·4등급으로 판정한 비율 · 높을수록 좋음 · 95% 신뢰구간"],fa:["오경보율","1·2등급 신고를 3·4등급으로 올린 비율 · 낮을수록 좋음"]};
+  let co="test_main", me="f1", cmM=D.selected;
+  const ct=$("#cohort-tabs"), mt=$("#metric-tabs"), cmt=$("#cm-tabs");
+  Object.entries(D.results).forEach(([k,v])=>{ const b=document.createElement("button"); b.className="chip"; b.setAttribute("role","tab"); b.textContent=`${v.label} ${v.n}`; b.setAttribute("aria-selected",k===co); b.onclick=()=>{co=k; [...ct.children].forEach(x=>x.setAttribute("aria-selected",x===b)); draw(); cm();}; ct.appendChild(b); });
+  Object.entries(METRICS).forEach(([k,v])=>{ const b=document.createElement("button"); b.className="chip"; b.setAttribute("role","tab"); b.textContent=v[0]; b.setAttribute("aria-selected",k===me); b.onclick=()=>{me=k; [...mt.children].forEach(x=>x.setAttribute("aria-selected",x===b)); draw();}; mt.appendChild(b); });
+  Object.keys(D.results.test_main.methods).forEach(id=>{ const b=document.createElement("button"); b.className="chip"; b.setAttribute("role","tab"); b.textContent=SHORT[id]||id; b.setAttribute("aria-selected",id===cmM); b.onclick=()=>{cmM=id; [...cmt.children].forEach(x=>x.setAttribute("aria-selected",x===b)); cm();}; cmt.appendChild(b); });
+  function val(m){ if(me==="f1") return [m.f1,m.f1ci,null]; const x=m[me]; return [x.value,x.ci95||null,`${x.hits}/${x.n}`]; }
+  function draw(){
+    $("#metric-title").textContent=METRICS[me][0]; $("#metric-desc").textContent=METRICS[me][1];
+    const M=D.results[co].methods, ids=Object.keys(M), L=150, R=30, W=560, rowH=54, top=30;
+    const x=v=>L+(W-L-R)*v; let s="";
+    [0,.25,.5,.75,1].forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-8}" y2="${top+ids.length*rowH+4}" stroke="var(--line)"/><text x="${x(t)}" y="${top-12}" font-size="11" text-anchor="middle" fill="var(--muted)">${t}</text>`; });
+    ids.forEach((id,i)=>{ const [v,ci,frac]=val(M[id]), y=top+i*rowH+12;
+      s+=`<text x="0" y="${y+15}" font-size="13" font-weight="700" fill="var(--ink)">${esc(SHORT[id])}</text><text x="0" y="${y+31}" font-size="11" fill="var(--muted)">${id}${id===D.selected?" · 검증 대표":""}</text>`;
+ s+=`<rect class="gbar" style="transform-box:fill-box;transform-origin:left" x="${L}" y="${y+4}" width="${x(v)-L}" height="22" rx="6" fill="${id===D.selected?"var(--hy)":"var(--hy-2)"}" opacity="${id===D.selected?1:.6}"/>`;
+      if(ci) s+=`<line x1="${x(ci[0])}" x2="${x(ci[1])}" y1="${y+15}" y2="${y+15}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${x(ci[0])}" x2="${x(ci[0])}" y1="${y+9}" y2="${y+21}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${x(ci[1])}" x2="${x(ci[1])}" y1="${y+9}" y2="${y+21}" stroke="var(--ink)" stroke-width="1.6"/>`;
+      s+=`<text x="${Math.min(x(ci?ci[1]:v)+8,W-4)}" y="${y+20}" font-size="12" font-weight="700" fill="var(--ink)" ${x(ci?ci[1]:v)+60>W?'text-anchor="end"':""}>${me==="f1"?v.toFixed(3):(v*100).toFixed(1)+"%"}${frac?" ("+frac+")":""}</text>`; });
+    const y0=top+ids.length*rowH+24;
+    s+=`<text x="0" y="${y0+6}" font-size="12" font-weight="700" fill="var(--muted)">LLM ${D.registry.filter(r=>r.state!=="executed").length}개 조건</text>`;
+    ["Kimi","DeepSeek","Qwen","Gemma"].forEach((f,i)=>{ const yy=y0+18+i*30; s+=`<text x="0" y="${yy+14}" font-size="12" fill="var(--muted)">${esc(D.names[f])}</text><rect x="${L}" y="${yy}" width="${W-L-R}" height="20" rx="6" fill="url(#hatch)" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${L+10}" y="${yy+14}" font-size="11" fill="var(--muted)">실행 대기 · 1차 피드백 후</text>`; });
+    $("#rbars").setAttribute("viewBox",`0 0 ${W} ${y0+18+4*30+6}`);
+    $("#rbars").innerHTML=`<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--panel)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--hy-mist)" stroke-width="5"/></pattern></defs>`+s;
+    if(!RM) $$("#rbars .gbar").forEach((r,i)=>r.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:900,delay:i*120,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"}));
+  }
+  function cm(){ const m=D.results[co].methods[cmM], c=m.conf; const extra=c.reduce((a,r)=>a+r[4]+r[5],0);
+    let h=`<tr><th></th>${[1,2,3,4].map(g=>`<th>예측 ${g}</th>`).join("")}</tr>`;
+    c.forEach((row,i)=>{ const rs=row.slice(0,4).reduce((a,b)=>a+b,0)||1; h+=`<tr><th>정답 ${i+1}</th>`+row.slice(0,4).map((v,j)=>{ const a=v/rs; return `<td class="${i===j?"diag":""}" style="background:rgba(${i===j?"14,74,132":"207,95,39"},${(a*.85).toFixed(2)});color:${a>.45?"#fff":"var(--ink)"}">${v}</td>`; }).join("")+"</tr>"; });
+    $("#cm").innerHTML=h; $("#cm-note").textContent=`${SHORT[cmM]} · ${D.results[co].label} ${D.results[co].n}건 · 출력 실패·보류 ${extra}건`; }
+  let drawn=false; inView($("#rbars"),()=>{ draw(); drawn=true; },.2); if(!drawn&&RM) draw(); cm();
+  // BERT curve
+  const svg=$("#bcurve"), W=960,H=260,L=50,R=110,T=20,B=36, seeds=Object.keys(D.bert.seeds).sort((a,b)=>a-b);
+  const E=D.bert.seeds[seeds[0]].curve.length, x=i=>L+(W-L-R)*(i/(E-1)), y=v=>T+(H-T-B)*(1-v/.7);
+  let s=""; [0,.2,.4,.6].forEach(v=>{ s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${v.toFixed(1)}</text>`; });
+  for(let i=0;i<E;i++) s+=`<text x="${x(i)}" y="${H-12}" font-size="11" text-anchor="middle" fill="var(--muted)">epoch ${i+1}</text>`;
+  const col={[D.bert.primary]:"var(--g4)"}; const others=["var(--hy-2)","var(--g2)"]; let oi=0;
+  seeds.forEach(sd=>{ const c=col[sd]||others[oi++], pts=D.bert.seeds[sd].curve.map((v,i)=>`${x(i)},${y(v)}`).join(" "), last=D.bert.seeds[sd].curve.at(-1);
+    s+=`<polyline class="bline" points="${pts}" fill="none" stroke="${c}" stroke-width="${sd===D.bert.primary?3.2:2}" stroke-linejoin="round"/>`+D.bert.seeds[sd].curve.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${c}"/>`).join("")+
+      `<text x="${x(E-1)+10}" y="${y(last)+4}" font-size="12" font-weight="700" fill="${c}">seed ${sd}${sd===D.bert.primary?" (주)":""}</text>`; });
+  svg.innerHTML=s;
+  if(!RM) inView(svg,()=>$$("#bcurve .bline").forEach((p,i)=>{ const len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len; p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:1400,delay:i*250,easing:"ease-out",fill:"forwards"}); }),.3);
+})();
+
+/* monthly chart */
+(function(){
+  const svg=$("#monthly"), tip=$("#tip"), M=D.months, n=M.length, W=960,H=330,L=40,R=12,T=30,B=40;
+  const max=Math.ceil(Math.max(...M.map(m=>m[1]))/10)*10, bw=(W-L-R)/n, y=v=>T+(H-T-B)*(1-v/max);
+  let s=""; for(let v=0;v<=max;v+=10) s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
+  M.forEach(([k,t,h],i)=>{ const x=L+i*bw+1.5, w=bw-3;
+    s+=`<g class="bar" data-i="${i}"><rect class="b1" x="${x}" y="${y(t)}" width="${w}" height="${y(0)-y(t)}" fill="#2C4A70" rx="1.5" style="--d:${i*18}ms"/><rect class="b2" x="${x}" y="${y(h)}" width="${w}" height="${y(0)-y(h)}" fill="#7FB2EA" rx="1.5" style="--d:${i*18}ms"/><rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent"/></g>`;
+    if(k.endsWith("-01")) s+=`<text x="${L+i*bw}" y="${H-B+18}" font-size="12" fill="var(--muted)">${k.slice(0,4)}</text>`; });
+  D.events.filter(e=>e.date&&e.scope.includes("IONIQ 5")).forEach((e,j)=>{ const [yy,mm,dd]=e.date.split("-"); const i=M.findIndex(m=>m[0]===`${yy}-${mm}`); if(i<0) return; const x=L+(i+(+dd)/31)*bw;
+    s+=`<line class="evl" x1="${x}" x2="${x}" y1="${T-12}" y2="${H-B}" stroke="#FF8A80" stroke-width="1.6" stroke-dasharray="4 3"/><text x="${x+6}" y="${T-2+j*16}" font-size="12" font-weight="700" fill="#FF8A80">${e.id} · ${e.date}</text>`; });
+  svg.innerHTML=`<style>#monthly .b1,#monthly .b2{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.7,.2,1) var(--d)}#monthly.go .b1,#monthly.go .b2{transform:none}</style>`+s;
+  if(RM) svg.classList.add("go"); else inView(svg,()=>svg.classList.add("go"),.3);
+  const wrap=svg.parentNode;
+  svg.querySelectorAll(".bar").forEach(g=>{ g.addEventListener("mousemove",e=>{ const [k,t,h]=M[+g.dataset.i]; const r=wrap.getBoundingClientRect(); tip.textContent=`${k} · 전체 ${t}건 · 정규식 일치 ${h}건`; tip.style.left=(e.clientX-r.left)+"px"; tip.style.top=(e.clientY-r.top)+"px"; tip.style.opacity=1; }); g.addEventListener("mouseleave",()=>tip.style.opacity=0); });
+  inView($("#rules"),()=>$("#rules").classList.add("in"),.3);
+  const KIND={investigation_opened:"예비 조사 개시",initial_Part573_submission:"리콜 보고서 최초 제출"};
+  $("#events").innerHTML=D.events.map((e,i)=>`<div class="event card rv d${i}"><span class="d">${e.date||"[확인 필요]"}</span><b>${e.id}</b><span>${e.kind?KIND[e.kind]:"별도 리콜 캠페인 · 일자 확인 전"}<br>${esc(e.scope)}</span><a href="${e.url}">공식 문서 ↗</a></div>`).join("");
+  $$("#events .rv").forEach(e=>{ if(RM) e.classList.add("in"); else inView(e,()=>e.classList.add("in"),.2); });
+})();
+
+/* roadmap fill */
+(function(){ const road=$("#road"), fill=$("#road-fill"), done=$$(".mile.done, .mile.now");
+  inView(road,()=>{ const last=done.at(-1); fill.style.height=(last.offsetTop+14)+"px"; },.3); })();
+
+/* copy */
+$("#copy").addEventListener("click",e=>{ const t=$("#bib").firstChild.textContent; navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="복사됨"; setTimeout(()=>e.target.textContent="복사",1500); }); });
+</script>
+</body>
+</html>

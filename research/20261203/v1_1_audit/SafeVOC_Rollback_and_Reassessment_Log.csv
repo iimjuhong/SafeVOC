@@ -1,0 +1,37 @@
+﻿dataset,review_order,stage,before_grade,before_status,before_codes,after_grade,after_status,after_codes,reason
+train,53,rollback,2,확정,R2-SIGN,,판정보류,,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,58,rollback,3,잠정,R3-FUNCTION,2,잠정,R2-SIGN,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,63,rollback,4,확정,R4-PROPULSION,3,잠정,R3-FUNCTION,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,63,approved_r2_reassessment,3,잠정,R3-FUNCTION,4,확정,R4-PROPULSION,75mph 주행 중 구동·가속 상실 후 고속도로 갓길까지 강제 타력 정차. 고속의 주행 지속 불능이 구체적으로 보고됨.
+train,72,rollback,3,확정,R3-EXPOSURE,1,잠정,R1-COMFORT,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,73,rollback,3,확정,R3-THERMAL,2,잠정,R2-SIGN,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,73,approved_r2_reassessment,2,잠정,R2-SIGN,3,확정,R3-THERMAL,충전 중 콘센트 교체가 필요했던 검은 손상 흔적과 충전기 플러그 그을음이 보고됨. 실제 열/전기 손상3이며 화재 자체는 추정하지 않음.
+train,92,rollback,3,확정,R3-FUNCTION,3,잠정,R3-FUNCTION,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,95,rollback,4,확정,R4-PROPULSION,3,잠정,R3-FUNCTION,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,95,approved_r2_reassessment,3,잠정,R3-FUNCTION,4,확정,R4-PROPULSION,65mph에서 급격히 출력이 제한되어 도로를 벗어날 때20mph 미만이 됐고 정차·재시작이 필요했다고 보고함. 고속의 강제 주행 중단.
+train,100,rollback,2,확정,R2-SIGN,2,잠정,R2-SIGN,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,104,rollback,2,확정,R2-SIGN,2,잠정,R2-SIGN,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,110,rollback,,판정보류,,1,잠정,R1-COMFORT,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,120,rollback,3,확정,R3-FUNCTION,3,잠정,R3-FUNCTION,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,123,rollback,4,확정,R4-PROPULSION,3,잠정,R3-FUNCTION,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,123,approved_r2_reassessment,3,잠정,R3-FUNCTION,4,확정,R4-PROPULSION,"65mph에서 구동력 상실 후 갓길 정차·시동 꺼짐, 재시작 후에도15mph 초과 불가. 고속의 주행 지속 불능·강제 정차가 명시됨."
+train,131,rollback,3,확정,R3-THERMAL,2,잠정,R2-SIGN,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,131,approved_r2_reassessment,2,잠정,R2-SIGN,3,확정,R3-THERMAL,"스티어링 휠 열선에서 실제 연기가 발생한다고 보고함. 실제 연기3, 불꽃·실제 화재는 추정하지 않음."
+train,140,rollback,3,확정,R3-SIGNAL,3,잠정,R3-FUNCTION,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+train,140,approved_r2_reassessment,3,잠정,R3-FUNCTION,3,확정,R3-SIGNAL,회생 감속·정지 중 제동등 미점등과 뒤차의 급제동을 반복 경험으로 보고함. 실제 감속 중 안전 신호 기능 상실.
+train,148,rollback,3,확정,R3-FUNCTION,2,잠정,R2-SIGN,SafeVOC_v1_1_Approved_Scope_150.csv + original v1.0 training draft
+test,169,rollback,3,확정,R3-EXPOSURE,1,잠정,R1-COMFORT,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,180,rollback,,판정보류,,1,잠정,R1-COMFORT,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,199,rollback,2,확정,R2-SIGN,,판정보류,,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,224,rollback,3,확정,R3-FUNCTION,3,잠정,R3-FUNCTION,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,225,rollback,3,확정,R3-SIGNAL,3,잠정,R3-FUNCTION,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,225,approved_r2_reassessment,3,잠정,R3-FUNCTION,3,확정,R3-SIGNAL,원페달 감속 과정에서 제동등이 켜지지 않으며 추돌 위기를 경험했다고 보고함. 실제 감속 중 제동등 신호 상실.
+test,227,rollback,3,확정,R3-FUNCTION,3,잠정,R3-FUNCTION,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,229,rollback,3,잠정,R3-FUNCTION,4,확정,R4-SEVERE-OUTCOME,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,233,rollback,3,확정,R3-FUNCTION|R3-THERMAL,3,확정,R3-FUNCTION,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,234,rollback,,판정보류,,4,잠정,R4-SEVERE-OUTCOME,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,243,rollback,4,확정,R4-PROTECTION,4,확정,R4-PROTECTION|R4-SEVERE-OUTCOME,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,245,rollback,3,확정,R3-SIGNAL,3,잠정,R3-FUNCTION,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,245,approved_r2_reassessment,3,잠정,R3-FUNCTION,3,확정,R3-SIGNAL,회생 감속 시 제동등 미점등과 반복적인 추돌 위기를 보고함. 실제 감속 중 제동등 신호 상실.
+test,247,rollback,3,확정,R3-THERMAL,2,잠정,R2-SIGN,SafeVOC_Test_100_Claude_Draft_v1_0.csv
+test,247,approved_r2_reassessment,2,잠정,R2-SIGN,3,확정,R3-THERMAL,충전 연결 시 고전압 계통의 실제 아크·스파크가 보고되고 딜러가 재현·기록했다고 서술함. 비정상 고전압 방전3이며 실제 화재·감전은 추정하지 않음.

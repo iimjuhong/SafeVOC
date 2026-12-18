@@ -1,0 +1,246 @@
+{
+  "plan_version": "experiment-v1.0",
+  "rubric_version": "v1.0",
+  "status": "design and blind review pools prepared; no training or paid inference executed",
+  "user_constraints": {
+    "priority": "finish as soon as practical",
+    "total_cash_outlay_cap_krw": 10000,
+    "heavy_local_laptop_inference": false
+  },
+  "annotation": {
+    "unique_review_cap": 250,
+    "already_reviewed": 50,
+    "additional_review_cap": 200,
+    "new_train_candidates": 100,
+    "new_test_candidates": 100,
+    "automatic_replacement_of_provisional_or_deferred": false,
+    "already_confirmed_fewshot_and_training_support": 8,
+    "already_confirmed_validation": 32,
+    "already_uncertain_excluded_from_gold": 10,
+    "actual_confirmed_counts_pending": true,
+    "planning_only_confirmation_fraction": 0.8
+  },
+  "model_provider": "DeepInfra",
+  "models": [
+    {
+      "name": "Qwen3-14B",
+      "id": "Qwen/Qwen3-14B",
+      "family": "Qwen3",
+      "size_b": 14,
+      "precision": "fp8",
+      "input_usd_per_m": 0.12,
+      "output_usd_per_m": 0.24,
+      "url": "https://deepinfra.com/Qwen/Qwen3-14B",
+      "price_checked_on": "2026-12-03"
+    },
+    {
+      "name": "Qwen3-32B",
+      "id": "Qwen/Qwen3-32B",
+      "family": "Qwen3",
+      "size_b": 32,
+      "precision": "fp8",
+      "input_usd_per_m": 0.08,
+      "output_usd_per_m": 0.28,
+      "url": "https://deepinfra.com/Qwen/Qwen3-32B",
+      "price_checked_on": "2026-12-03"
+    },
+    {
+      "name": "Llama-3.1-8B",
+      "id": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+      "family": "Llama3.1",
+      "size_b": 8,
+      "precision": "fp8",
+      "input_usd_per_m": 0.02,
+      "output_usd_per_m": 0.04,
+      "url": "https://deepinfra.com/meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+      "price_checked_on": "2026-12-03"
+    },
+    {
+      "name": "Llama-3.3-70B",
+      "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "family": "Llama3.3",
+      "size_b": 70,
+      "precision": "fp8",
+      "input_usd_per_m": 0.1,
+      "output_usd_per_m": 0.32,
+      "url": "https://deepinfra.com/meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "price_checked_on": "2026-12-03"
+    },
+    {
+      "name": "Gemma-3-4B",
+      "id": "google/gemma-3-4b-it",
+      "family": "Gemma3",
+      "size_b": 4,
+      "precision": "bfloat16",
+      "input_usd_per_m": 0.05,
+      "output_usd_per_m": 0.1,
+      "url": "https://deepinfra.com/google/gemma-3-4b-it",
+      "price_checked_on": "2026-12-03"
+    },
+    {
+      "name": "Gemma-3-27B",
+      "id": "google/gemma-3-27b-it",
+      "family": "Gemma3",
+      "size_b": 27,
+      "precision": "fp8",
+      "input_usd_per_m": 0.08,
+      "output_usd_per_m": 0.16,
+      "url": "https://deepinfra.com/google/gemma-3-27b-it",
+      "price_checked_on": "2026-12-03"
+    }
+  ],
+  "conditions": [
+    "zero_shot",
+    "few_shot_8",
+    "few_shot_8_plus_rag_3"
+  ],
+  "fewshot": {
+    "size": 8,
+    "per_grade": 2,
+    "source": "existing human-confirmed development cases; also shared with supervised training",
+    "review_orders": [
+      1,
+      7,
+      10,
+      12,
+      18,
+      26,
+      28,
+      29
+    ]
+  },
+  "validation": {
+    "source": "remaining 32 confirmed development cases, disjoint from support text groups",
+    "use": "prompt, retrieval settings, supervised checkpoint and deployment selection only"
+  },
+  "supervised": {
+    "train": "confirmed new training candidates + 8 fixed support cases",
+    "tfidf_lr": {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 1,
+      "class_weight": "balanced",
+      "C_candidates": [
+        0.1,
+        1,
+        10
+      ]
+    },
+    "bert": {
+      "model_id": "google-bert/bert-base-uncased",
+      "task": "document-level 4-class fine-tuning",
+      "max_seq_length": 512,
+      "long_document_policy": "sliding windows stride128, document-level mean logits; document-level training loss",
+      "max_epochs": 5,
+      "learning_rate": 2e-05,
+      "seeds": [
+        17,
+        42,
+        2026
+      ],
+      "checkpoint_selection": "validation Macro-F1; report mean and standard deviation over all three seeds"
+    }
+  },
+  "generation": {
+    "language": "English common instructions and brief output reasons; original English VOC unchanged",
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 1024,
+    "input_token_cap_per_request": 12000,
+    "requests_per_model_condition": 100,
+    "qwen_mode": "non-thinking requested; provider switch and absence/presence of billed reasoning must be verified on smoke tests before full run",
+    "qwen_provider_parameter_verified": false,
+    "hidden_reasoning_billed_as_output": true,
+    "repetitions_per_llm_condition": 1,
+    "cache_discount_assumed": false,
+    "max_concurrent_requests": 4,
+    "zero_shot_contains_labeled_examples": false
+  },
+  "retrieval": {
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "embedding_provider": "DeepInfra",
+    "embedding_price_usd_per_m": 0.005,
+    "chunk_token_cap": 450,
+    "backend": "normalized arrays + cosine similarity in Colab; no paid vector DB service",
+    "top_k_distinct_source_records": 3,
+    "corpus": "human-confirmed training candidates only; exclude fixed 8 few-shot support, validation, test, uncertain labels and their text groups",
+    "same_evidence_for_all_models": true,
+    "fixed_seed_and_retrieval_cache": true,
+    "temporal_filter": "required for any historical/as-of analysis; static classification benchmark is not a historical forecast"
+  },
+  "budget": {
+    "checked_on": "2026-12-03",
+    "currency": "USD",
+    "planning_fx_krw_per_usd": 1600,
+    "fx_is_market_quote": false,
+    "default_mode": "real_time_standard",
+    "batch_optional_discount": 0.2,
+    "batch_optional_completion_window": "up to 24h",
+    "stack_batch_and_flex_discount": false,
+    "api_consumption_limit_usd": 5.0,
+    "fees_fx_and_cash_reserve_krw": 2000,
+    "total_cash_outlay_limit_krw": 10000,
+    "planned_total_usd": 2.1937179999999996,
+    "token_cap_total_usd_before_retry": 4.4124006399999995,
+    "token_cap_plus_10pct_retry_usd": 4.853640704,
+    "payment_minimum_and_card_hold": "not established by public pricing; verify account checkout before payment; if cash outlay exceeds 10000 do not pay",
+    "gates": [
+      "preflight model IDs and current prices",
+      "verify non-thinking/usage on 12 smoke calls",
+      "reserve queued-request worst-case charges before dispatch",
+      "stop/reduce optional dashboard work before API ledger reaches $5",
+      "include embeddings, failures, retries and already queued requests in ledger",
+      "recompute USD limit using actual FX/fees before payment"
+    ]
+  },
+  "benchmark": {
+    "primary": "same confirmed test subset for every method, frozen before predictions",
+    "methods": 20,
+    "maximum_llm_test_requests": 1800,
+    "maximum_llm_validation_requests": 576,
+    "smoke_requests": 12,
+    "maximum_dashboard_requests": 1061,
+    "main_metrics": [
+      "Macro-F1",
+      "per-class precision/recall/F1",
+      "grade4 recall",
+      "underestimation rate",
+      "confusion matrix including abstention/invalid",
+      "output coverage",
+      "cost and time"
+    ],
+    "confidence_intervals": "paired bootstrap over test text groups, 2000 resamples; report class support; grade4 recall N/A when grade4 support zero",
+    "abstentions_and_invalid": "count as false negative for the true class; never remove these rows from primary evaluation",
+    "fewshot_rag_causal_limit": "retrieval condition adds three adaptive labeled cases; improvement mixes additional evidence and retrieval selection, not an isolated vector-database effect",
+    "small_data_limit": "small-data proof-of-concept; supervised and prompted models have different training/instruction resources; not general model-family superiority",
+    "missing_class_macro_policy": "If any grade is absent from test truth, report observed-truth-class Macro-F1 and mark full 4-grade evaluation unsupported; grade4 recall N/A when absent."
+  },
+  "deployment_demo": {
+    "select_by": "validation Macro-F1, then grade4 recall, then lower cost; selection frozen before test",
+    "model_count": 1,
+    "snapshot_rows_max": 1061,
+    "reuse_existing_outputs": "only identical model/prompt/retrieval version; avoid repeat charges",
+    "artifact": "self-contained offline HTML with computed result data; no API keys or live paid calls in final submitted HTML",
+    "functions": [
+      "symptom-cluster timeline",
+      "observed models and model years",
+      "3/4-grade accumulation",
+      "reported repair recurrence",
+      "traffic-exposure evidence",
+      "investigation priority and recall context"
+    ],
+    "limitation": "report observations and investigation/recall-review recommendations; no untrained probability or date-of-recall forecast"
+  },
+  "sources": {
+    "batch": "https://docs.deepinfra.com/batch/introduction",
+    "billing": "https://deepinfra.com/pricing",
+    "colab": "https://research.google.com/colaboratory/faq.html",
+    "bert": "https://huggingface.co/google-bert/bert-base-uncased",
+    "embedding": "https://deepinfra.com/BAAI/bge-base-en-v1.5",
+    "reasoning": "https://docs.deepinfra.com/chat/reasoning"
+  },
+  "rubric_artifact": "SafeVOC_Rubric_v1_0_Frozen.md",
+  "rubric_artifact_sha256": "f9d04eaa459d4b1daa00ee8214439992382606c96a5a7312f5ea4fc33072dec8"
+}

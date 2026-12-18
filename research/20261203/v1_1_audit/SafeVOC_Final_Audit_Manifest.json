@@ -1,0 +1,160 @@
+{
+  "checked_on": "2026-12-03",
+  "source_hashes_before": {
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Final_Review.csv": "436bb2c39c9ace138298d211e5a789418106116c0526ecc993ab47a3d47a7cca",
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Final_Review.csv": "dae170534c36c7c701e359ecdea66865101c74ef9ed53d7e7cd0294fbbde5484",
+    "/Users/jueho/Downloads/SafeVOC_Test_100_Claude_Draft_v1_0.csv": "eb0b7cee454cd45936e73f0cd04625f29329383f92c35a30ebf35f7136eba146",
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/v1_1_review/SafeVOC_Train_100_Original_AI_Draft_v1_0.csv": "be57245cd2a041a7a671fde9b4956fd649e524adecf5e13b73d38caa6cb1afea",
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/v1_1_frozen/SafeVOC_Rubric_v1_1_Frozen.md": "fd426ef5be002c848fe75723cfb0971cb025a87665b44425955e1c82f9efa287",
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/v1_1_frozen/SafeVOC_v1_1_Approved_Scope_150.csv": "691964a8cd473465dd60115f971f688a7c0a484d8ac8240e99bbc0c0a2798f74",
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+    "/Users/jueho/Desktop/iimjuhong/인공지능이해/프젝/research/20261203/experiment_v1/SafeVOC_Test_100_Blind_Review.csv": "36c7e2f024962930c3a3816508bade61cde3584e191a6572ebb3ec2b2c2d4ee6"
+  },
+  "original_train_test_files_preserved": true,
+  "v1_0_test_restore_source_found": "/Users/jueho/Downloads/SafeVOC_Test_100_Claude_Draft_v1_0.csv",
+  "restored_train_orders": [
+    53,
+    58,
+    63,
+    72,
+    73,
+    92,
+    95,
+    100,
+    104,
+    110,
+    120,
+    123,
+    131,
+    140,
+    148
+  ],
+  "restored_test_orders": [
+    169,
+    180,
+    199,
+    224,
+    225,
+    227,
+    229,
+    233,
+    234,
+    243,
+    245,
+    247
+  ],
+  "approved_r2_reassessment_orders": [
+    63,
+    73,
+    95,
+    123,
+    131,
+    140,
+    225,
+    245,
+    247
+  ],
+  "restoration_events": 36,
+  "distinct_affected_rows": 27,
+  "unchanged_other_source_rows": 173,
+  "all_250_unique_row_ids": true,
+  "all_confirmed_train_validation_test_groups_disjoint": true,
+  "all_quotes_exact": true,
+  "new_unapproved_codes_present": false,
+  "no_paid_calls_or_training_or_extra_complaint_downloads": true,
+  "threshold_analysis_excludes_test_100": true,
+  "statistics": {
+    "training_all_status": {
+      "확정": 77,
+      "판정보류": 7,
+      "잠정": 16
+    },
+    "training_candidate_status": {
+      "확정": 73,
+      "판정보류": 7,
+      "잠정": 16
+    },
+    "test_all_status": {
+      "확정": 73,
+      "판정보류": 8,
+      "잠정": 19
+    },
+    "role_counts": {
+      "고정 예시": 8,
+      "검증": 31,
+      "제외": 15,
+      "학습": 96,
+      "평가": 100
+    },
+    "effective_supervised_train_count": 81,
+    "classification_rag_example_count": 73,
+    "validation_confirmed_count": 31,
+    "test_confirmed_count": 73,
+    "test_confirmed_grade_counts": {
+      "2": 21,
+      "3": 36,
+      "1": 7,
+      "4": 9
+    },
+    "speed_sensitivity": [
+      {
+        "threshold_kmh": 60,
+        "development_grade4_confirmed": 7,
+        "training_grade4_confirmed": 11,
+        "grade4_confirmed_total": 18,
+        "changed_vs_80_numbers": "137|145",
+        "changed_vs_80_count": 2,
+        "new_boundary_provisional": ""
+      },
+      {
+        "threshold_kmh": 80,
+        "development_grade4_confirmed": 7,
+        "training_grade4_confirmed": 9,
+        "grade4_confirmed_total": 16,
+        "changed_vs_80_numbers": "",
+        "changed_vs_80_count": 0,
+        "new_boundary_provisional": ""
+      },
+      {
+        "threshold_kmh": 100,
+        "development_grade4_confirmed": 5,
+        "training_grade4_confirmed": 8,
+        "grade4_confirmed_total": 13,
+        "changed_vs_80_numbers": "13|23|57",
+        "changed_vs_80_count": 3,
+        "new_boundary_provisional": "13:3|4"
+      }
+    ],
+    "quote_counts": {
+      "train": 125,
+      "test": 128
+    }
+  },
+  "output_hashes": {
+    "SafeVOC_Speed_Sensitivity_All_150.csv": "2ef7674ef1afa5b45feacb41881cf10ab09be534122724abbb8d1e6ef697d36d",
+    "SafeVOC_Speed_Reference_Sources.csv": "12f6b66ffc0744962a1fc43fbea52c2c1a6456890e7078a4dc6c824504159c6d",
+    "SafeVOC_15_Excluded_Records.csv": "a5e73b48cc17a06041d70020a1e639a87032cd65ad732e6967b14459c20ab3cb",
+    "SafeVOC_Speed_Sensitivity_Changed_5.csv": "83f243e535108b947a9ea83e8e700f26522c6de075e30a2eb28508f16a468eab",
+    "SafeVOC_Speed_Sensitivity_Counts.csv": "9cae3e92660d2eebcfa8fb81920b7f3ec22f201f7efc2b4e525fbb0b61465874",
+    "SafeVOC_250_Row_Trace.csv": "05b7e6718f7cc72052566ca1a19581cd8ce326349a8789dad1e42e7c354f8ee4",
+    "README.md": "ab9b8751cbaec0b52aa62d616178576cc9f85f12afda290ead335d4452c72e59",
+    "SafeVOC_Final_Statistics.json": "7ab81b8be7c34f40772ff48ca1270585117eaf34dc8185b2ea99afe06b7c9810",
+    "SafeVOC_Speed_Data_and_Label_Audit.md": "eaa77fcd78d618dd08278c3337fc22fa530858c3a4340339040200d5e17257d5",
+    "SafeVOC_Unapproved_Change_Candidates.csv": "cf638f663386ef3aad6ce0224ecebd44407d004297ec4e0cc625a2675caef302",
+    "SafeVOC_Experiment_Release_r2.json": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+    "SafeVOC_Rollback_and_Reassessment_Log.csv": "b0bf8bda8b3447b5433feeeafc995cb87386e4451a25321507b0bacbb4ef2c8e",
+    "SafeVOC_250_Flow_Counts.csv": "d07e7c03de00fc844805bf054a9f95750eb4edfe8be5232df21683f14b60b344",
+    "SafeVOC_Final_Quote_Audit.csv": "792c7b1ea5a3d4088c2731f1e3ea9a79e83aa47ac1a28b5688761ccd498c9679",
+    "SafeVOC_Rubric_v1_1_Frozen_r2.md": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+    "SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+    "SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef"
+  },
+  "new_approved_codes": [
+    "R4-PROPULSION",
+    "R3-SIGNAL",
+    "R3-THERMAL"
+  ],
+  "unapproved_codes_absent_from_cleaned_files": [
+    "R3-EXPOSURE"
+  ]
+}

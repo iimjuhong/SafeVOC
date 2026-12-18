@@ -1,0 +1,427 @@
+{
+  "input_hashes": {
+    "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json": "ce07ccc4e7c98701983ec9bcabea5f5987db0be05b056f749fff8b6f45dbb867",
+    "research/20261203/v1_1_frozen/SafeVOC_Rubric_v1_1_Frozen_r2.md": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+    "research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+    "research/20261203/v1_1_review/SafeVOC_Test_100_v1_1_Frozen_r2_Aligned.csv": "aa39cdce489fdd804580b9eb19f3a8ec0d188b99458db0d449955e3d6156b9ef",
+    "research/20261203/v1_1_audit/SafeVOC_250_Row_Trace.csv": "05b7e6718f7cc72052566ca1a19581cd8ce326349a8789dad1e42e7c354f8ee4",
+    "research/20261203/v1_1_audit/SafeVOC_Final_Audit_Manifest.json": "967457d27f37f75ab5711bb744caac6636402cf321498093cfdb3ab83e5e1c90",
+    "research/20261203/v1_1_audit/SafeVOC_Rollback_and_Reassessment_Log.csv": "b0bf8bda8b3447b5433feeeafc995cb87386e4451a25321507b0bacbb4ef2c8e"
+  },
+  "primary_metric": {
+    "name": "macro_F1",
+    "labels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "average": "unweighted arithmetic mean of four per-grade F1 scores",
+    "zero_division": 0,
+    "label_set_is_fixed": true,
+    "computation_uses_unrounded_values": true,
+    "display_percent_decimal_places": 1
+  },
+  "invalid_and_abstain": {
+    "accepted_prediction_labels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "other_states": [
+      "ABSTAIN",
+      "INVALID"
+    ],
+    "internal_numeric_sentinels": {
+      "ABSTAIN": 0,
+      "INVALID": -1
+    },
+    "scoring": "retain in denominator; false negative of true class; not a fifth grade in macro average",
+    "missing_prediction": "INVALID after predeclared delivery/retry policy; never drop the case",
+    "repairs": "no semantic retry/correction after seeing gold; permitted transient/format-only policy must be frozen before test"
+  },
+  "stochastic_runs": {
+    "primary_BERT_seed": 42,
+    "BERT_additional_seeds": [
+      17,
+      2026
+    ],
+    "BERT_primary_definition": "single preselected seed42 checkpoint selected by validation; main15-row and105-pair inference use only this prediction vector",
+    "BERT_supplement": "report each seed and mean/sample-SD(ddof=1) across3; never select best seed or pool219 as new cases",
+    "amends_old_draft_3seed_main_mean": "single primary prediction vector is fixed now before results; three-seed stability work retained",
+    "LLM_primary": "one frozen complete run per method; record model version and generation settings; no best-of sampling",
+    "bootstrap_excludes": "training-seed variation, API rerun variation, annotation uncertainty"
+  },
+  "data_limitations": [
+    "convenience/enriched cohort,3vehicle-model-year groups",
+    "only73 confirmed test cases,9grade4 and7grade1",
+    "test examples used in rubric design before results; not independently held-out rubric development",
+    "no class-prevalence/fleet/recall-probability generalization",
+    "method resources differ;81-label supervised setting does not establish intrinsic architecture superiority",
+    "RAG adds3 examples so selection and additional-example effects are confounded"
+  ],
+  "plan_id": "SafeVOC-statistical-analysis-v1.2-simplified",
+  "supersedes": "v1.1 Gemma analysis plan; originals retained",
+  "created_on": "2026-12-03",
+  "approval": "user approved simplified plan with seven stated amendments; operational details instantiated before any model result",
+  "results_present": false,
+  "rubric_version": "v1.1",
+  "rubric_revision": "20261203-r2",
+  "methods": [
+    {
+      "method_id": "M01",
+      "family": "Classical",
+      "model": "TF-IDF + Logistic Regression",
+      "condition": "supervised",
+      "primary_run": "fixed validation-selected configuration; random_state42 where applicable",
+      "backend_id": "sklearn.linear_model.LogisticRegression"
+    },
+    {
+      "method_id": "M02",
+      "family": "Classical",
+      "model": "TF-IDF + Linear SVM",
+      "condition": "supervised",
+      "primary_run": "fixed validation-selected configuration; random_state42 where applicable",
+      "backend_id": "sklearn.svm.LinearSVC"
+    },
+    {
+      "method_id": "M03",
+      "family": "BERT",
+      "model": "BERT-base-uncased",
+      "condition": "fine_tuning",
+      "primary_run": "seed42; seed17/2026 stability supplement",
+      "backend_id": "google-bert/bert-base-uncased"
+    },
+    {
+      "method_id": "M04",
+      "family": "Kimi",
+      "model": "Kimi-K3.1-Pro",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "method_id": "M05",
+      "family": "Kimi",
+      "model": "Kimi-K3.1-Pro",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "method_id": "M06",
+      "family": "Kimi",
+      "model": "Kimi-K3.1-Pro",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "method_id": "M07",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M08",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M09",
+      "family": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "method_id": "M10",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M11",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M12",
+      "family": "Qwen",
+      "model": "Qwen3.8-27B",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "Qwen/Qwen3.8-27B"
+    },
+    {
+      "method_id": "M13",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "zero_shot",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    },
+    {
+      "method_id": "M14",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "few_shot_8",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    },
+    {
+      "method_id": "M15",
+      "family": "Gemma",
+      "model": "gemma-4-31B-it",
+      "condition": "few_shot_8_plus_rag_3",
+      "primary_run": "one frozen API run; no best-of repeated generations",
+      "backend_id": "google/gemma-4-31B-it"
+    }
+  ],
+  "sample": {
+    "train": 81,
+    "validation": 31,
+    "main_test": 73,
+    "main_grade_counts": {
+      "2": 21,
+      "3": 36,
+      "1": 7,
+      "4": 9
+    },
+    "sensitivity_test": 67,
+    "sensitivity_grade_counts": {
+      "2": 21,
+      "3": 32,
+      "1": 7,
+      "4": 7
+    }
+  },
+  "secondary_safety_metrics": {
+    "recall_grade4": "hits / number of grade4 in cohort; Wilson95 CI",
+    "recall_high_risk_3_4": "pooled hits / number of grades3,4; Wilson95 CI",
+    "high_risk_fpr": "false alerts / number of grades1,2",
+    "output_coverage": "valid1-4 output / all cases"
+  },
+  "bootstrap": {
+    "type": "paired gold-grade-stratified nonparametric bootstrap",
+    "resamples": 5000,
+    "rng_seed": 2026120301,
+    "resampling_unit": "current known complaint/incident-text group; all73 groups currently singleton",
+    "reuse_identical_draws_across_all_methods": true,
+    "interval": "percentile2.5 and97.5",
+    "compute": "recompute metric from complete resampled prediction vectors; no averaging per-case F1",
+    "difference": "recompute metric_A minus metric_B on each shared draw",
+    "interpretation": "conditional on observed cohort composition and frozen trained models/API runs; not fleet confidence",
+    "not_simultaneous_CIs": true,
+    "applies_to": "macroF1 per method and paired macroF1 differences; recalls use Wilson CIs",
+    "stratum_sizes_by_cohort": {
+      "main_73": [
+        7,
+        21,
+        36,
+        9
+      ],
+      "sensitivity_67": [
+        7,
+        21,
+        32,
+        7
+      ]
+    },
+    "sensitivity_rng_seed": 2026120303
+  },
+  "comparison_policy": {
+    "within_family_pairs": [
+      [
+        "M05",
+        "M04"
+      ],
+      [
+        "M06",
+        "M05"
+      ],
+      [
+        "M08",
+        "M07"
+      ],
+      [
+        "M09",
+        "M08"
+      ],
+      [
+        "M11",
+        "M10"
+      ],
+      [
+        "M12",
+        "M11"
+      ],
+      [
+        "M14",
+        "M13"
+      ],
+      [
+        "M15",
+        "M14"
+      ]
+    ],
+    "between_family_pairs": 1,
+    "between_family_selection_metric": "validation31 macroF1, fixed labels1-4, zero_division0, same failure handling",
+    "LLM_pool": [
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15"
+    ],
+    "baseline_pool": [
+      "M01",
+      "M02",
+      "M03"
+    ],
+    "tie_rule": "maximum unrounded validation macroF1; within1e-12 use lower method ID",
+    "lock_before_test": true,
+    "reuse_same_selected_pair_for_sensitivity": true,
+    "permutation_tests": false,
+    "Holm_correction": false,
+    "p_values": false,
+    "interpretation": "All differences and individual95 CIs exploratory. No statistical superiority, equivalence or universal ranking claims. CI conditional on selected frozen models; selection/training/label uncertainty excluded."
+  },
+  "sensitivity": {
+    "documented_discussion_orders": [
+      169,
+      180,
+      199,
+      224,
+      225,
+      227,
+      229,
+      233,
+      234,
+      243,
+      245,
+      247
+    ],
+    "removed_from_main_orders": [
+      225,
+      229,
+      233,
+      243,
+      245,
+      247
+    ],
+    "remaining_ids": [
+      "11528971",
+      "11750972",
+      "11577719",
+      "11737745",
+      "11696624",
+      "11770278",
+      "11716022",
+      "11584240",
+      "11641695",
+      "11617763",
+      "11582788",
+      "11447247",
+      "11435635",
+      "11494685",
+      "11523775",
+      "11590512",
+      "11533955",
+      "11528218",
+      "11383480",
+      "11712980",
+      "11687756",
+      "11527747",
+      "11773718",
+      "11324940",
+      "11360039",
+      "11398684",
+      "11631373",
+      "11671319",
+      "11550038",
+      "11712955",
+      "11341097",
+      "11774951",
+      "11637383",
+      "11589200",
+      "11726958",
+      "11397508",
+      "11650839",
+      "11658809",
+      "11534410",
+      "11708864",
+      "11497144",
+      "11422013",
+      "11609434",
+      "11341859",
+      "11664158",
+      "11687757",
+      "11722625",
+      "11337282",
+      "11695958",
+      "11373822",
+      "11713434",
+      "11598687",
+      "11701958",
+      "11691811",
+      "11479985",
+      "11675720",
+      "11716750",
+      "11558382",
+      "11690912",
+      "11691420",
+      "11677516",
+      "11453813",
+      "11348879",
+      "11389984",
+      "11591277",
+      "11427505",
+      "11710342"
+    ],
+    "definition": "conservatively exclude all cases in documented rule rollback/reassessment discussion; not only those whose grade changed",
+    "no_unseen_claim": true,
+    "no_new_labeling_or_predictions": true,
+    "same_labels_and_predictions_and_selected_models": true
+  },
+  "rag_control": {
+    "chosen": "limitations_only",
+    "random3_condition_added": false,
+    "fixed_examples": 8,
+    "retrieved_examples": 3,
+    "reason": "keep15 methods, speed and low cost; pure retrieval selection effect is outside claims",
+    "limitations": "retrieval selection and extra example count effects not separated; no causal RAG-only attribution"
+  },
+  "cost_time": {
+    "units": [
+      "KRW per VOC",
+      "seconds per VOC"
+    ],
+    "denominator": "all73 attempted primary test cases including failures",
+    "cost": "sum actual incremental billed KRW including retries /73; FX conversion and estimates explicitly labeled",
+    "latency": "mean per-case retrieval+API/local inference+parse+allowed retry elapsed; log concurrency; exclude offline one-off training/index build",
+    "batch": "turnaround reported separately; never divide batch completion time by73 and call it single-case latency",
+    "one_off": "training and shared index/cache build cost/time separately; no double-count shared physical spend in experiment total"
+  },
+  "selection": "validation31 only; no test-driven reselection; no validation refit; BERT primary seed42",
+  "state": "before model predictions and scores; fixed source labels and split preserved"
+}

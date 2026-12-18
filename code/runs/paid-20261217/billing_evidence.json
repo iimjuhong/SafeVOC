@@ -1,0 +1,93 @@
+{
+  "fx": {
+    "krw_per_usd": 1335.7,
+    "exchange_date": "2026-12-16",
+    "exchange_source": "https://sbiz.wooribank.com/biz/Dream?withyou=CMCOM0295",
+    "payment_fee_rate": 0.013,
+    "tax_rate": 0.1
+  },
+  "provider": "DeepInfra",
+  "pricing_checked_on": "2026-12-16",
+  "pricing_terms_source": "https://deepinfra.com/pricing",
+  "prior_costs": [
+    {
+      "id": "prior_run:paid-20261211",
+      "krw": 48.31,
+      "source": "paid-20261211 장부(기술 점검 + 중단된 파일럿) 보유액 합계",
+      "type": "prior_run"
+    },
+    {
+      "id": "technical_check:Kimi",
+      "krw": 1.4825658650109999,
+      "source": "DeepInfra pre-pilot technical check ledger",
+      "type": "technical_check"
+    },
+    {
+      "id": "technical_check:DeepSeek",
+      "krw": 0.055601950164376,
+      "source": "DeepInfra pre-pilot technical check ledger",
+      "type": "technical_check"
+    },
+    {
+      "id": "technical_check:Qwen",
+      "krw": 0.37127402371949997,
+      "source": "DeepInfra pre-pilot technical check ledger",
+      "type": "technical_check"
+    },
+    {
+      "id": "technical_check:Gemma",
+      "krw": 1.100798829196,
+      "source": "DeepInfra pre-pilot technical check ledger",
+      "type": "technical_check"
+    }
+  ],
+  "models": {
+    "Kimi": {
+      "context_tokens": 262144,
+      "max_output_tokens": 1024,
+      "completion_includes_reasoning": true,
+      "max_tokens_includes_billable_generation": true,
+      "source": "https://deepinfra.com/moonshotai/Kimi-K2.6",
+      "technical_reasoning_mode": "reported_zero_reasoning"
+    },
+    "DeepSeek": {
+      "context_tokens": 1048576,
+      "max_output_tokens": 393216,
+      "completion_includes_reasoning": true,
+      "max_tokens_includes_billable_generation": true,
+      "source": "https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "technical_reasoning_mode": "reported_zero_reasoning"
+    },
+    "Qwen": {
+      "context_tokens": 262144,
+      "max_output_tokens": 1024,
+      "completion_includes_reasoning": true,
+      "max_tokens_includes_billable_generation": true,
+      "source": "https://deepinfra.com/Qwen/Qwen3.8-27B",
+      "technical_reasoning_mode": "accepted_reasoning_usage_unreported"
+    },
+    "Gemma": {
+      "context_tokens": 262144,
+      "max_output_tokens": 1024,
+      "completion_includes_reasoning": true,
+      "max_tokens_includes_billable_generation": true,
+      "source": "https://deepinfra.com/google/gemma-4-31B-it",
+      "technical_reasoning_mode": "reported_zero_reasoning"
+    }
+  },
+  "attempt_bills": [],
+  "local_evaluation_bills": [],
+  "project_actual_total_krw": null,
+  "project_actual_source": null,
+  "provider_invoice": {
+    "provider": "DeepInfra",
+    "actual_usd": 4.39,
+    "state": "provider_total_confirmed",
+    "source": "DeepInfra 실제 사용료 합계, 프로젝트 사용자 확인",
+    "scope": "DeepInfra aggregate inclusive of the quoted project provider spend",
+    "estimated_krw_at_runtime_fx_tax_fee": 6533.946538900001,
+    "settled_card_krw": null,
+    "attempt_level_invoice_available": false,
+    "stage_allocation_available": false
+  }
+}

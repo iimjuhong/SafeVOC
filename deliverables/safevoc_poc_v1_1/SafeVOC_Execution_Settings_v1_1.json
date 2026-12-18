@@ -1,0 +1,369 @@
+{
+  "settings_version": "1.1",
+  "created_on": "2026-12-04",
+  "state": "documented_not_executed",
+  "provider": {
+    "name": "DeepInfra",
+    "base_url": "https://api.deepinfra.com/v1/openai",
+    "resource": "/chat/completions",
+    "api_key_source": "Colab Secrets: DEEPINFRA_API_KEY; fallback: runtime getpass",
+    "api_key_value_included": false,
+    "sdk_internal_max_retries": 0,
+    "source": "https://docs.deepinfra.com/chat/overview",
+    "log_credential_source_type_only": [
+      "secrets",
+      "getpass"
+    ]
+  },
+  "models": [
+    {
+      "family": "Kimi",
+      "model_id": "moonshotai/Kimi-K2.6",
+      "selection_status": "user_confirmed",
+      "catalog_page_verified": true,
+      "authenticated_call_tested": false,
+      "price_snapshot": {
+        "date": "2026-12-04",
+        "currency": "USD",
+        "per_tokens": 1000000,
+        "input": 0.75,
+        "output": 3.5,
+        "cached_input": 0.15,
+        "cached_input_missing_means": "not_listed_not_zero",
+        "source": "https://deepinfra.com/moonshotai/Kimi-K2.6",
+        "actual_billing": false,
+        "recheck_before_paid_call": true,
+        "tier": "standard"
+      },
+      "capabilities": {
+        "context_tokens": 262144,
+        "precision_label": "FP4",
+        "reasoning_supported": true,
+        "reasoning_evidence": "The model page reports K2.6 evaluations in thinking mode.",
+        "api_reasoning_controls_and_output_token_accounting": "[확인 필요]",
+        "api_max_output_tokens": "[확인 필요]",
+        "checked_on": "2026-12-04",
+        "source": "https://deepinfra.com/moonshotai/Kimi-K2.6",
+        "model_id_source": "https://deepinfra.com/moonshotai/Kimi-K2.6/api"
+      }
+    },
+    {
+      "family": "DeepSeek",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "selection_status": "user_confirmed",
+      "catalog_page_verified": true,
+      "authenticated_call_tested": false,
+      "price_snapshot": {
+        "date": "2026-12-04",
+        "currency": "USD",
+        "per_tokens": 1000000,
+        "input": 0.098,
+        "output": 0.294,
+        "cached_input": 0.003,
+        "cached_input_missing_means": "not_listed_not_zero",
+        "source": "https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "actual_billing": false,
+        "recheck_before_paid_call": true
+      }
+    },
+    {
+      "family": "Qwen",
+      "model_id": "Qwen/Qwen3.8-27B",
+      "selection_status": "user_confirmed",
+      "catalog_page_verified": true,
+      "authenticated_call_tested": false,
+      "price_snapshot": {
+        "date": "2026-12-04",
+        "currency": "USD",
+        "per_tokens": 1000000,
+        "input": 0.15,
+        "output": 1.875,
+        "cached_input": 0.038,
+        "cached_input_missing_means": "not_listed_not_zero",
+        "source": "https://deepinfra.com/Qwen/Qwen3.8-27B",
+        "actual_billing": false,
+        "recheck_before_paid_call": true
+      }
+    },
+    {
+      "family": "Gemma",
+      "model_id": "google/gemma-4-31B-it",
+      "selection_status": "user_confirmed",
+      "catalog_page_verified": true,
+      "authenticated_call_tested": false,
+      "price_snapshot": {
+        "date": "2026-12-04",
+        "currency": "USD",
+        "per_tokens": 1000000,
+        "input": 0.2,
+        "output": 0.4,
+        "cached_input": null,
+        "cached_input_missing_means": "not_listed_not_zero",
+        "source": "https://deepinfra.com/google/gemma-4-31B-it",
+        "actual_billing": false,
+        "recheck_before_paid_call": true
+      }
+    }
+  ],
+  "generation": {
+    "temperature": 0,
+    "reasoning": {
+      "reasoning_effort": "none",
+      "default_only_when_provider_cannot_disable": true,
+      "technical_check_required": true,
+      "decision_owner": "나"
+    },
+    "pilot_max_tokens": 1024,
+    "main_max_tokens": null,
+    "main_max_tokens_status": "derive_from_prespecified_pilot_length_rule_then_lock_before_test",
+    "main_cap_scope": "common_across_four_models_and_twelve_conditions_preferred; exceptions_require_user_decision_before_test",
+    "other_parameters": "capture effective SDK/provider parameters before evaluation; no silent fallback",
+    "main_max_tokens_rule": {
+      "rule_id": "validation_pilot_max_generation_tokens_times_2",
+      "observation_set": "five fixed validation ODIs sampled from validation31; 12 LLM conditions in total; all completed generation usage independent of grade correctness or parse status",
+      "token_measure": "provider usage measured over same scope as max_tokens; include reasoning where within that scope and avoid double counting",
+      "metric_scores_used_for_cap_selection": false,
+      "test_data_used_for_cap_selection": false,
+      "pilot_initial_cap": 1024,
+      "length_censoring_policy": "do not treat truncated outputs as completed lengths; double pilot cap only and rerun affected model/condition within API/context/budget limits; preserve all logs and costs",
+      "pilot_reconfiguration_is_separate_from_error_retry": true,
+      "main_candidate_formula": "C = 2 * M, where M is maximum observed pilot generation tokens after truncation is resolved",
+      "common_cap_preferred": true,
+      "if_usage_unavailable_or_condition_unobserved": "do not finalize main cap",
+      "constraint_checks": [
+        "model_output_limit",
+        "input_plus_output_context_limit",
+        "whole_project_budget_total_cap_KRW_including_tax_and_fees",
+        "post_pilot_spend_plus_remaining_stage1_and_full_stage2_reservations"
+      ],
+      "if_common_cap_infeasible": "pause before main paid calls; log model constraints, remaining full project reservation, and user decision options; no automatic lowering or scope reduction",
+      "audit_fields": [
+        "pilot_ids",
+        "model_and_condition",
+        "effective_cap",
+        "usage",
+        "finish_reason",
+        "truncation",
+        "reruns",
+        "M",
+        "C",
+        "rule_id",
+        "derivation_code_hash",
+        "budget_check",
+        "frozen_at"
+      ],
+      "after_test_started": "no reselection using test outcomes",
+      "pilot_sample": {
+        "cohort": "validation",
+        "source_size": 31,
+        "sample_size": 5,
+        "seed": 42,
+        "planned_base_calls": 60,
+        "used_for_representative_selection": false
+      }
+    }
+  },
+  "retry": {
+    "additional_attempts_total_per_request": 1,
+    "sdk_retries": 0,
+    "allowed": [
+      "transient_connection_or_transfer_error",
+      "timeout",
+      "transient_server_or_rate_limit_response",
+      "json_parse_error"
+    ],
+    "disallowed": [
+      "incorrect_grade",
+      "evidence_quote_mismatch",
+      "invalid_rule_semantics",
+      "authentication_failure",
+      "invalid_model_or_request_configuration"
+    ],
+    "same_prompt_and_parameters": true,
+    "budget_check_before_each_attempt": true
+  },
+  "retrieval": {
+    "method": "local_TF_IDF_cosine",
+    "vectorizer": "sklearn.feature_extraction.text.TfidfVectorizer",
+    "effective_parameters": "capture get_params and package versions before test",
+    "fit_on": "training_odi_81",
+    "search_on": "rag_odi_73",
+    "top_k": 3,
+    "fixed_examples": 8,
+    "embedding_api": false,
+    "paid_vector_database": false,
+    "query_uses_gold": false,
+    "shared_cache_across_llms": true
+  },
+  "supervised_initial_values": {
+    "source": "research/20261203/experiment_v1/SafeVOC_Experiment_Config_v1.json:supervised",
+    "status": "inherited_initial_values_not_performance_results",
+    "tfidf_lr": {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 1,
+      "class_weight": "balanced",
+      "C_candidates": [
+        0.1,
+        1,
+        10
+      ]
+    },
+    "bert": {
+      "model_id": "google-bert/bert-base-uncased",
+      "task": "document-level 4-class fine-tuning",
+      "max_seq_length": 512,
+      "long_document_policy": "sliding windows stride128, document-level mean logits; document-level training loss",
+      "max_epochs": 5,
+      "learning_rate": 2e-05,
+      "seeds": [
+        17,
+        42,
+        2026
+      ],
+      "primary_seed": 42,
+      "supplemental_seeds": [
+        17,
+        2026
+      ],
+      "checkpoint_selection": "validation31 macro-F1; primary seed42 only for main comparison"
+    },
+    "svm": "capture library defaults or validation-only selected configuration; never use test for selection"
+  },
+  "runtime_capture": [
+    "python_and_package_versions",
+    "Colab_device",
+    "precision",
+    "batch_size",
+    "full_effective_model_and_vectorizer_parameters",
+    "final_prompt_hash",
+    "model_response_metadata"
+  ],
+  "data": {
+    "root": "research/20261203",
+    "raw_csv": "research/20261203/data/SafeVOC_Public_VOC_1061.csv",
+    "source_zip": "research/20261203/SafeVOC_Experiment_v1_Plan_and_Blind_Reviews.zip",
+    "zip_member": "SafeVOC_Public_VOC_1061.csv",
+    "sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+    "rows": 1061,
+    "train": 81,
+    "validation": 31,
+    "test": 73,
+    "rag_pool": 73,
+    "release": "research/20261203/v1_1_audit/SafeVOC_Experiment_Release_r2.json",
+    "rubric_revision": "20261203-r2",
+    "analysis_plan": "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json",
+    "test_extension": {
+      "cohort": "test_ext",
+      "count": 78,
+      "eligibility": {
+        "eligible_for_eval": "Y",
+        "gold_status": "확정"
+      },
+      "labels": "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Labels_v1_0.csv",
+      "manifest": "research/20261203/eval_extension_v1/SafeVOC_Extension_100_Manifest.json",
+      "hash_key": "labels_sha256",
+      "evaluation_only": true
+    },
+    "test_cohort": "test_main"
+  },
+  "budget": {
+    "total_cap_KRW_including_tax_and_fees": 33000,
+    "pilot_included": true,
+    "reserve_upper_bound_before_call": true,
+    "exchange_rate_source": "actual payment or documented conversion at execution",
+    "paid_calls_executed_in_this_revision": false,
+    "scope": "stage1_and_stage2_total",
+    "decision_owner": "나",
+    "previous_cap_KRW_including_tax_and_fees": 50000,
+    "change_reason": "Run stage 1 and the two stage 2 representatives within USD 25 including taxes and fees",
+    "over_cap_policy": "stop_before_main_paid_calls; report amount, cap, and user decision options; keep planned full scope",
+    "automatic_scope_reduction": false,
+    "post_pilot_full_scope_preflight": true,
+    "total_cap_USD_including_tax_and_fees": 25,
+    "krw_cap_rounding_unit": 1000,
+    "forecast_retry_rate_floor": 0.05
+  },
+  "outputs": [
+    "results.json",
+    "predictions.json",
+    "page_data.json",
+    "signals.json"
+  ],
+  "execution_phases": {
+    "prepare": "data load, split/hash validation, code construction and local checks can proceed",
+    "pilot": "fixed five validation ODIs; initial cap from generation settings; require credential and current billing/FX/reservation",
+    "main": "test_main and test_ext require the same locked generation settings and validation representatives",
+    "technical_page_data": "verify regex aggregation and official document dates independently of classification preparation",
+    "stage2": "after stage 1 evaluations are saved and verified; the overall LLM and baseline representatives score all cases in vehicle order",
+    "prepaid_collection": "collect_and_save_EV6_IONIQ6_GV60_before_first_paid_call; enforce_EV6_pre_inference_viewing_policy",
+    "local_after_inference": [
+      "monthly_aggregation",
+      "review_recommendations",
+      "retrospective_backtest"
+    ]
+  },
+  "revision_note": "USD 25 total including tax and fees, capped at KRW 33000; single overall LLM and single baseline in stage 2; schema preserves stage 1",
+  "stage2_settings_file": "deliverables/safevoc_poc_v1_1/stage2/SafeVOC_Stage2_Settings_r1.json",
+  "execution_policy_revision": "2026-12-04-kimi-k26-full-scope",
+  "execution_policy_decision_owner": "나",
+  "paid_session": {
+    "count": 1,
+    "decision_owner": "나",
+    "precondition": "E-GMP collection saved and scope fixed before first paid call",
+    "phases": [
+      "pilot",
+      "freeze_generation_cap",
+      "lock_validation_representatives",
+      "evaluate_test_main_and_test_ext_and_save",
+      "run_full_stage2_inference_and_save"
+    ],
+    "shared_budget_ledger": true,
+    "completion": "save_predictions_and_call_logs",
+    "stage1_planned_base_calls": {
+      "pilot": 60,
+      "validation": 372,
+      "test_main": 876,
+      "test_ext": 936,
+      "total": 2244
+    },
+    "stage2_planned_base_llm_calls": 1459,
+    "local_after_saved_predictions": [
+      "monthly_aggregation",
+      "review_recommendations",
+      "retrospective_backtest"
+    ]
+  },
+  "method_registry_file": "code/method_registry.json",
+  "model_change_history": [
+    {
+      "decided_on": "2026-12-04",
+      "decision_owner": "나",
+      "family": "Kimi",
+      "method_ids": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "scope": "stage1_and_stage2",
+      "previous_model_id": "moonshotai/Kimi-K3.1-Pro",
+      "previous_price_snapshot": {
+        "date": "2026-12-04",
+        "currency": "USD",
+        "per_tokens": 1000000,
+        "input": 1.9,
+        "output": 9.5,
+        "cached_input": 0.19,
+        "cached_input_missing_means": "not_listed_not_zero",
+        "source": "https://deepinfra.com/moonshotai/Kimi-K3.1-Pro",
+        "actual_billing": false,
+        "recheck_before_paid_call": true
+      },
+      "model_id": "moonshotai/Kimi-K2.6",
+      "changed_before_observing_experimental_results": true,
+      "rationale": "수집 확정 뒤 종전 1·2단계 현실 추정 USD 46.20의 대부분이 K3.1 Pro 비용이었다. 50,000원 상한과 전체 판정 범위를 유지하고 실제 업무에 적용할 때의 중간급 모델 비용 현실성을 반영한다."
+    }
+  ]
+}

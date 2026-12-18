@@ -1,0 +1,46 @@
+{
+  "state": "recorded_before_baseline_evaluation",
+  "decisions_sha256": "730aa49c701d4e1d8b1d0246769e4413335af52d40a5f32edf322c8c11bd3fc7",
+  "file_hashes": {
+    "code/DECISIONS.md": "730aa49c701d4e1d8b1d0246769e4413335af52d40a5f32edf322c8c11bd3fc7",
+    "deliverables/safevoc_poc_v1_1/SafeVOC_Execution_Settings_v1_1.json": "4c87f1c0b8f967726e9b3f4e3739083fc15e7b88eaf64057eb4fb0d57dbca54c",
+    "deliverables/safevoc_poc_v1_1/01a_LLM_Frozen_Rules.txt": "8a5b91fcc8bea626d211700d1acd158f570b08a2dd0895a9da85fb08b8393bb0",
+    "research/20261203/analysis_plan_v1_2_simplified/SafeVOC_Statistical_Analysis_Plan_v1_2.json": "80ff571e700d678f134406b4df8c6fa8a2fde956e5068067dcdbe220f4d4eb14",
+    "code/method_registry.json": "76cdbc7c06fbe8a0872e7aa2fb2dfb06a92dcda42d937cf2eda02398def50c9d",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8.txt": "7d70b0ec61c55b9953640c9333a2145e70474fa720a3184e6eda056807b55f7c",
+    "deliverables/safevoc_poc_v1_1/prompts/few_shot_8_rag_3.txt": "8c7dde9254fc7590768ef8f980b88549e5f0ff3686a700d7d7485d431ebed490",
+    "deliverables/safevoc_poc_v1_1/prompts/zero_shot.txt": "5c92ddf90987833d5d8ef5f7c4ec1542a42e4692eee524b2f12cfc802b5aec51"
+  },
+  "llm_model_ids": {
+    "Kimi": "moonshotai/Kimi-K2.6",
+    "DeepSeek": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "Qwen": "Qwen/Qwen3.8-27B",
+    "Gemma": "google/gemma-4-31B-it"
+  },
+  "temperature": 0,
+  "retry": {
+    "additional_attempts_total_per_request": 1,
+    "sdk_retries": 0,
+    "allowed": [
+      "transient_connection_or_transfer_error",
+      "timeout",
+      "transient_server_or_rate_limit_response",
+      "json_parse_error"
+    ],
+    "disallowed": [
+      "incorrect_grade",
+      "evidence_quote_mismatch",
+      "invalid_rule_semantics",
+      "authentication_failure",
+      "invalid_model_or_request_configuration"
+    ],
+    "same_prompt_and_parameters": true,
+    "budget_check_before_each_attempt": true
+  },
+  "main_output_limit_rule": "validation_pilot_max_generation_tokens_times_2",
+  "main_output_limit_formula": "C = 2 * M, where M is maximum observed pilot generation tokens after truncation is resolved",
+  "llm_execution_state": "not_executed",
+  "llm_selection_scope": "validation_31_only",
+  "baseline_test_changes_llm_protocol": false,
+  "recorded_at": "2026-12-04T09:36:53.325225+00:00"
+}

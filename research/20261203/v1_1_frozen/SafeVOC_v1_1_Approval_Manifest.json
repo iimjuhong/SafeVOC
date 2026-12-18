@@ -1,0 +1,78 @@
+{
+  "approved_on": "2026-12-03",
+  "authority": "user explicit current message",
+  "approved_rules": [
+    "actual_numeric_speed_ge_80_kmh",
+    "actual_unintended_brake_intervention_at_high_speed_is_grade4",
+    "actual_vehicle_fire_is_grade4_regardless_occupancy",
+    "recall_delay_without_reported_symptoms_R1_ADMIN",
+    "hospital_visit_alone_does_not_establish_serious_injury"
+  ],
+  "approved_individual_changes": {
+    "145": {
+      "from": 4,
+      "to": 3
+    }
+  },
+  "not_implicitly_approved": [
+    "R4-PROPULSION",
+    "high_speed_unintended_acceleration_extension",
+    "R3-THERMAL",
+    "R3-EXPOSURE",
+    "R3-SIGNAL",
+    "all_other_proposed_scope_extensions"
+  ],
+  "grade4_before": [
+    1,
+    5,
+    6,
+    12,
+    13,
+    14,
+    23,
+    90,
+    117,
+    145
+  ],
+  "grade4_added": [
+    57,
+    67,
+    133,
+    150
+  ],
+  "grade4_removed": [
+    145
+  ],
+  "grade4_after": [
+    1,
+    5,
+    6,
+    12,
+    13,
+    14,
+    23,
+    57,
+    67,
+    90,
+    117,
+    133,
+    150
+  ],
+  "original_hashes": {
+    "research/20261203/SafeVOC_Development_50_Annotation.csv": "c55f4490f744837cebd45b4d4a49154df2da1907013b48f369e8fcd00f53f8d4",
+    "research/20261203/experiment_v1/SafeVOC_Rubric_v1_0_Frozen.md": "f9d04eaa459d4b1daa00ee8214439992382606c96a5a7312f5ea4fc33072dec8",
+    "research/20261203/experiment_v1/SafeVOC_Test_100_Blind_Review.csv": "36c7e2f024962930c3a3816508bade61cde3584e191a6572ebb3ec2b2c2d4ee6",
+    "research/20261203/v1_1_review/SafeVOC_Train_100_Original_AI_Draft_v1_0.csv": "be57245cd2a041a7a671fde9b4956fd649e524adecf5e13b73d38caa6cb1afea",
+    "research/20261203/v1_1_review/SafeVOC_Rubric_v1_1.md": "7404ee1b825ddac80dd47fdca42225e741e96a589693bc9dfac56a13ebadc4ca"
+  },
+  "test_labels_generated": false,
+  "original_files_overwritten": false,
+  "all_protected_hashes_unchanged": true,
+  "output_hashes": {
+    "SafeVOC_Rubric_v1_1_Frozen.md": "fd426ef5be002c848fe75723cfb0971cb025a87665b44425955e1c82f9efa287",
+    "SafeVOC_Grade4_Comparison.md": "c759a795874d0a32a71d2975a6ca1fdbd0b3f760d898cb23731254c6ced85827",
+    "SafeVOC_v1_1_Approved_Scope_150.csv": "691964a8cd473465dd60115f971f688a7c0a484d8ac8240e99bbc0c0a2798f74",
+    "SafeVOC_Grade4_Changes_v1_0_to_v1_1.csv": "b83f1f37eb7bdc72666fcb372e9e07ce0c9160dd3552873ade4d6fd76bba438f",
+    "SafeVOC_Grade4_Counts_v1_0_to_v1_1.csv": "57b5f7c6682a4092ba4e7ea2f56ec065ae7db36be9c3c0c1d14c9e3c4a25bdb9"
+  }
+}

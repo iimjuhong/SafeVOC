@@ -1,0 +1,254 @@
+﻿dataset,review_order,quote_index,quote,exact_substring
+train,51,1,Car literally DIED while driving. Went from normal speed to 12mph to 6mph to dead.,True
+train,52,1,the car lost power and shut off without warning on the road,True
+train,53,1,Mechanic said there was a fault in the hi pressure fuel injectors that’s causing the engine to run rich,True
+train,54,1,my brake light illuminated on my dashboard indicating me to hit the brake,True
+train,54,2,There was nothing directly in front of me,True
+train,55,1,Coolant bypass valve not functioning and needs to be repaired.,True
+train,56,1,My vehicle could no longer charge on AC power (level 1 or level 2),True
+train,57,1,Driving on the interstate going about 60mph with no one in front of me or behind me and the car brakes by itself.,True
+train,58,1,My car shuts off after getting gas . Car doesn’t start for 20 mins. Coolant is leaking .,True
+train,59,1,"it's really lagging any power, need push accelerator all the way down to get any power",True
+train,60,1,stopped working and show as locked even if it is in fact unlocked,True
+train,61,1,SUPPLEMENTAL RESTRAINT LIGHT KEEPS COMING ON & OFF.,True
+train,62,1,Issues with home charging at 40 amps port heats up and stops charging.,True
+train,63,1,I was traveling 75mph on a major highway with a semi behind me,True
+train,63,2,The car stopped accelerating and I was unable to resume driving. I was forced to coast to a stop on the side of the highway.,True
+train,64,1,"While driving my IONIQ 5 it flashed a power limited warning, went into turtle mode, and then experienced a total loss of power.",True
+train,65,1,"the vehicle occasionally failed to start, and all four door latches failed to unlock while using the key fob",True
+train,66,1,ALL OF A SUDDEN THE CAR ROLLED BACKWARDS,True
+train,66,2,I WENT TO THE HOSPITAL BECAUSE I HURT MY LEG,True
+train,67,1,I WAS DRIVING ON THE HIGHWAY GOING 65 MPH AND ALL OF A SUDDEN MY CAR BRAKES CAME ON WHILE I STILL HAD MY FOOT ON THE GAS PEDAL.,True
+train,68,1,the vehicle lost power while driving and required a tow,True
+train,69,1,"Charging port overheats when charging at rated amperage on a level 2 charger, causing charging to stop repeatedly.",True
+train,70,1,I was traveling down the road and heard something that sounded like a gun shot.,True
+train,70,2,the sunroof was shattered in pieces,True
+train,71,1,REAR TIRE BRAKES STARTED MAKING A SCREECHING NOISE,True
+train,72,1,the air conditioning drain hose that leaked water into the bottom of the inside of the car,True
+train,72,2,"It caused me headaches, sinus infections, and aggravated my asthma.",True
+train,73,1,"black marks on outlets requiring an electrician to replace, black marks on the charger plug, and most recently, threw a breaker on our home electrical panel",True
+train,74,1,on two separate occasions the car has drained the 12V battery while parked,True
+train,75,1,a massive oil leak formed at the valve cover causing oil to cover my engine bay and exhaust causing a burning smell,True
+train,76,1,the liner does slide easily around as there is no way to attach it to the regular carpet,True
+train,77,1,Car died due to 12v battery failure due to ICCU not working properly in Oct 2023.,True
+train,77,2,"Oct 2025, car dies again due to 12v battery failure to to ICCU.",True
+train,78,1,Supplemental Restraint System Issue warning light illuminated on dash board.,True
+train,78,2,dealer diagnosed to be bad air bag sensor,True
+train,79,1,When trying to accelerate the car does not shift into gears correctly and there is hesitance and delay.,True
+train,79,2,Have issues merging on highway and regular traffic due to hesitance and delay.,True
+train,80,1,my automatic break light came on and beeped as I was driving down the highway. There was nothing in front of me.,True
+train,81,1,felt sudden drop in vehicle speed. Had to press hard the acceleration pedal to avoid any collision from behind.,True
+train,82,1,The car lost power while driving and an electrical warning was displayed on the screen.,True
+train,83,1,my moon roof glass exploded,True
+train,83,2,Glass rained down in the car.,True
+train,84,1,The contact had not experienced a failure.,True
+train,85,1,The car has a blown head gasket at 72k miles the odometer.,True
+train,85,2,it also has a bad fuel pump,True
+train,86,1,THERE HAS BEEN A RECALL ON MY CAR SINCE JANUARY,True
+train,86,2,CANNOT GIVE A ETA FOR THE REPLACEMENT PART,True
+train,87,1,"the air bag warning light illuminated, and disappeared and reappeared approximately three weeks later",True
+train,87,2,determined that the air bag needed to be replaced,True
+train,88,1,"High pressure fuel pump failed at 100,000 miles cause the vehicle to lose power.",True
+train,89,1,resulting in extreme vibrations (similar to a severely unbalanced tire) approaching and at highway speeds making vehicle difficult to control,True
+train,90,1,I WAS ON MY WAY TO THE DEALERSHIP ON THE HIGHWAY WHEN THE CAR WAS PULLING TO THE RIGHT LANE TOWARDS TRAFFIC AND I WAS PULLING TO THE LEFT AND HIT THE JERSEY BARRIER AND SPIN THE CAR AROUND.,True
+train,91,1,"The ICCU unit failed, making this electric vehicle unchargeable and therefore undriveable.",True
+train,92,1,"Engine dies and/or surges under load at cruise speeds, sometimes dies at idle. Engine shuts down merging onto highway.",True
+train,93,1,"On December 21, 2023, American Honda Motor Co., Inc. publicly announced a voluntary safety recall",True
+train,94,1,"the car suddenly dropped into ""Limp Mode"" with an immediate loss of acceleration while in active traffic",True
+train,95,1,I was driving up a 6% hill on a four lane road at 65 MPH with the cruise control active.,True
+train,95,2,"By the time I was able to get to the right lane and off the freeway, I was doing less than 20 MPH.",True
+train,95,3,I could not determine if the cruise control was active or not because the indicator was blocked by errors,True
+train,96,1,Suddenly engine roared and car would not stop even with my foot firmly on the brake until it hit a pole.,True
+train,97,1,The power gave out close to the service center and the car moved really slowly.,True
+train,98,1,"despite repeated visits to Toyota dealerships, I have been informed each time that the required remedy is not yet available",True
+train,99,1,Car lost propulsion in the middle of the road,True
+train,100,1,Side view mirror cover (passenger side) has been deformed to an extent that a slight hand touch or push detaches it from the vehicle body,True
+train,101,1,My dealer says Toyota has not provided them with the part (s) to fix the problem,True
+train,102,1,"When I tried to charge again, the breaker tripped.",True
+train,102,2,I was also able to drive the car to the dealer with no issues at all.,True
+train,103,1,I was charging the vehicle and it quit.,True
+train,104,1,my 2022 Hyundai Ioniq 5 with 49000 miles was warming up in the driveway,True
+train,104,2,The vehicle lost power to accelerate and could not be driven effectively.,True
+train,105,1,I lost control of the vehicle in the middle of traffic due to the loss of electrical power.,True
+train,106,1,"they said that ""A remedy is still not available""",True
+train,107,1,Blown Head Gasket. This caused major cost in repairs and going without a vehicle,True
+train,108,1,Intergrated Charging Control Unit has failed.,True
+train,109,1,"The braking system still functioned, but all electronic features were disabled by the car and braking involved a lot of force on the brake pedal to get the car to stop.",True
+train,110,1,"There several blind spots in this car, had a car accident due to blind spot.",True
+train,111,1,The contact had not experienced a failure.,True
+train,112,1,ENGINE JERKS. BRAKES GO DOWN FAR. ENGINE SMELLS OF COOLANT.,True
+train,113,1,Brake warning flash and randomly slam on the brakes without the I touching the brake pedal.,True
+train,114,1,"As her father exited the vehicle with the gear shifter in the park(P)position, the vehicle accelerated on its own into his garage.",True
+train,115,1,the vehicle decelerated from 65 MPH to 15 MPH before abruptly stopping,True
+train,116,1,"the brake light illuminated on my dashboard for me to hit the break, like something was in front of me and there wasn’t anything in front of me",True
+train,117,1,I rear ended a stopped tractor pulling a hay baler at 50 mph.,True
+train,117,2,May airbags did not deploy. I sufferered a broken hand as a result of the impact.,True
+train,118,1,THERE WAS WATER POOLING IN THE BACK PASSENGER SEAT UNDER THE WEATHERTEC FLOOR MAT,True
+train,119,1,It has done this on slower roads where the speed limit is 40 mph and under but it will actually brake the car and I have had cars behind me when this happens.,True
+train,120,1,"While driving at a steady speed on the highway, my 2020 Toyota Camry unexpectedly shifted gears on its own.",True
+train,121,1,ALL OF A SUDDEN THE CAR ROLLED BACKWARDS,True
+train,121,2,I WENT TO THE HOSPITAL BECAUSE I HURT MY LEG,True
+train,122,1,"the message ""Service Brakes"" was intermittently illuminated",True
+train,122,2,determined that the brake booster was faulty and needed to be replaced,True
+train,123,1,"while driving approximately 65 MPH, the vehicle lost motive power",True
+train,123,2,The contact was able to pull over when the vehicle stalled.,True
+train,123,3,The contact stated that the vehicle was unable to exceed 15 MPH.,True
+train,124,1,Transmission,True
+train,125,1,The entire system began shutting down in the middle of the road. I managed to pull over before the car completely shut off.,True
+train,126,1,"while driving 5 MPH and attempting to make a left turn, the vehicle unexpectedly stopped, and the brake pedal was depressed while the vehicle was entering ongoing traffic",True
+train,127,1,"while the vehicle was parked in a parking garage, the vehicle rolled away and crashed into a wall",True
+train,128,1,Reduced engine power Lane departure alert system suspended Pre-collision system Secondary collision brake system,True
+train,129,1,"so the car did a hard brake of its own, it jerked me the driver I had a sore neck and upper back area for a day",True
+train,130,1,"the driver assists cruise control system, emergency brakes system, collision prevention system, and electrical steering assist all failed at the same time",True
+train,131,1,The built in heater for my steering wheel is making the steering wheel smoke.,True
+train,132,1,"the brakes independently activated, and the transmission independently shifted into neutral",True
+train,133,1,while driving at 80 MPH the contact was pressing on the brakes while approaching a red light. The contact stated the vehicle would not stop,True
+train,134,1,As I drove to the dealer my breaks became steadily lighter and lighter with the manual break even clicking at times. My breaking distance was doubled,True
+train,135,1,the braking system started malfunctioning by giving me limited braking power and throwing a bunch of lights on the dash along with sudden loss of acceleration,True
+train,136,1,ELECTRIC POWER STEERING SYSTEM WARNING LIGHT WAS ON AND THE CAR BATTERY WAS COMPLETELY DRAINED. CAR WAS STOPPED,True
+train,137,1,THE AUTOMATIC BRAKING SYSTEM WAS ACTIVATED WHEN I WAS DRIVING ~40MPH ON A STRAIGHT HIGHWAY UNDER CLEAR WEATHER CONDITIONS WITH NO CARS IN FRONT OF ME.,True
+train,138,1,Sticky steering wheel at highway speed 70mph and when you put enough force to make it turn it jerks and you have to over correct it,True
+train,139,1,Rear ended another car accelerating from a stop light (low speed). Forward collision warning did not activate. Auto braking did not activate.,True
+train,140,1,Brake lights do not illuminate in 1 pedal driving unless accelerator pedal is fully released.,True
+train,141,1,the brake warning flashed and then the car braked on its own,True
+train,142,1,Driver side window spontaneously exploded while driving 70 mph on the toll.,True
+train,143,1,"Loud, audible grinding noise when braking, usually in reverse.",True
+train,144,1,"The car accelerated even with my foot on the brake, jumped a curb and was stopped with above ground tree roots.",True
+train,145,1,Driving on a two lane highway suburban area - 40 miles per hour,True
+train,145,2,"Suddenly without warning and knowing my foot is on the accelerator, the car brakes to a complete stop with no foot on the brake pedal!",True
+train,146,1,IT FEELS LIKE IT DOESN'T RESPOND RIGHT AWAY,True
+train,146,2,"WHEN I APPLY PRESSURE TO THE BRAKE, THE MOTION OF THE CAR RUSH FORWARD AND SLIDE DOWN BEFORE IT RESPONDS CORRECTLY",True
+train,147,1,The car brake by itself with no obstacles in the way,True
+train,148,1,THE VEHICLES BRAKING SYSTEM CAUSES WARPED ROTERS AT VERY LOW MILEAGE.,True
+train,148,2,"CAUSES VEHICLE SHAKING, DRIVER DISTRACTION, AND INCREASED STOPPING DISTANCE",True
+train,149,1,Vehicle parked and unattended. Shifter control unit failed and vehicle rolled away.,True
+train,150,1,"following a short drive, the vehicle was parked on the street",True
+train,150,2,The fire department was called by a third party and extinguished the flames.,True
+test,151,1,THE car dash board flashed a message: STOP IMMEDIATELY. CHECK THE ELECTRICAL SYSTEM. I drove 1 mile home,True
+test,151,2,When the tow truck arrived the car battery was totally dead.,True
+test,152,1,Fuel injector began failing resulting in a loss of engine power.,True
+test,153,1,all the lights on my dashboard turned on including the check engine light,True
+test,154,1,while driving the flashing check engine light had illuminated and the vehicle did not accelerate past 40 MPH,True
+test,155,1,my vehicle has been at authorized Hyundai dealerships since July 2025 and remained undiagnosed and unrepaired for over three months,True
+test,156,1,Engine coolant bypass valve,True
+test,157,1,The Supplemental Restraint System Problem message along with the airbag light comes and goes on my dash randomly.,True
+test,158,1,I've been noticing a whining sound whenever accelerating.,True
+test,159,1,This car brakes while we are driving while there is nothing in front.,True
+test,160,1,"while exiting the vehicle, the vehicle started to roll backward",True
+test,160,2,"the vehicle was still in park(P); however, when the brake pedal was released, the vehicle started rolling away again",True
+test,161,1,Within 1/4 block the error code was flashing red and a warning was given to pull over and stop. Since I was only a block away I made it back home.,True
+test,162,1,they refused to set me an appointment to fix this safety issue,True
+test,163,1,Car has a fuel pump or fuel system and Central Florida Toyota has not fixed it,True
+test,164,1,The transmission is premature wearing due to excessive heat causing pump to overheat,True
+test,165,1,most all the lighted problems that could occur with an old vehicle lit up like a Christmas tree on the dashboard,True
+test,165,2,they seemed to work fine,True
+test,166,1,"While driving vehicle, all of a sudden, the vehicle will slow down, lose power, even while using cruise control set to a specific speed.",True
+test,167,1,the wheel will not turn even the slightest without some force which causes you to overcorrect,True
+test,168,1,The vehicle reported problem in the middle of the driving and completely slowed down to below 25Miles before and came to grinding halt.,True
+test,169,1,the air conditioner smells moldy,True
+test,169,2,it has triggered my asthma,True
+test,170,1,"while driving 25 MPH, the vehicle began to shudder. The contact stated that several unknown warning lights were illuminated.",True
+test,171,1,Car intermittently stops charging using a level two charger.,True
+test,172,1,"My vehicle’s ICCU failed resulting in my 12v battery suddenly, and without warning, fail. Leaving me stranded.",True
+test,173,1,My dash constantly makes this buzzing sound coming around the center of the dash.,True
+test,174,1,"WHEN ACCELERATING FROM THE LIGHT, MY CAR LOST POWER AND THE ACCELERATOR DID NOT WORK.",True
+test,175,1,ICCU failed and my car will not charge.,True
+test,176,1,"This occurred on the interstate. During this event, the vehicle rapidly decelerated from 70 mph to 65 mph without the ability of the driver to intervene or take back control of the vehicle.",True
+test,177,1,Error messages of electrical problems and shortly went complete dead.,True
+test,177,2,the failure occurred when pulling away from parking,True
+test,178,1,"while driving at 35 MPH, several warning lights illuminated",True
+test,179,1,Seat weight sensor failure resuling in the illumination of the SRS warning indicator,True
+test,180,1,This error prevents all Toyota Remote Connect features from functioning,True
+test,180,2,Safety Connect (SOS/emergency services) is also rendered inoperative when the DCM fails,True
+test,181,1,NOW MY AUDIO ENTERTAINMENT SYSTEM EMTINE 3.0 WILL NOT WORK,True
+test,182,1,FOR THE IMMEDIATE TIME I DISCONNECT THE BATTERY CABLE WHEN NOT GOING TO USE THE CARE FOR 4 OR 5 DAYS,True
+test,183,1,"FREQUENTLY, AT RANDOM TIMES, THE CAR WON'T START",True
+test,184,1,ICCU failure 5 days ago. Needs to be replaced and the part is on backorder.,True
+test,185,1,Out side of charlotte North Carolina,True
+test,186,1,CVT belt prematurely broke causing transmission failure,True
+test,187,1,the car suddenly dropped from 45 mph to 20 and would not accelerate (I was almost rear ended by a bus),True
+test,188,1,All the lights coming on on the dash,True
+test,189,1,rendered the vehicle inoperable and required towing to the dealer,True
+test,189,2,Warning messages and drivability issues appeared prior to the failure.,True
+test,190,1,Unknown. It just happened in November,True
+test,191,1,when I was driving that the power seemed to decrease and I was unable to accelerate and drove about 2 miles on mostly city streets at about 20 miles per hour,True
+test,192,1,the vehicle experienced phantom braking twice,True
+test,192,2,the failure had occurred while driving on the expressway,True
+test,192,3,The vehicle also failed to accelerate as intended while depressing the accelerator pedal.,True
+test,193,1,I LOOKED BACK AND SAW THE CAR DROVE FORWARD AND COLLIDED WITH THE STORE FRONT.,True
+test,194,1,sudden loss of engine power while driving,True
+test,194,2,The accelerator sometimes becomes unresponsive until I pull over,True
+test,195,1,The contact had not experienced a failure.,True
+test,196,1,"Battery is drained without cause, especially if car is park for 3 days or more.",True
+test,197,1,There has been no incident with my vehicle,True
+test,198,1,The car's automatic emergency breaking activates randomly when there are no objects in front of it.,True
+test,198,2,the car is often driving full speed when this happens,True
+test,199,1,So neither my wife or I noticed an engine service light.,True
+test,200,1,THE CAR WOULDN'T UNLOCK THROUGH MY KEY FOB.,True
+test,200,2,"THE BATTERY SEEMED DEAD, NONE OF THE ELECTRICALS AND ELECTRONIC RESPONDED.",True
+test,201,1,Instrument cluster screen continuously resets itself while driving. Speedometer and safety warnings not available.,True
+test,202,1,"the vehicle suffers from sudden loss of power, especially during acceleration and highway merging",True
+test,203,1,When I exited onto a city street I realized I had lost normal acceleration and could not go above 25mph.,True
+test,204,1,it just blew our panel breaker and would no longer AC charge,True
+test,204,2,while we could drive the car,True
+test,205,1,The seat belt malfunctioned,True
+test,206,1,Automatic 45mph to zero breaking with no cars or objects in sight.,True
+test,207,1,"while driving 70 mph while attempting to pass another vehicle, the check engine warning light was illuminated and the vehicle went into limp mode",True
+test,207,2,The contact was able to exit the highway and park safely.,True
+test,208,1,All dashboard lights came on and car lost speed while I was driving on the freeway in traffic.I couldn't even use emergency lights.,True
+test,209,1,"the air bag warning light illuminated, and the message ""Supplemental Restraint System"" was displayed",True
+test,209,2,the passenger’s side air bag sensor needed to be replaced,True
+test,210,1,They were going 40 MPH and there is severe damage to the front of the vehicle.,True
+test,210,2,Not one air bag deployed.,True
+test,211,1,"while driving at an undisclosed speed, the vehicle went into LIMP Mode",True
+test,212,1,WHEN I STARTED TO GO AGAIN MY CAR WOULD BARELY MOVE.,True
+test,212,2,I WAS NOT ABLE TO DRIVE THE CAR ABOVE 20 MILES PER HOUR.,True
+test,213,1,The airbags also failed to deploy during the crash.,True
+test,213,2,"the Body Control Module (BCM), forward collision radar system, braking assist, and Vehicle Stability Assist (VSI) all failed to activate",True
+test,214,1,"As of today, nearly six months later, no remedy has been issued by Toyota.",True
+test,215,1,"This occurred on the interstate. During this event, the vehicle rapidly decelerated from 70 mph to 55 mph without the ability of the driver to intervene or take back control of the vehicle.",True
+test,216,1,Car just started jerking and eventually stopped.,True
+test,217,1,HARD TO DRIVE THE VEHICLE STRAIGHT WHILE AT HIGHWAY SPEEDS.,True
+test,218,1,without reason the car breaks putting my life in danger and my family,True
+test,219,1,"WHILE DRIVING AT 65 MPH, WHEN ANOTHER DRIVER INFORMED HIM THE VEHICLE HAD SMOKE EXITING UNDER OF THE VEHICLE",True
+test,219,2,THE CONTACT STATED HE SAW FIRE UNDER THE VEHICLE AND IT WAS COVERED IN SMOKE RAPIDLY.,True
+test,220,1,the car was unable to move just before I was about to turn into an intersection,True
+test,220,2,The car behaved as if there was no power steering but the car still jerked the wheel around,True
+test,221,1,"the car suddenly lurched forward, with her foot Still on the brake, and smashed into a 2' high decorative wall",True
+test,222,1,it stalled in the road and almost caused an accident on a major highway,True
+test,223,1,"Check engine, tire pressure, battery and every other light on the dashboard",True
+test,224,1,I was on the freeway and went into limp mode and almost got into a traffic accident.,True
+test,225,1,"when you decelerate using one pedal, which is a fairly aggressive deceleration, the brake lights do not come on",True
+test,225,2,I was almost rear-ended today,True
+test,226,1,"LKA, cruise control, parking brake light, TPMS, traction control, and engine light.",True
+test,227,1,The car all of a sudden braked very hard,True
+test,227,2,"I have severe whiplash, a major headache, backache",True
+test,228,1,"a noise, something like ""click,"" comes from the rear passenger wheel house. Then, the brakes feel somewhat slippery.",True
+test,229,1,"while driving at 40 MPH, the airbags deployed without incident and without warning",True
+test,229,2,"she sought medical treatment for a shattered sternum, a broken right thumb, and a hematoma on her left leg",True
+test,230,1,I noticed a loud grinding noise and reduced braking power,True
+test,231,1,While driving the car just shut-off in the middle of the road.,True
+test,232,1,started slowing down in the middleman of the road,True
+test,233,1,"Upon accelerator input, the parking brake did not release, and the vehicle delivered propulsion torque overcoming the parking brake.",True
+test,233,2,which was only effectively indicated by a smell and smoke emitted from the rear wheel wells,True
+test,234,1,INADVERTENTLY FORGOT TO PUT THE CAR IN PARK,True
+test,234,2,FRACTURING IT IN TWO PLACES REQUIRING ME TO BE WHEELCHAIR BOUND AND NON-WEIGHT BEARING FOR 8 WEEKS,True
+test,235,1,This morning I tried to start my car going to work but suddenly all brake related warning signs came off. My card still not starting the engine.,True
+test,236,1,The vehicle keeps braking automatically with nothing in front of me,True
+test,237,1,it will phantom break when there is nothing in front of it going down the highway 5060 miles an hour,True
+test,238,1,Multiple times while driving the emergency braking has engaged briefly.,True
+test,238,2,it does it on highways and the interstate,True
+test,239,1,electrical misfiring that causes the car to shut off and flashing a brake warning message,True
+test,240,1,ELECTRICAL PROBLEM CAUSING BREAKS TO SUDDENLY STOP.,True
+test,241,1,"FOLLOWING A COLLISION, THE VEHICLE CAUGHT FIRE RESULTING IN OPERATOR DEATH",True
+test,242,1,"Unknown. Not sure is the alignment, or steering wheel.",True
+test,243,1,The air bags failed to deploy and the seat belts failed to engage.,True
+test,243,2,"As a result, the contact had undergone left shoulder surgery.",True
+test,244,1,"between 30 seconds to a minute after the car is in park, the brake disengage. When you go to set it manually after it disengage, it will still disengage.",True
+test,245,1,This vehicle's brake lights do not come on when using regenerative braking.,True
+test,246,1,Lights all came on at once while traveling and highway. Car jerking.,True
+test,247,1,"Upon attempting to plug the vehicle in, active electrical arcing and physical sparks emanated from the high-voltage architecture.",True
+test,248,1,"while driving at an undisclosed speed, the parking brake light was illuminated",True
+test,249,1,the vehicle unintendedly accelerated in reverse,True
+test,249,2,"the vehicle accelerated independently again, causing the contact to crash into the rear of the vehicle in front",True
+test,250,1,ABS or All wheel Drive did not seem to work while driving on a Highway,True

@@ -1,0 +1,891 @@
+{
+  "scope": "baseline_post_hoc",
+  "baseline_analysis": "사후 계산",
+  "validation": {
+    "thresholds": {
+      "M01": 0.5061683029857438,
+      "M02": 0.5261247040358354,
+      "M03": 0.5270118713378906
+    },
+    "validation_metrics": {
+      "M01:A": {
+        "grade4_recall": {
+          "hits": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "high_risk_recall": {
+          "hits": 18,
+          "n": 19,
+          "value": 0.9473684210526315,
+          "ci95": [
+            0.7536126883310121,
+            0.9906480059376996
+          ]
+        },
+        "flag_rate": {
+          "hits": 24,
+          "n": 31,
+          "value": 0.7741935483870968
+        },
+        "false_alarm_rate": {
+          "hits": 6,
+          "n": 12,
+          "value": 0.5
+        },
+        "reviews_per_100": 77.41935483870968
+      },
+      "M01:S": {
+        "grade4_recall": {
+          "hits": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "high_risk_recall": {
+          "hits": 13,
+          "n": 19,
+          "value": 0.6842105263157895,
+          "ci95": [
+            0.4601040767532748,
+            0.8463562091220772
+          ]
+        },
+        "flag_rate": {
+          "hits": 15,
+          "n": 31,
+          "value": 0.4838709677419355
+        },
+        "false_alarm_rate": {
+          "hits": 2,
+          "n": 12,
+          "value": 0.16666666666666666
+        },
+        "reviews_per_100": 48.38709677419355
+      },
+      "M02:A": {
+        "grade4_recall": {
+          "hits": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "high_risk_recall": {
+          "hits": 19,
+          "n": 19,
+          "value": 1.0,
+          "ci95": [
+            0.831820775947384,
+            1.0
+          ]
+        },
+        "flag_rate": {
+          "hits": 27,
+          "n": 31,
+          "value": 0.8709677419354839
+        },
+        "false_alarm_rate": {
+          "hits": 8,
+          "n": 12,
+          "value": 0.6666666666666666
+        },
+        "reviews_per_100": 87.09677419354838
+      },
+      "M02:S": {
+        "grade4_recall": {
+          "hits": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "high_risk_recall": {
+          "hits": 14,
+          "n": 19,
+          "value": 0.7368421052631579,
+          "ci95": [
+            0.5120844910218489,
+            0.881935876532175
+          ]
+        },
+        "flag_rate": {
+          "hits": 17,
+          "n": 31,
+          "value": 0.5483870967741935
+        },
+        "false_alarm_rate": {
+          "hits": 3,
+          "n": 12,
+          "value": 0.25
+        },
+        "reviews_per_100": 54.83870967741935
+      },
+      "M03:A": {
+        "grade4_recall": {
+          "hits": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "high_risk_recall": {
+          "hits": 15,
+          "n": 19,
+          "value": 0.7894736842105263,
+          "ci95": [
+            0.5666572155618584,
+            0.9149232336708376
+          ]
+        },
+        "flag_rate": {
+          "hits": 22,
+          "n": 31,
+          "value": 0.7096774193548387
+        },
+        "false_alarm_rate": {
+          "hits": 7,
+          "n": 12,
+          "value": 0.5833333333333334
+        },
+        "reviews_per_100": 70.96774193548387
+      },
+      "M03:S": {
+        "grade4_recall": {
+          "hits": 5,
+          "n": 5,
+          "value": 1.0,
+          "ci95": [
+            0.5655175352168255,
+            1.0
+          ]
+        },
+        "high_risk_recall": {
+          "hits": 15,
+          "n": 19,
+          "value": 0.7894736842105263,
+          "ci95": [
+            0.5666572155618584,
+            0.9149232336708376
+          ]
+        },
+        "flag_rate": {
+          "hits": 19,
+          "n": 31,
+          "value": 0.6129032258064516
+        },
+        "false_alarm_rate": {
+          "hits": 4,
+          "n": 12,
+          "value": 0.3333333333333333
+        },
+        "reviews_per_100": 61.29032258064516
+      }
+    },
+    "selected": {
+      "method_id": "M01",
+      "rule": "S",
+      "validation_grade4_100_percent": true
+    },
+    "computed_at": "2026-12-11T09:45:58.190699+00:00",
+    "addendum_sha256": "1e712aa8bfde56aee79ec61a9e5439f32e242dcda73481b6403f13ed35567bcb",
+    "source_partial_lock_sha256": "94103c73a7d4296cafab38d4231e5d14125c8ba3b5243e6fe63d69424cfeae3b",
+    "bert_scoring_device": "mps"
+  },
+  "cohorts": {
+    "test_main": {
+      "supplementary": false,
+      "n": 73,
+      "metrics": {
+        "M01:A": {
+          "grade4_recall": {
+            "hits": 7,
+            "n": 9,
+            "value": 0.7777777777777778,
+            "ci95": [
+              0.452588969106989,
+              0.9367748928821532
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 39,
+            "n": 45,
+            "value": 0.8666666666666667,
+            "ci95": [
+              0.7382269817382293,
+              0.9374285125243192
+            ]
+          },
+          "flag_rate": {
+            "hits": 52,
+            "n": 73,
+            "value": 0.7123287671232876
+          },
+          "false_alarm_rate": {
+            "hits": 13,
+            "n": 28,
+            "value": 0.4642857142857143
+          },
+          "reviews_per_100": 71.23287671232876
+        },
+        "M01:S": {
+          "grade4_recall": {
+            "hits": 5,
+            "n": 9,
+            "value": 0.5555555555555556,
+            "ci95": [
+              0.26665129349549316,
+              0.8112214789023353
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 26,
+            "n": 45,
+            "value": 0.5777777777777777,
+            "ci95": [
+              0.4330078870920314,
+              0.7103129753272969
+            ]
+          },
+          "flag_rate": {
+            "hits": 34,
+            "n": 73,
+            "value": 0.4657534246575342
+          },
+          "false_alarm_rate": {
+            "hits": 8,
+            "n": 28,
+            "value": 0.2857142857142857
+          },
+          "reviews_per_100": 46.57534246575342
+        },
+        "M02:A": {
+          "grade4_recall": {
+            "hits": 8,
+            "n": 9,
+            "value": 0.8888888888888888,
+            "ci95": [
+              0.565000294423344,
+              0.980109112361455
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 43,
+            "n": 45,
+            "value": 0.9555555555555556,
+            "ci95": [
+              0.851724892305644,
+              0.9877258732932801
+            ]
+          },
+          "flag_rate": {
+            "hits": 63,
+            "n": 73,
+            "value": 0.863013698630137
+          },
+          "false_alarm_rate": {
+            "hits": 20,
+            "n": 28,
+            "value": 0.7142857142857143
+          },
+          "reviews_per_100": 86.3013698630137
+        },
+        "M02:S": {
+          "grade4_recall": {
+            "hits": 6,
+            "n": 9,
+            "value": 0.6666666666666666,
+            "ci95": [
+              0.3542021355803963,
+              0.879416181613089
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 32,
+            "n": 45,
+            "value": 0.7111111111111111,
+            "ci95": [
+              0.5663145942523844,
+              0.8226991751715074
+            ]
+          },
+          "flag_rate": {
+            "hits": 39,
+            "n": 73,
+            "value": 0.5342465753424658
+          },
+          "false_alarm_rate": {
+            "hits": 7,
+            "n": 28,
+            "value": 0.25
+          },
+          "reviews_per_100": 53.42465753424658
+        },
+        "M03:A": {
+          "grade4_recall": {
+            "hits": 8,
+            "n": 9,
+            "value": 0.8888888888888888,
+            "ci95": [
+              0.565000294423344,
+              0.980109112361455
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 39,
+            "n": 45,
+            "value": 0.8666666666666667,
+            "ci95": [
+              0.7382269817382293,
+              0.9374285125243192
+            ]
+          },
+          "flag_rate": {
+            "hits": 52,
+            "n": 73,
+            "value": 0.7123287671232876
+          },
+          "false_alarm_rate": {
+            "hits": 13,
+            "n": 28,
+            "value": 0.4642857142857143
+          },
+          "reviews_per_100": 71.23287671232876
+        },
+        "M03:S": {
+          "grade4_recall": {
+            "hits": 8,
+            "n": 9,
+            "value": 0.8888888888888888,
+            "ci95": [
+              0.565000294423344,
+              0.980109112361455
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 38,
+            "n": 45,
+            "value": 0.8444444444444444,
+            "ci95": [
+              0.7121609112760374,
+              0.9225457651524174
+            ]
+          },
+          "flag_rate": {
+            "hits": 44,
+            "n": 73,
+            "value": 0.6027397260273972
+          },
+          "false_alarm_rate": {
+            "hits": 6,
+            "n": 28,
+            "value": 0.21428571428571427
+          },
+          "reviews_per_100": 60.273972602739725
+        }
+      },
+      "daily_review_scenarios": {
+        "label": "측정값이 아니라 시나리오 계산",
+        "rows": [
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.05,
+            "expected_reviews_per_day": 30.03174603174603
+          },
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.1,
+            "expected_reviews_per_day": 31.492063492063487
+          },
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.2,
+            "expected_reviews_per_day": 34.41269841269841
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.05,
+            "expected_reviews_per_day": 300.3174603174603
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.1,
+            "expected_reviews_per_day": 314.9206349206349
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.2,
+            "expected_reviews_per_day": 344.1269841269841
+          }
+        ]
+      }
+    },
+    "test_ext": {
+      "supplementary": false,
+      "n": 78,
+      "metrics": {
+        "M01:A": {
+          "grade4_recall": {
+            "hits": 15,
+            "n": 16,
+            "value": 0.9375,
+            "ci95": [
+              0.7167126242970108,
+              0.9888806552353575
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 38,
+            "n": 42,
+            "value": 0.9047619047619048,
+            "ci95": [
+              0.7793489419142898,
+              0.9623377511944262
+            ]
+          },
+          "flag_rate": {
+            "hits": 50,
+            "n": 78,
+            "value": 0.6410256410256411
+          },
+          "false_alarm_rate": {
+            "hits": 12,
+            "n": 36,
+            "value": 0.3333333333333333
+          },
+          "reviews_per_100": 64.1025641025641
+        },
+        "M01:S": {
+          "grade4_recall": {
+            "hits": 13,
+            "n": 16,
+            "value": 0.8125,
+            "ci95": [
+              0.5699111903802587,
+              0.9340840092857186
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 27,
+            "n": 42,
+            "value": 0.6428571428571429,
+            "ci95": [
+              0.4916636571945582,
+              0.7701081168438123
+            ]
+          },
+          "flag_rate": {
+            "hits": 37,
+            "n": 78,
+            "value": 0.47435897435897434
+          },
+          "false_alarm_rate": {
+            "hits": 10,
+            "n": 36,
+            "value": 0.2777777777777778
+          },
+          "reviews_per_100": 47.43589743589743
+        },
+        "M02:A": {
+          "grade4_recall": {
+            "hits": 16,
+            "n": 16,
+            "value": 1.0,
+            "ci95": [
+              0.8063923194655636,
+              1.0
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 41,
+            "n": 42,
+            "value": 0.9761904761904762,
+            "ci95": [
+              0.8767879842623336,
+              0.9957845958655676
+            ]
+          },
+          "flag_rate": {
+            "hits": 66,
+            "n": 78,
+            "value": 0.8461538461538461
+          },
+          "false_alarm_rate": {
+            "hits": 25,
+            "n": 36,
+            "value": 0.6944444444444444
+          },
+          "reviews_per_100": 84.61538461538461
+        },
+        "M02:S": {
+          "grade4_recall": {
+            "hits": 9,
+            "n": 16,
+            "value": 0.5625,
+            "ci95": [
+              0.3317855639881191,
+              0.7690134759450764
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 30,
+            "n": 42,
+            "value": 0.7142857142857143,
+            "ci95": [
+              0.5643279073180464,
+              0.8283297537395092
+            ]
+          },
+          "flag_rate": {
+            "hits": 39,
+            "n": 78,
+            "value": 0.5
+          },
+          "false_alarm_rate": {
+            "hits": 9,
+            "n": 36,
+            "value": 0.25
+          },
+          "reviews_per_100": 50.0
+        },
+        "M03:A": {
+          "grade4_recall": {
+            "hits": 15,
+            "n": 16,
+            "value": 0.9375,
+            "ci95": [
+              0.7167126242970108,
+              0.9888806552353575
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 37,
+            "n": 42,
+            "value": 0.8809523809523809,
+            "ci95": [
+              0.7499960973799032,
+              0.9480619667224176
+            ]
+          },
+          "flag_rate": {
+            "hits": 49,
+            "n": 78,
+            "value": 0.6282051282051282
+          },
+          "false_alarm_rate": {
+            "hits": 12,
+            "n": 36,
+            "value": 0.3333333333333333
+          },
+          "reviews_per_100": 62.82051282051282
+        },
+        "M03:S": {
+          "grade4_recall": {
+            "hits": 15,
+            "n": 16,
+            "value": 0.9375,
+            "ci95": [
+              0.7167126242970108,
+              0.9888806552353575
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 35,
+            "n": 42,
+            "value": 0.8333333333333334,
+            "ci95": [
+              0.6939599725535116,
+              0.9168408335360193
+            ]
+          },
+          "flag_rate": {
+            "hits": 44,
+            "n": 78,
+            "value": 0.5641025641025641
+          },
+          "false_alarm_rate": {
+            "hits": 9,
+            "n": 36,
+            "value": 0.25
+          },
+          "reviews_per_100": 56.41025641025641
+        }
+      },
+      "daily_review_scenarios": {
+        "label": "측정값이 아니라 시나리오 계산",
+        "rows": [
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.05,
+            "expected_reviews_per_day": 29.603174603174605
+          },
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.1,
+            "expected_reviews_per_day": 31.428571428571427
+          },
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.2,
+            "expected_reviews_per_day": 35.07936507936508
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.05,
+            "expected_reviews_per_day": 296.031746031746
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.1,
+            "expected_reviews_per_day": 314.2857142857143
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.2,
+            "expected_reviews_per_day": 350.79365079365084
+          }
+        ]
+      }
+    },
+    "combined_151": {
+      "supplementary": true,
+      "n": 151,
+      "metrics": {
+        "M01:A": {
+          "grade4_recall": {
+            "hits": 22,
+            "n": 25,
+            "value": 0.88,
+            "ci95": [
+              0.7004420607907269,
+              0.9583318284955964
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 77,
+            "n": 87,
+            "value": 0.8850574712643678,
+            "ci95": [
+              0.8011941795053156,
+              0.9363545220434654
+            ]
+          },
+          "flag_rate": {
+            "hits": 102,
+            "n": 151,
+            "value": 0.6754966887417219
+          },
+          "false_alarm_rate": {
+            "hits": 25,
+            "n": 64,
+            "value": 0.390625
+          },
+          "reviews_per_100": 67.54966887417218
+        },
+        "M01:S": {
+          "grade4_recall": {
+            "hits": 18,
+            "n": 25,
+            "value": 0.72,
+            "ci95": [
+              0.5242339480963842,
+              0.8571614614904344
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 53,
+            "n": 87,
+            "value": 0.6091954022988506,
+            "ci95": [
+              0.5041338955116829,
+              0.7050217064200611
+            ]
+          },
+          "flag_rate": {
+            "hits": 71,
+            "n": 151,
+            "value": 0.47019867549668876
+          },
+          "false_alarm_rate": {
+            "hits": 18,
+            "n": 64,
+            "value": 0.28125
+          },
+          "reviews_per_100": 47.019867549668874
+        },
+        "M02:A": {
+          "grade4_recall": {
+            "hits": 24,
+            "n": 25,
+            "value": 0.96,
+            "ci95": [
+              0.8045593626380627,
+              0.9929037664980127
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 84,
+            "n": 87,
+            "value": 0.9655172413793104,
+            "ci95": [
+              0.903459176131256,
+              0.9882041794724941
+            ]
+          },
+          "flag_rate": {
+            "hits": 129,
+            "n": 151,
+            "value": 0.8543046357615894
+          },
+          "false_alarm_rate": {
+            "hits": 45,
+            "n": 64,
+            "value": 0.703125
+          },
+          "reviews_per_100": 85.43046357615894
+        },
+        "M02:S": {
+          "grade4_recall": {
+            "hits": 15,
+            "n": 25,
+            "value": 0.6,
+            "ci95": [
+              0.40739457358967,
+              0.7659669762225203
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 62,
+            "n": 87,
+            "value": 0.7126436781609196,
+            "ci95": [
+              0.610160290679894,
+              0.7971427236082387
+            ]
+          },
+          "flag_rate": {
+            "hits": 78,
+            "n": 151,
+            "value": 0.5165562913907285
+          },
+          "false_alarm_rate": {
+            "hits": 16,
+            "n": 64,
+            "value": 0.25
+          },
+          "reviews_per_100": 51.65562913907284
+        },
+        "M03:A": {
+          "grade4_recall": {
+            "hits": 23,
+            "n": 25,
+            "value": 0.92,
+            "ci95": [
+              0.7503389104960471,
+              0.9777795987151524
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 76,
+            "n": 87,
+            "value": 0.8735632183908046,
+            "ci95": [
+              0.7876218511925265,
+              0.9279104712055445
+            ]
+          },
+          "flag_rate": {
+            "hits": 101,
+            "n": 151,
+            "value": 0.6688741721854304
+          },
+          "false_alarm_rate": {
+            "hits": 25,
+            "n": 64,
+            "value": 0.390625
+          },
+          "reviews_per_100": 66.88741721854305
+        },
+        "M03:S": {
+          "grade4_recall": {
+            "hits": 23,
+            "n": 25,
+            "value": 0.92,
+            "ci95": [
+              0.7503389104960471,
+              0.9777795987151524
+            ]
+          },
+          "high_risk_recall": {
+            "hits": 73,
+            "n": 87,
+            "value": 0.8390804597701149,
+            "ci95": [
+              0.7478296289321998,
+              0.9016535560137414
+            ]
+          },
+          "flag_rate": {
+            "hits": 88,
+            "n": 151,
+            "value": 0.5827814569536424
+          },
+          "false_alarm_rate": {
+            "hits": 15,
+            "n": 64,
+            "value": 0.234375
+          },
+          "reviews_per_100": 58.27814569536424
+        }
+      },
+      "daily_review_scenarios": {
+        "label": "측정값이 아니라 시나리오 계산",
+        "rows": [
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.05,
+            "expected_reviews_per_day": 29.76472701149425
+          },
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.1,
+            "expected_reviews_per_day": 31.404454022988503
+          },
+          {
+            "daily_volume": 100,
+            "high_risk_prevalence": 0.2,
+            "expected_reviews_per_day": 34.68390804597701
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.05,
+            "expected_reviews_per_day": 297.6472701149425
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.1,
+            "expected_reviews_per_day": 314.04454022988506
+          },
+          {
+            "daily_volume": 1000,
+            "high_risk_prevalence": 0.2,
+            "expected_reviews_per_day": 346.8390804597701
+          }
+        ]
+      }
+    }
+  }
+}

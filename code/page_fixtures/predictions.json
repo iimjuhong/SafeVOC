@@ -1,0 +1,129 @@
+{
+  "state": "fixture",
+  "records": [
+    {
+      "cohort": "test_main",
+      "odi": "MOCK-A",
+      "gold_grade": 4,
+      "in_sensitivity_67": true,
+      "summary": "[모의 데이터] The fixture records unexpected braking. This is test text only.",
+      "methods": {
+        "M01": {
+          "grade": 3,
+          "status": "valid",
+          "evidence_quote": null,
+          "evidence": {
+            "status": "not_applicable"
+          },
+          "uncertain": null,
+          "output_failure": false,
+          "rule_code": null
+        },
+        "M04": {
+          "grade": 4,
+          "status": "valid",
+          "evidence_quote": "unexpected braking",
+          "evidence": {
+            "status": "match"
+          },
+          "uncertain": false,
+          "output_failure": false,
+          "rule_code": "R4-CONTROL"
+        }
+      }
+    },
+    {
+      "cohort": "test_main",
+      "odi": "MOCK-B",
+      "gold_grade": 2,
+      "in_sensitivity_67": false,
+      "summary": "[모의 데이터] The fixture contains a warning message.",
+      "methods": {
+        "M01": {
+          "grade": null,
+          "status": "local_inference_failed",
+          "evidence_quote": null,
+          "evidence": {
+            "status": "not_applicable"
+          },
+          "uncertain": null,
+          "output_failure": true,
+          "rule_code": null
+        },
+        "M04": {
+          "grade": null,
+          "status": "abstain",
+          "evidence_quote": "unmatched text",
+          "evidence": {
+            "status": "mismatch"
+          },
+          "uncertain": true,
+          "output_failure": false,
+          "rule_code": null
+        }
+      }
+    },
+    {
+      "cohort": "test_main",
+      "odi": "MOCK-C",
+      "gold_grade": 1,
+      "in_sensitivity_67": true,
+      "summary": null,
+      "methods": {
+        "M01": {
+          "grade": 1,
+          "status": "valid",
+          "evidence_quote": null,
+          "evidence": {
+            "status": "not_applicable"
+          },
+          "uncertain": null,
+          "output_failure": false,
+          "rule_code": null
+        },
+        "M04": {
+          "grade": null,
+          "status": "not_executed",
+          "evidence_quote": null,
+          "evidence": {
+            "status": "not_applicable"
+          },
+          "uncertain": null,
+          "output_failure": false,
+          "rule_code": null
+        }
+      }
+    },
+    {
+      "cohort": "test_ext",
+      "odi": "MOCK-D",
+      "gold_grade": 3,
+      "in_sensitivity_67": false,
+      "summary": "[모의 데이터] A fixture tests safe display of <script>window.fixtureExecuted = true;</script> as plain text.",
+      "methods": {
+        "M01": {
+          "grade": 3,
+          "status": "valid",
+          "evidence_quote": null,
+          "evidence": {
+            "status": "not_applicable"
+          },
+          "uncertain": null,
+          "output_failure": false,
+          "rule_code": null
+        },
+        "M04": {
+          "grade": 3,
+          "status": "valid",
+          "evidence_quote": "<script>window.fixtureExecuted = true;</script>",
+          "evidence": {
+            "status": "match"
+          },
+          "uncertain": false,
+          "output_failure": false,
+          "rule_code": "R3-FUNCTION"
+        }
+      }
+    }
+  ]
+}

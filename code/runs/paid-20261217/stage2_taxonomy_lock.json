@@ -1,0 +1,8 @@
+{
+  "file": "code/postprocess/stage2_taxonomy_r1.json",
+  "sha256": "848e76547539156a617cee384c36c58553315b22feed2154f645df73192e2618",
+  "locked_at": "2026-12-18T15:05:38.558340+00:00",
+  "timing": "after_stage2_inference_before_first_monthly_aggregation",
+  "development_used_ev6": false,
+  "manual_audit": "미실시"
+}

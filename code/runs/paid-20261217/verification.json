@@ -1,0 +1,17 @@
+{
+  "classification_metrics": "passed",
+  "selection_lock": "passed",
+  "evidence": "passed",
+  "page_data_sources": "passed",
+  "cost_and_time_recalculation": "passed",
+  "billing": "pending",
+  "status": "partial",
+  "all_15_completed": true,
+  "evaluation_cases": {
+    "test_main": 73,
+    "test_ext": 78
+  },
+  "evaluation_cases_combined": 151,
+  "numeric_absolute_tolerance": 1e-10,
+  "api_attempts": 2803
+}

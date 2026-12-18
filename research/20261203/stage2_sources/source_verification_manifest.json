@@ -1,0 +1,26 @@
+[
+  {
+    "name": "verify_EV6_2022",
+    "source_url": "https://api.nhtsa.gov/products/vehicle/models?modelYear=2022&make=KIA&issueType=c",
+    "status": "failed",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "name": "verify_IONIQ6_2023",
+    "source_url": "https://api.nhtsa.gov/products/vehicle/models?modelYear=2023&make=HYUNDAI&issueType=c",
+    "status": "failed",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "name": "verify_GV60_2023",
+    "source_url": "https://api.nhtsa.gov/products/vehicle/models?modelYear=2023&make=GENESIS&issueType=c",
+    "status": "failed",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "name": "recall_24V204000",
+    "source_url": "https://api.nhtsa.gov/recalls/recallsByCampaignNumber?campaignNumber=24V204000",
+    "status": "failed",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "sizes": {
+    "train": 81,
+    "validation": 31,
+    "test_main": 73,
+    "rag": 73,
+    "fixed": 8,
+    "test_ext": 78
+  },
+  "raw_rows": 1061,
+  "evaluation_grade_counts": {
+    "1": 7,
+    "2": 21,
+    "3": 36,
+    "4": 9
+  },
+  "extension_grade_counts": {
+    "1": 13,
+    "2": 23,
+    "3": 26,
+    "4": 16
+  },
+  "extension_total_reviewed": 100,
+  "extension_labels_sha256": "5588d14a381933f9ec26224b6561bbf1f193fe1e153901aacb33584df436d374",
+  "extension_text_groups_disjoint": true,
+  "evaluation_combined_rows": 151,
+  "sensitivity_rows": 67,
+  "rubric_revision": "20261203-r2",
+  "rubric_sha256": "a7f0d39b1664de32f1b0661c5b46ce5dfd3dfd256f406424fb2e3a4dd2608fa7",
+  "rubric_hash_matches": true,
+  "raw_sha256": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+  "raw_zip_member_hash_matches": true,
+  "confirmed_disjoint_groups": true,
+  "evaluation_inference_locked_during_prepare": true,
+  "approved_development_code_orders": [
+    5,
+    35,
+    37
+  ],
+  "validation_trace_code_overrides": [
+    37
+  ]
+}

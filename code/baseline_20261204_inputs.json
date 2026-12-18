@@ -1,0 +1,16 @@
+{
+  "source_execution_id": "baselines-20261204",
+  "source_partial_lock_sha256": "94103c73a7d4296cafab38d4231e5d14125c8ba3b5243e6fe63d69424cfeae3b",
+  "source_settings_sha256": "4c87f1c0b8f967726e9b3f4e3739083fc15e7b88eaf64057eb4fb0d57dbca54c",
+  "source_protocol_sha256": "5522deba2c6587a9fff3ba8301762fa87ad8c3396e326b555ceadf92a9fefd42",
+  "training_inputs": {
+    "source_sha256": {
+      "research/20261203/data/SafeVOC_Public_VOC_1061.csv": "7692216d7205f81d788aa54cd599fa3a6357ff0e5c323f2158fa0ac144e961f4",
+      "research/20261203/v1_1_review/SafeVOC_Train_100_v1_1_Frozen_r2_Aligned.csv": "233a2c9bf59e92b4e2721770153a73d29178e7ec7e9830b453fda6afca971b5f",
+      "research/20261203/v1_1_review/SafeVOC_Development_50_v1_1_Compatibility.csv": "99f3c3360f0933f0217cca529514f86220dece0d489750d0eb4e6efe11e6d638"
+    },
+    "ordered_training_sha256": "9446a2f2b27aebcaa7fabe57e1aa166deaadc15e64a8000ac5c5c30999a8f2cc",
+    "ordered_validation_sha256": "0bf2f676a9bce57ba74e074b64084cefc8e4fed2d4ddb5d16ff788b4f346d89c",
+    "training_settings_sha256": "ec86b5b2b2de19a5761d00a6feb64997324c25fcc2f36fa76c95d4a4672b4161"
+  }
+}
