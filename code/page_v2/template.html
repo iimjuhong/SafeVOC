@@ -546,7 +546,8 @@ mark{background:linear-gradient(#FCE8B2,#FCE8B2) no-repeat left bottom/100% 100%
 .json{border-radius:8px;background:#0E1B2C}
 .grid15 td{border-radius:6px}
 .grid15 td.run{background:var(--hy-deep)}
-.grid15 td.run.posthoc{background:#fff;color:var(--ink);border:1.5px dashed var(--hy)}
+.grid15 td.run.posthoc,.saved-methods article.posthoc{background:#fff;color:var(--ink);border:1.5px dashed var(--hy)}
+.saved-methods article.posthoc{margin-top:0}
 .grid15 td.run.posthoc small{color:var(--muted)}
 .grid15 td.sel{box-shadow:0 0 0 3px var(--g2)}
 .js .grid15:not(.in) td:not(.na){opacity:1;transform:none}
@@ -569,7 +570,7 @@ mark{background:linear-gradient(#FCE8B2,#FCE8B2) no-repeat left bottom/100% 100%
 .metric-fill{border-radius:3px;background:var(--hy)}
 .metric-row.has-rep .metric-fill{background:var(--hy-deep)}
 .metric-row.posthoc .metric-fill{background:repeating-linear-gradient(135deg,var(--hy-2) 0 5px,#8DB2DD 5px 9px)}
-.metric-row .ph{display:inline-block;margin-left:.35rem;font-size:.7rem;font-weight:700;color:var(--hy-2);border:1px solid var(--hy-2);border-radius:4px;padding:0 .3rem;vertical-align:1px}
+.metric-row .ph,.saved-methods .ph{display:inline-block;margin-left:.35rem;font-size:.7rem;font-weight:700;color:var(--hy-2);border:1px solid var(--hy-2);border-radius:4px;padding:0 .3rem;vertical-align:1px}
 .cm td.diag{outline-color:var(--ink)}
 .cm td{border-radius:5px}
 
@@ -989,6 +990,7 @@ footer{margin-top:0}
         <label class="field" for="example-cohort">평가셋<select id="example-cohort"></select></label>
         <label class="field" for="saved-example">신고<select id="saved-example"></select></label>
       </div>
+      <p class="note">Gemma(M13~M15)는 출력을 코드 블록으로 감싸 주 분석에서 실패로 처리했습니다. 점선 칸은 코드 블록만 제거한 사후 재파싱 결과이며, 대표 선택에는 쓰지 않았습니다.</p>
       <div id="saved-output" aria-live="polite"></div>
     </div>
   </div>
@@ -1433,14 +1435,19 @@ $$("[data-count]").forEach(el=>{
       invalid_grade:"잘못된 등급", invalid_schema:"잘못된 출력 형식"};
     $("#saved-output").innerHTML = `<p class="quote saved-original">${esc(row.text)}</p>
       <div class="saved-methods">${D.registry.map(method => {
-        const pred = row.methods[method.id];
+        const strict = row.methods[method.id];
+        const adjusted = strict.posthoc;
+        const recovered = strict.status === "parse_error" && adjusted?.status === "valid" && adjusted.grade !== null;
+        const pred = recovered ? adjusted : strict;
         const label = pred.grade === null ? statusText[pred.status] || "출력 실패" : `${pred.grade}등급`;
         const source = pred.evidence_quote;
         const matches = pred.evidence.match === true && source && row.text.includes(source);
-        return `<article><div><b>${method.id}</b> · ${esc(SHORT[method.id])}</div><strong>${label}</strong>
+        return `<article${recovered ? ' class="posthoc"' : ""}><div><b>${method.id}</b> · ${esc(SHORT[method.id])}</div>
+          <strong>${label}${recovered ? '<span class="ph">사후</span>' : ""}</strong>
           ${pred.rule_code ? `<small>${esc(pred.rule_code)}</small>` : ""}
           ${matches ? `<p><mark>${esc(source)}</mark></p>` : method.family in D.names ?
-            `<p class="note">${source ? "저장 인용이 원문과 일치하지 않음" : "저장 인용 없음"}</p>` : ""}</article>`;
+            `<p class="note">${source ? "저장 인용이 원문과 일치하지 않음" : "저장 인용 없음"}</p>` : ""}
+          ${recovered ? '<small class="note">엄격 파싱: JSON 파싱 실패 (출력을 코드 블록으로 감쌈)</small>' : ""}</article>`;
       }).join("")}</div>`;
   }
   cohort.addEventListener("change", fillOptions);
