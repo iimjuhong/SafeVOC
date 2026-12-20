@@ -47,7 +47,7 @@ VS Code에서 [실험 노트북](code/SafeVOC_Experiment.ipynb)을 열고 Google
 
 ## 데이터 출처 및 AI 사용 고지
 
-미국 도로교통안전국(NHTSA)의 [공개 신고 API](https://api.nhtsa.gov/complaints/complaintsByVehicle)와 [공식 사건 카탈로그](research/20261203/stage2_sources/SafeVOC_Official_Event_Catalog_r1.json)를 사용했습니다. 확장 평가 라벨은 Claude 초안을 사람이 원문과 대조해 승인했습니다. E-GMP는 분석용 CSV와 수집 매니페스트를 제공하며, 차량식별번호가 포함된 원본 API 응답은 제외했습니다. 원천 ZIP은 실행에 필요한 공개 CSV 한 개를 같은 바이트로 다시 묶었습니다.
+미국 도로교통안전국(NHTSA)의 [공개 신고 API](https://api.nhtsa.gov/complaints/complaintsByVehicle)와 [공식 사건 카탈로그](research/20261203/stage2_sources/SafeVOC_Official_Event_Catalog_r1.json)를 사용했습니다. 확장 평가 라벨은 AI 초안을 사람이 원문과 대조해 승인했습니다. E-GMP는 분석용 CSV와 수집 매니페스트를 제공하며, 차량식별번호가 포함된 원본 API 응답은 제외했습니다. 원천 ZIP은 실행에 필요한 공개 CSV 한 개를 같은 바이트로 다시 묶었습니다.
 
 생성형 AI를 실험 코드 작성·검토, 라벨 초안 보조 및 LLM 분류 비교에 사용했습니다. 분류 기준, 최종 라벨 승인, 공개 판단은 연구자가 담당했습니다. [결정 이력](code/DECISIONS.md) · [분석계획 부록](code/analysis_plan_v1_3_addendum.md)
 

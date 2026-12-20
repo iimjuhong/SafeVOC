@@ -866,7 +866,7 @@ footer{margin-top:0}
     </div>
     <div class="lsteps rv">
       <div><b>기준 만들기</b><span>개발 표본으로 경계 사례를 모아 기준을 다듬고 동결</span></div>
-      <div><b>AI 초안</b><span>Claude가 등급·코드·인용 초안을 작성</span></div>
+      <div><b>AI 초안</b><span>생성형 AI가 등급·코드·인용 초안을 작성</span></div>
       <div><b>연구자 확정</b><span>원문과 기준표를 대조해 검토·확정 (블라인드 아님)</span></div>
       <div><b>잠정·보류 분리</b><span>원문만으로 갈리는 사례는 평가에서 빼고 따로 보고</span></div>
     </div>
@@ -1015,7 +1015,7 @@ footer{margin-top:0}
     <div class="head rv"><p class="eyebrow">Caveats</p><h2>한계</h2></div>
     <div class="lim">
       <div class="card rv"><b>작은 평가셋</b><p>주 평가 {{s.tm}}건, 확장 {{s.te}}건이라 신뢰구간이 넓습니다. 두 평가셋을 따로 읽고 합산 {{s.comb}}건은 보조로만 씁니다.</p></div>
-      <div class="card rv d1"><b>AI 초안 기반 라벨</b><p>정답은 Claude 초안을 연구자가 원문과 대조해 확정했습니다. 블라인드 판정이 아니라 독립 외부 검증으로 보기 어렵습니다.</p></div>
+      <div class="card rv d1"><b>AI 초안 기반 라벨</b><p>정답은 AI 초안을 연구자가 원문과 대조해 확정했습니다. 블라인드 판정이 아니라 독립 외부 검증으로 보기 어렵습니다.</p></div>
       <div class="card rv d2"><b>신고 채널의 편향</b><p>NHTSA 신고는 안전 문제를 알리는 채널이라 일반 고객센터 VOC보다 위험 비중이 높고, 운행 대수를 알 수 없습니다.</p></div>
       <div class="card rv d3"><b>회고 분석의 누설</b><p>현재 기준표와 모델로 과거를 재생합니다. LLM이 유명 리콜을 사전학습으로 알고 있을 수 있습니다.</p></div>
     </div>
@@ -1024,7 +1024,7 @@ footer{margin-top:0}
 
 <section id="cite">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Reference</p><h2>인용</h2><p class="lede">이 페이지 제작과 라벨 초안에 생성형 AI(Claude)를 사용했고, 대화 기록은 보고서 부록에 연결합니다.</p></div>
+    <div class="head rv"><p class="eyebrow">Reference</p><h2>인용</h2><p class="lede">이 페이지 제작과 라벨 초안에 생성형 AI를 사용했고, 대화 기록은 보고서 부록에 연결합니다.</p></div>
     <pre class="rv" id="bib">@misc{ {{cite.key}},
   title  = {SafeVOC: Evidence-grounded Safety Triage
             for Automotive Customer Complaints},
