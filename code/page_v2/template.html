@@ -669,7 +669,7 @@ footer{margin-top:0}
 <!-- ===================== WHY ===================== -->
 <section id="why">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Problem</p><h2>왜 SafeVOC인가</h2><p class="lede">안전 신고는 표현이 제각각이고, 놓치면 비용이 큽니다. 그래서 판정과 함께 근거가 남아야 합니다.</p></div>
+    <div class="head rv"><p class="eyebrow">문제</p><h2>왜 SafeVOC인가</h2><p class="lede">안전 신고는 표현이 제각각이고, 놓치면 비용이 큽니다. 그래서 판정과 함께 근거가 남아야 합니다.</p></div>
     <div class="why-grid">
       <article class="why-card card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><h3>표현이 제각각</h3><p>“slammed the brakes on its own”, “turtle mode”처럼 같은 위험이 다른 말로 들어옵니다.</p></article>
       <article class="why-card card rv d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5"/></svg></div><h3>놓치면 비용이 큼</h3><p>위험한 신고를 낮게 판정하면 조사와 리콜 검토가 늦어집니다. 그래서 긴급 등급 재현율을 따로 봅니다.</p></article>
@@ -683,7 +683,7 @@ footer{margin-top:0}
 <!-- ===================== PIPELINE (scrolly) ===================== -->
 <section id="pipeline">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Overview</p><h2>작동 방식</h2><p class="lede">스크롤을 내리면 전체 구조도의 단계가 하나씩 켜집니다.</p></div>
+    <div class="head rv"><p class="eyebrow">개요</p><h2>작동 방식</h2><p class="lede">스크롤을 내리면 전체 구조도의 단계가 하나씩 켜집니다.</p></div>
     <div class="scrolly">
       <div class="sticky">
         <div class="ov card">
@@ -707,7 +707,7 @@ footer{margin-top:0}
 <!-- ===================== RUBRIC ===================== -->
 <section id="rubric">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Ground truth</p><h2>위험도 기준</h2><p class="lede">신고자가 실제로 겪었다고 쓴 기능 영향과 상황만 근거로 씁니다. 등급을 눌러 실제 사례를 확인해 보세요.</p></div>
+    <div class="head rv"><p class="eyebrow">정답 기준</p><h2>위험도 기준</h2><p class="lede">신고자가 실제로 겪었다고 쓴 기능 영향과 상황만 근거로 씁니다. 등급을 눌러 실제 사례를 확인해 보세요.</p></div>
     <div class="ladder rv" id="ladder" role="tablist" aria-label="위험 등급"></div>
     <div class="rpanel" id="rpanel" role="tabpanel" tabindex="0"></div>
     <div class="r4codes rv">
@@ -724,7 +724,7 @@ footer{margin-top:0}
 <!-- ===================== ARCHITECTURE ===================== -->
 <section id="architecture">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Methods</p><h2>모델 구조</h2><p class="lede">세 갈래의 방법이 같은 원문을 받아 등급을 냅니다. 탭을 눌러 구조를 비교해 보세요.</p></div>
+    <div class="head rv"><p class="eyebrow">방법</p><h2>모델 구조</h2><p class="lede">세 갈래의 방법이 같은 원문을 받아 등급을 냅니다. 탭을 눌러 구조를 비교해 보세요.</p></div>
     <div class="arch-tabs rv" role="tablist" aria-label="모델 구조">
       <button role="tab" aria-selected="true" data-arch="cls"><b>Classical NLP</b><span>TF-IDF + LR / SVM</span></button>
       <button role="tab" aria-selected="false" data-arch="bert"><b>BERT Fine-tuning</b><span>{{bert.model}} 전체 미세조정</span></button>
@@ -851,7 +851,7 @@ footer{margin-top:0}
 <!-- ===================== DATA ===================== -->
 <section id="data">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Dataset</p><h2>데이터와 분할</h2><p class="lede">원문은 번역·요약 없이 보존했고, ODI 신고 번호로 추적합니다.</p></div>
+    <div class="head rv"><p class="eyebrow">데이터</p><h2>데이터와 분할</h2><p class="lede">원문은 번역·요약 없이 보존했고, ODI 신고 번호로 추적합니다.</p></div>
     <div class="vrow" id="vrow"></div>
     <div class="splitbar rv" id="splitbar" aria-label="데이터 분할"></div>
     <div class="splitlegend rv">
@@ -877,7 +877,7 @@ footer{margin-top:0}
 <!-- ===================== RESULTS ===================== -->
 <section id="results">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Results</p><h2>실험 결과</h2>
+    <div class="head rv"><p class="eyebrow">결과</p><h2>실험 결과</h2>
       <p class="lede">LLM 전용 운영점(<b>{{op.id}}, 규칙 {{op.rule}}</b>)은 평가 {{s.comb}}건에서 긴급 신고 <b>{{op.hit}}/{{op.urgent}}</b>를 모두 검토로 넘기고, 저위험 {{op.low}}건 중 <b>{{op.false}}건</b>만 올렸습니다.</p>
       <p class="note">긴급 신고 검토율의 Wilson {{ci.percent}} 신뢰구간은 {{op.ci_low}}–{{op.ci_high}}입니다. 놓침이 없었던 것은 이 표본의 관측값입니다.</p>
     </div>
@@ -921,7 +921,7 @@ footer{margin-top:0}
 <!-- ===================== SIGNALS (dark) ===================== -->
 <section id="signals" data-theme="dark">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Signal analysis</p><h2>누적 신호 분석</h2><p class="lede">한 건의 판정을 넘어, 같은 증상이 쌓이는 흐름을 봅니다. 리콜을 예측하지 않고 담당자 검토를 돕습니다.</p></div>
+    <div class="head rv"><p class="eyebrow">누적 신호</p><h2>누적 신호 분석</h2><p class="lede">한 건의 판정을 넘어, 같은 증상이 쌓이는 흐름을 봅니다. 리콜을 예측하지 않고 담당자 검토를 돕습니다.</p></div>
     <div class="sig-grid">
       <div class="chart card rv">
         <h3 style="font-size:1rem">{{s2.obs}} · 월별 신고 접수</h3>
@@ -965,7 +965,7 @@ footer{margin-top:0}
 <!-- ===================== ROADMAP ===================== -->
 <section id="try">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Interactive demo</p><h2>직접 판정해 보기</h2>
+    <div class="head rv"><p class="eyebrow">직접 판정</p><h2>직접 판정해 보기</h2>
       <p class="lede">영어 신고만 지원 · 연구 시연용 · 입력은 브라우저 밖으로 전송되지 않음 · 화면의 실시간 모델은 LR이며 평가 대표가 아님</p>
     </div>
     <div class="try-layout">
@@ -998,7 +998,7 @@ footer{margin-top:0}
 
 <section id="roadmap">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Status</p><h2>진행 현황</h2></div>
+    <div class="head rv"><p class="eyebrow">진행 현황</p><h2>진행 현황</h2></div>
     <div class="road" id="road">
       <div class="fill" id="road-fill"></div>
       <div class="mile done rv"><span class="when">{{date.rubric}}</span><b>위험도 기준 {{rub.version}} 동결</b><p>개정 {{rub.revision}}. 학습 {{s.train}} · 검증 {{s.val}} · 주 평가 {{s.tm}} 확정.</p></div>
@@ -1012,7 +1012,7 @@ footer{margin-top:0}
 <!-- ===================== LIMITS ===================== -->
 <section id="limits">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Caveats</p><h2>한계</h2></div>
+    <div class="head rv"><p class="eyebrow">한계</p><h2>한계</h2></div>
     <div class="lim">
       <div class="card rv"><b>작은 평가셋</b><p>주 평가 {{s.tm}}건, 확장 {{s.te}}건이라 신뢰구간이 넓습니다. 두 평가셋을 따로 읽고 합산 {{s.comb}}건은 보조로만 씁니다.</p></div>
       <div class="card rv d1"><b>AI 초안 기반 라벨</b><p>정답은 AI 초안을 연구자가 원문과 대조해 확정했습니다. 블라인드 판정이 아니라 독립 외부 검증으로 보기 어렵습니다.</p></div>
@@ -1024,7 +1024,7 @@ footer{margin-top:0}
 
 <section id="cite">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Reference</p><h2>인용</h2><p class="lede">이 페이지 제작과 라벨 초안에 생성형 AI를 사용했고, 대화 기록은 보고서 부록에 연결합니다.</p></div>
+    <div class="head rv"><p class="eyebrow">참고</p><h2>인용</h2><p class="lede">이 페이지 제작과 라벨 초안에 생성형 AI를 사용했고, 대화 기록은 보고서 부록에 연결합니다.</p></div>
     <pre class="rv" id="bib">@misc{ {{cite.key}},
   title  = {SafeVOC: Evidence-grounded Safety Triage
             for Automotive Customer Complaints},
